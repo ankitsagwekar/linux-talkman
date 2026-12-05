@@ -23,21 +23,31 @@ set -e
 pkg=$1; new=$2; old=$(uname -r)
 dtb=msm8992-msft-lumia-octagon-talkman.dtb
 echo "running kernel: $old -> installing modules $new"
-[ "$old" != "$new" ] || { echo "same kernel version: use ota-update.sh instead"; exit 1; }
+# Same kernel version (a new -rN with changed modules): only with KEEP_PREV=1,
+# which leaves the current fallback files alone.
+if [ "$old" = "$new" ] && [ "${KEEP_PREV:-0}" != 1 ]; then
+	echo "same kernel version: use ota-update.sh, or KEEP_PREV=1 to refresh modules and initramfs"; exit 1
+fi
 [ -d /lib/modules/$old ] || { echo "no /lib/modules/$old"; exit 1; }
-[ ! -d /lib/modules/$new ] || { echo "/lib/modules/$new already exists: this kernel is installed (reboot into it first); not touching the fallback"; exit 1; }
+if [ "$old" != "$new" ] && [ -d /lib/modules/$new ]; then
+	echo "/lib/modules/$new already exists: this kernel is installed (reboot into it first); not touching the fallback"; exit 1
+fi
 
-echo "== 1/4 keep the running kernel as the fallback"
-cp /boot/vmlinuz /boot/vmlinuz.prev
-cp /boot/$dtb /boot/$dtb.prev
-cp /boot/initramfs /boot/initramfs.prev
-rm -rf /lib/modules/$old.keep
-cp -a /lib/modules/$old /lib/modules/$old.keep
+if [ "$old" = "$new" ]; then
+	echo "== 1/4 same version: the existing fallback is left alone"
+else
+	echo "== 1/4 keep the running kernel as the fallback"
+	cp /boot/vmlinuz /boot/vmlinuz.prev
+	cp /boot/$dtb /boot/$dtb.prev
+	cp /boot/initramfs /boot/initramfs.prev
+	rm -rf /lib/modules/$old.keep
+	cp -a /lib/modules/$old /lib/modules/$old.keep
+fi
 
 echo "== 2/4 install the package (new modules + initramfs)"
 apk add --allow-untrusted --no-network "$pkg"
 [ -d /lib/modules/$old ] || mv /lib/modules/$old.keep /lib/modules/$old
-rm -rf /lib/modules/$old.keep
+rm -rf /lib/modules/$old.keep 2>/dev/null || true
 
 echo "== 3/4 boot files where GRUB loads them"
 if [ -f /boot/dtbs/qcom/$dtb ]; then cp /boot/dtbs/qcom/$dtb /boot/$dtb; fi
@@ -53,7 +63,7 @@ sync
 PHONE
 scp "$pkg" "$phone:/tmp/kernel-upgrade.apk"
 scp "$tmp" "$phone:/tmp/kernel-upgrade-phone.sh"
-if ! ssh -t "$phone" "sudo sh /tmp/kernel-upgrade-phone.sh /tmp/kernel-upgrade.apk $kver"; then
+if ! ssh -t "$phone" "sudo KEEP_PREV=${KEEP_PREV:-0} sh /tmp/kernel-upgrade-phone.sh /tmp/kernel-upgrade.apk $kver"; then
 	ssh "$phone" 'rm -f /tmp/kernel-upgrade.apk /tmp/kernel-upgrade-phone.sh' || true
 	echo "== Kernel install did not finish (wrong sudo password?): nothing changed, GRUB left as is." >&2
 	exit 1

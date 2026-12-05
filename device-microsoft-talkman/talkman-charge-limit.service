@@ -1,0 +1,11 @@
+[Unit]
+Description=Lumia 950: stop charging at a set battery level, run from the charger
+
+[Service]
+Type=simple
+ExecStart=/usr/libexec/talkman-charge-limit.sh
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

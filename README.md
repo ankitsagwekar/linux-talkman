@@ -3,11 +3,11 @@
 Install guide for the postmarketOS **v26.06** (stable) port in this folder.
 
 - Device: Microsoft Lumia 950 (`microsoft-talkman`, Snapdragon 808 / MSM8992)
-- Kernel: `linux-postmarketos-qcom-msm8994` **6.18.66-r2**, the 6.18 long-term
+- Kernel: `linux-postmarketos-qcom-msm8994` **6.18.66-r3**, the 6.18 long-term
   (LTS) kernel (mainline + USB networking, Wi-Fi, battery, idle states,
   thermistors, screen blank, RPM fix, plus an untested Venus driver; patches
-  0002-0015 and 0020-0033). Moved from 6.16 on 2026-12-05.
-  Device package `device-microsoft-talkman` r13.
+  0002-0015 and 0020-0034). Moved from 6.16 on 2026-12-05.
+  Device package `device-microsoft-talkman` r14.
 - CPU frequency scaling was **removed** in r48 (see "CPU clocks"). USB host
   mode was tried in r49-r54 and **removed** in r55 (see "USB host mode").
   Everything below "Works" is tested on the phone.
@@ -34,6 +34,7 @@ Install guide for the postmarketOS **v26.06** (stable) port in this folder.
 | USB host via USB-C (hubs, Ethernet adapters, disks) | **Not working**: the port is device-only (USB networking to a PC), see "USB host mode" |
 | Charging (SMBCHG) | Works on a wall charger (~1.2 A); a PC USB port cannot cover the idle draw, so the battery drains slowly there |
 | Battery percentage, voltage, current, temperature (`/sys/class/power_supply/battery`) | Works |
+| Charge limit: stops charging at 80 % and runs from the charger, resumes at 75 % (kernel 6.18.66-r3, device r14) | Works (measured: battery current -1 mA while inhibited on a wall charger) |
 | CPU idle states (PSCI) | Works |
 | Display off 3 minutes after boot (panel and display pipeline powered down, ~106 mA saved; back on only with a reboot) | Works (device package r13) |
 | Board temperature sensors (`/sys/class/thermal`): shutdown at 115 °C | Works (r40+; node names fixed in r46; no throttling, as there is no CPU scaling) |
@@ -426,6 +427,29 @@ If Wi-Fi does not come up after a reboot: Bluetooth's driver must stay loaded
 (Wi-Fi does not start without it), and the chip can take up to about two
 minutes to appear. `journalctl -b -u talkman-wifi` shows what the service did.
 
+### Charge limit (80 %) and running from the charger
+
+Keeping a battery at 100 % on the charger wears it out. `talkman-charge-limit.service`
+(device package r14) watches the battery: with a charger connected it stops
+charging at **80 %** and resumes at **75 %**. While charging is stopped the
+phone runs from the charger (the charger chip's charging is switched off, the
+USB input stays on), so the battery is neither charged nor drained. Measured on
+a wall charger: +327 mA charging, **-1 mA** with charging inhibited.
+
+- Needs kernel **6.18.66-r3** or later: patch 0034 adds the standard
+  `charge_behaviour` property (`auto` / `inhibit-charge`) to
+  `/sys/class/power_supply/qcom-smbchg-usb`.
+- Use a **wall charger** (detected as DCP, input limit 1.5 A). A PC port or
+  hub (SDP, about 0.5 A) cannot carry the phone, so the battery covers the
+  rest and the level still falls.
+- Change the levels in `/etc/talkman-charge-limit.conf`
+  (`CHARGE_STOP=80`, `CHARGE_START=75`; `CHARGE_STOP=0` switches the limit
+  off), then `sudo systemctl restart talkman-charge-limit`.
+- By hand: `echo inhibit-charge | sudo tee /sys/class/power_supply/qcom-smbchg-usb/charge_behaviour`
+  (and `auto` to charge again). `tools/charge-bypass-test.sh` repeats the
+  measurement. Install on a running phone with `tools/kernel-upgrade.sh` (with
+  `KEEP_PREV=1` for the same kernel version) and `tools/install-r14.sh`.
+
 ### Display off after 3 minutes (saves about 106 mA)
 
 There is no display driver on this kernel: the UEFI's display setup keeps
@@ -568,9 +592,9 @@ sudo dd if=~/lumia950-emmc-backup.img of=/dev/sdX bs=4M status=progress conv=fsy
 
 | Path | Contents |
 |---|---|
-| `device-microsoft-talkman/` | Device package r13 (deviceinfo, kernel command line, initramfs modules, Wi-Fi and USB-debug services, display-off timer, Bluetooth-off rule, Venus module block) |
-| `linux-postmarketos-qcom-msm8994/v26.06-talkman.patch` | All pmaports changes (device package + kernel 6.18.66-r2); apply to pmaports v26.06 |
-| `linux-postmarketos-qcom-msm8994/patches/` | The kernel patches on their own (0002-0015, 0020-0033), for Linux 6.18.66 |
+| `device-microsoft-talkman/` | Device package r14 (deviceinfo, kernel command line, initramfs modules, Wi-Fi and USB-debug services, display-off timer, Bluetooth-off rule, Venus module block) |
+| `linux-postmarketos-qcom-msm8994/v26.06-talkman.patch` | All pmaports changes (device package + kernel 6.18.66-r3); apply to pmaports v26.06 |
+| `linux-postmarketos-qcom-msm8994/patches/` | The kernel patches on their own (0002-0015, 0020-0034), for Linux 6.18.66 |
 | `linux-postmarketos-qcom-msm8994/patches-dropped/` | Superseded patches, kept for reference: `cpu-scaling/` (the removed CPU clock driver), `usb-host/` (USB host mode and UC120 work, with its test scripts in `usb-host/tools/`) |
 | `update/grub-efiesp.cfg` | The GRUB config installed on EFIESP (two entries, `consoleblank=180`) |
 | `next/patches/` | Carry-over patch for EpicLPer's 7.2-based octagon tree (built, not tested) |

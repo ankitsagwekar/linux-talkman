@@ -26,7 +26,7 @@ $DBG -w -R "sif /etc/fstab mode 0100644" "$img" 2>/dev/null
 $DBG -R 'cat /etc/fstab' "$img" 2>/dev/null
 
 echo "== services: make sure the talkman units are enabled"
-for u in talkman-wifi talkman-usb-debug; do
+for u in talkman-wifi talkman-usb-debug talkman-charge-limit; do
 	if $DBG -R "stat /usr/lib/systemd/system/$u.service" "$img" 2>/dev/null | grep -q "Inode:"; then
 		$DBG -R "stat /etc/systemd/system/multi-user.target.wants/$u.service" "$img" 2>/dev/null | grep -q "Inode:" || \
 			$DBG -w -R "symlink /etc/systemd/system/multi-user.target.wants/$u.service /usr/lib/systemd/system/$u.service" "$img" 2>/dev/null

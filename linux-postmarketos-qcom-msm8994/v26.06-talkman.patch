@@ -7,16 +7,16 @@ index 0000000000..a3a43a35ad
 +SUBSYSTEM=="rfkill", ATTR{type}=="bluetooth", ACTION=="add", ATTR{soft}="1"
 diff --git a/device/testing/device-microsoft-talkman/APKBUILD b/device/testing/device-microsoft-talkman/APKBUILD
 new file mode 100644
-index 0000000000..ae93e5599b
+index 0000000000..94174e173e
 --- /dev/null
 +++ b/device/testing/device-microsoft-talkman/APKBUILD
-@@ -0,0 +1,95 @@
+@@ -0,0 +1,112 @@
 +# Reference: <https://postmarketos.org/devicepkg>
 +maintainer="Ankit <ankits@outlook.sg>"
 +pkgname=device-microsoft-talkman
 +pkgdesc="Microsoft Lumia 950"
 +pkgver=1
-+pkgrel=13
++pkgrel=14
 +url="https://postmarketos.org"
 +license="MIT"
 +arch="aarch64"
@@ -39,6 +39,9 @@ index 0000000000..ae93e5599b
 +	talkman-display-off.c
 +	talkman-panel-off.service
 +	talkman-panel-off.timer
++	talkman-charge-limit.sh
++	talkman-charge-limit.service
++	talkman-charge-limit.conf
 +	talkman-wifi.service
 +	talkman-venus.conf
 +	90-talkman-bluetooth-off.rules
@@ -82,6 +85,17 @@ index 0000000000..ae93e5599b
 +	ln -s /usr/lib/systemd/system/talkman-panel-off.timer \
 +		"$pkgdir"/etc/systemd/system/timers.target.wants/talkman-panel-off.timer
 +
++	# Charge limit: stop charging at 80 %, run from the charger, charge again
++	# at 75 % (needs the charge_behaviour property, kernel 6.18.66-r3+)
++	install -Dm755 "$srcdir"/talkman-charge-limit.sh \
++		"$pkgdir"/usr/libexec/talkman-charge-limit.sh
++	install -Dm644 "$srcdir"/talkman-charge-limit.service \
++		"$pkgdir"/usr/lib/systemd/system/talkman-charge-limit.service
++	install -Dm644 "$srcdir"/talkman-charge-limit.conf \
++		"$pkgdir"/etc/talkman-charge-limit.conf
++	ln -s /usr/lib/systemd/system/talkman-charge-limit.service \
++		"$pkgdir"/etc/systemd/system/multi-user.target.wants/talkman-charge-limit.service
++
 +	# Venus video codec: experimental, not loaded automatically (needs the
 +	# Lumia firmware qcvss8994.mbn; load by hand, see README)
 +	install -Dm644 "$srcdir"/talkman-venus.conf \
@@ -102,6 +116,9 @@ index 0000000000..ae93e5599b
 +e480a4e32775deba4de8dc5e93a39672b4fb0b741a0165779d9654fe2b47333c80b903c23d0ce16a6b82b5c20a0c0c01682f1f047696dfece80fd22039485c9d  talkman-display-off.c
 +240a48b4529918ed2ecd588f164f2b039153b9994f31b9f6608dc0a932b3e0d6a4243fbdcd87287f8cd92055941a63883cca5cae96b66fa0542f029fdf8db190  talkman-panel-off.service
 +6f3b3f3191a9970612cac857c5505f36821512a3f6eed8bb91afe20c95d2e8eebf2fbfb315108d7cb64db7e46eb529a71c4b7d5ca069cbc92a41c5e48299fbed  talkman-panel-off.timer
++31281788c37477ba52924950110fab69ad5f62750bb030521912db453e156749173dd819e9a519c9723d03748cb0dc2143fc71c812f8e5692303ccb047a6c061  talkman-charge-limit.sh
++5e510674b5b1cb610cefe3af3a39b950553f83f799cb8d395a37600678cb1b40e9f051ed50f87edd6b0297c3e773ed3469dd10b407912eccf26f07c56f1bf16a  talkman-charge-limit.service
++cd951f40d7df3837bfc6031d8090f9d014e0dffc4744a6f8f0a702de6ed3e837598e33a361a25a7688c3e7fcc8b3525de6535744bb4f23cc3a0943152b45087f  talkman-charge-limit.conf
 +7e0713f89661feab461fe63cfb69e70186a2d4ed74f767b6d0f1d8b801e490071219df11851a84274172a1cc889a6dc54a63a4124b1ebb0483da5d69612f16da  talkman-wifi.service
 +45dbc84d8777d1810981a7d64970ea66a6a5a833da6d63f1d37f9c69ab381b4ab50c636822060dee0f90e8b2d95954df265613d9ad08da24ccef3233d8c77878  talkman-venus.conf
 +5afb1d0e07670dc15e7250648467921ae768aadfb818fe0e50231210ad4d2053a9a5f78f3e69d6c1d6640efc355080668c4d017bdd3386c1157f0324a6d00584  90-talkman-bluetooth-off.rules
@@ -158,6 +175,84 @@ index 0000000000..15b2fdc216
 +usb_f_rndis
 +uc120
 +qcom-smbchg
+diff --git a/device/testing/device-microsoft-talkman/talkman-charge-limit.conf b/device/testing/device-microsoft-talkman/talkman-charge-limit.conf
+new file mode 100644
+index 0000000000..0cddda89a9
+--- /dev/null
++++ b/device/testing/device-microsoft-talkman/talkman-charge-limit.conf
+@@ -0,0 +1,8 @@
++# Lumia 950 charge limit (talkman-charge-limit.service).
++# With a charger connected, charging stops at CHARGE_STOP percent and the phone
++# runs from the charger; it charges again when the battery falls to
++# CHARGE_START percent. CHARGE_STOP=0 turns the limit off.
++# After editing: sudo systemctl restart talkman-charge-limit
++CHARGE_STOP=80
++CHARGE_START=75
++INTERVAL=30
+diff --git a/device/testing/device-microsoft-talkman/talkman-charge-limit.service b/device/testing/device-microsoft-talkman/talkman-charge-limit.service
+new file mode 100644
+index 0000000000..7ed6925ce9
+--- /dev/null
++++ b/device/testing/device-microsoft-talkman/talkman-charge-limit.service
+@@ -0,0 +1,11 @@
++[Unit]
++Description=Lumia 950: stop charging at a set battery level, run from the charger
++
++[Service]
++Type=simple
++ExecStart=/usr/libexec/talkman-charge-limit.sh
++Restart=on-failure
++RestartSec=10
++
++[Install]
++WantedBy=multi-user.target
+diff --git a/device/testing/device-microsoft-talkman/talkman-charge-limit.sh b/device/testing/device-microsoft-talkman/talkman-charge-limit.sh
+new file mode 100644
+index 0000000000..13824d75ba
+--- /dev/null
++++ b/device/testing/device-microsoft-talkman/talkman-charge-limit.sh
+@@ -0,0 +1,41 @@
++#!/bin/sh
++# Stop charging at CHARGE_STOP percent and run from the charger alone ("bypass":
++# the charger chip's charging is inhibited while the USB input stays on), then
++# charge again when the battery falls to CHARGE_START percent. Settings in
++# /etc/talkman-charge-limit.conf. Needs kernel 6.18.66-r3 or later (the
++# charge_behaviour property of the qcom-smbchg USB power supply).
++# CHARGE_STOP=0 turns the limit off.
++CHARGE_STOP=80
++CHARGE_START=75
++INTERVAL=30
++[ -r /etc/talkman-charge-limit.conf ] && . /etc/talkman-charge-limit.conf
++
++U=/sys/class/power_supply/qcom-smbchg-usb
++B=/sys/class/power_supply/battery
++W=$U/charge_behaviour
++
++# wait for the charger driver (it loads from the initramfs)
++i=0; while [ ! -e "$W" ] && [ $i -lt 120 ]; do sleep 1; i=$((i + 1)); done
++[ -e "$W" ] || { echo "no $W: kernel without charge_behaviour, charge limit not available"; exit 0; }
++[ "$CHARGE_STOP" -gt 0 ] 2>/dev/null || { echo "charge limit off (CHARGE_STOP=$CHARGE_STOP)"; echo auto > "$W"; exit 0; }
++
++set_mode() { # auto | inhibit-charge
++	case "$(cat "$W")" in
++	*"[$1]"*) ;;
++	*) echo "$1" > "$W" && echo "charge_behaviour -> $1 (battery $cap%)" ;;
++	esac
++}
++
++echo "charge limit: stop at $CHARGE_STOP%, charge again at $CHARGE_START% (every ${INTERVAL}s)"
++while :; do
++	cap=$(cat "$B/capacity" 2>/dev/null)
++	online=$(cat "$U/online" 2>/dev/null)
++	if [ -n "$cap" ]; then
++		if [ "$online" = 1 ] && [ "$cap" -ge "$CHARGE_STOP" ]; then
++			set_mode inhibit-charge
++		elif [ "$cap" -le "$CHARGE_START" ] || [ "$online" != 1 ]; then
++			set_mode auto
++		fi
++	fi
++	sleep "$INTERVAL"
++done
 diff --git a/device/testing/device-microsoft-talkman/talkman-display-off.c b/device/testing/device-microsoft-talkman/talkman-display-off.c
 new file mode 100644
 index 0000000000..222d5ea7c1
@@ -9574,8 +9669,134 @@ index 0000000000..3b15c12e55
 +-- 
 +2.53.0
 +
+diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0034-power-supply-qcom-smbchg-charge_behaviour-inhibit-charge.patch b/device/testing/linux-postmarketos-qcom-msm8994/0034-power-supply-qcom-smbchg-charge_behaviour-inhibit-charge.patch
+new file mode 100644
+index 0000000000..c7a8aa2796
+--- /dev/null
++++ b/device/testing/linux-postmarketos-qcom-msm8994/0034-power-supply-qcom-smbchg-charge_behaviour-inhibit-charge.patch
+@@ -0,0 +1,120 @@
++From c42dc76baa2e8ef4549f454e3b53aea3ab66f6b8 Mon Sep 17 00:00:00 2001
++From: Ankit <ankits@outlook.sg>
++Date: Sat, 5 Dec 2026 23:39:51 +0530
++Subject: [PATCH] power: supply: qcom-smbchg: charge_behaviour (inhibit-charge)
++
++Expose the standard "charge_behaviour" property on the USB power supply
++with "auto" and "inhibit-charge". Inhibit clears the charger's charging
++enable bit while the USB input stays on, so the system runs from the wall
++charger and the battery is neither charged nor (with enough input current)
++discharged. Userspace uses it to stop charging at a set level and resume
++below another.
++
++The inhibit flag is kept in the chip and applied inside
++smbchg_charging_enable(), because the input policy re-enables charging on
++every USB event; the status reads "not charging" while inhibited.
++
++Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
++---
++ drivers/power/supply/qcom-smbchg.c | 29 ++++++++++++++++++++++++++++-
++ drivers/power/supply/qcom-smbchg.h |  2 ++
++ 2 files changed, 30 insertions(+), 1 deletion(-)
++
++diff --git a/drivers/power/supply/qcom-smbchg.c b/drivers/power/supply/qcom-smbchg.c
++index add3ce0..64b6b3b 100644
++--- a/drivers/power/supply/qcom-smbchg.c
+++++ b/drivers/power/supply/qcom-smbchg.c
++@@ -482,6 +482,10 @@ static int smbchg_charging_enable(struct smbchg_chip *chip, bool enable)
++ {
++ 	int ret;
++ 
+++	/* An inhibit request from userspace wins over every re-enable below. */
+++	if (chip->charge_inhibit)
+++		enable = false;
+++
++ 	ret = regmap_update_bits(chip->regmap,
++ 				 chip->base + SMBCHG_BAT_IF_CMD_CHG, CHG_EN_BIT,
++ 				 enable ? 0 : CHG_EN_BIT);
++@@ -1356,6 +1360,9 @@ static int smbchg_get_status(struct smbchg_chip *chip)
++ 	if (value & BAT_TCC_REACHED_BIT)
++ 		return POWER_SUPPLY_STATUS_FULL;
++ 
+++	if (chip->charge_inhibit)
+++		return POWER_SUPPLY_STATUS_NOT_CHARGING;
+++
++ 	return POWER_SUPPLY_STATUS_CHARGING;
++ }
++ 
++@@ -1409,6 +1416,11 @@ static int smbchg_get_property(struct power_supply *psy,
++ 			return ret;
++ 		val->intval = ret;
++ 		break;
+++	case POWER_SUPPLY_PROP_CHARGE_BEHAVIOUR:
+++		val->intval = chip->charge_inhibit ?
+++			POWER_SUPPLY_CHARGE_BEHAVIOUR_INHIBIT_CHARGE :
+++			POWER_SUPPLY_CHARGE_BEHAVIOUR_AUTO;
+++		break;
++ 	default:
++ 		dev_err(chip->dev, "Invalid property: %d\n", psp);
++ 		return -EINVAL;
++@@ -1429,6 +1441,17 @@ static int smbchg_set_property(struct power_supply *psy,
++ 	case POWER_SUPPLY_PROP_ONLINE:
++ 		ret = smbchg_usb_enable(chip, val->intval);
++ 		break;
+++	case POWER_SUPPLY_PROP_CHARGE_BEHAVIOUR:
+++		if (val->intval != POWER_SUPPLY_CHARGE_BEHAVIOUR_AUTO &&
+++		    val->intval != POWER_SUPPLY_CHARGE_BEHAVIOUR_INHIBIT_CHARGE)
+++			return -EINVAL;
+++		mutex_lock(&chip->lock);
+++		chip->charge_inhibit =
+++			val->intval == POWER_SUPPLY_CHARGE_BEHAVIOUR_INHIBIT_CHARGE;
+++		/* Charging stays off while inhibited, on again when "auto". */
+++		ret = smbchg_charging_enable(chip, true);
+++		mutex_unlock(&chip->lock);
+++		break;
++ 	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT:
++ 		/*
++ 		 * Prevent exceeding the maximum constant charge current
++@@ -1484,6 +1507,7 @@ static int smbchg_property_is_writeable(struct power_supply *psy,
++ {
++ 	switch (psp) {
++ 	case POWER_SUPPLY_PROP_ONLINE:
+++	case POWER_SUPPLY_PROP_CHARGE_BEHAVIOUR:
++ 	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT:
++ 	case POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT:
++ 	case POWER_SUPPLY_PROP_CURRENT_MAX:
++@@ -1506,7 +1530,8 @@ static enum power_supply_property smbchg_props[] = {
++ 	POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT,
++ 	POWER_SUPPLY_PROP_CURRENT_MAX,
++ 	POWER_SUPPLY_PROP_USB_TYPE,
++-	POWER_SUPPLY_PROP_CHARGE_TERM_CURRENT
+++	POWER_SUPPLY_PROP_CHARGE_TERM_CURRENT,
+++	POWER_SUPPLY_PROP_CHARGE_BEHAVIOUR
++ };
++ 
++ static const struct power_supply_desc smbchg_usb_psy_desc = {
++@@ -1516,6 +1541,8 @@ static const struct power_supply_desc smbchg_usb_psy_desc = {
++ 		     BIT(POWER_SUPPLY_USB_TYPE_SDP) |
++ 		     BIT(POWER_SUPPLY_USB_TYPE_DCP) |
++ 		     BIT(POWER_SUPPLY_USB_TYPE_CDP),
+++	.charge_behaviours = BIT(POWER_SUPPLY_CHARGE_BEHAVIOUR_AUTO) |
+++			     BIT(POWER_SUPPLY_CHARGE_BEHAVIOUR_INHIBIT_CHARGE),
++ 	.properties = smbchg_props,
++ 	.num_properties = ARRAY_SIZE(smbchg_props),
++ 	.get_property = smbchg_get_property,
++diff --git a/drivers/power/supply/qcom-smbchg.h b/drivers/power/supply/qcom-smbchg.h
++index 4f2bab9..ab90066 100644
++--- a/drivers/power/supply/qcom-smbchg.h
+++++ b/drivers/power/supply/qcom-smbchg.h
++@@ -258,6 +258,8 @@ struct smbchg_chip {
++ 	struct delayed_work src_det_work;
++ 	bool usb_present;
++ 	bool sdp_icl_from_host;
+++	/* charge_behaviour = inhibit-charge: input powers the system, no charging */
+++	bool charge_inhibit;
++ 	unsigned int typec_icl_ua;
++ 
++ 	const struct smbchg_data *data;
++-- 
++2.53.0
++
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/APKBUILD b/device/testing/linux-postmarketos-qcom-msm8994/APKBUILD
-index 229c7195ae..23e5867721 100644
+index 229c7195ae..b2a31ff963 100644
 --- a/device/testing/linux-postmarketos-qcom-msm8994/APKBUILD
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/APKBUILD
 @@ -2,8 +2,8 @@
@@ -9585,11 +9806,11 @@ index 229c7195ae..23e5867721 100644
 -pkgver=6.16
 -pkgrel=0
 +pkgver=6.18.66
-+pkgrel=2
++pkgrel=3
  pkgdesc="Mainline kernel for Qualcomm MSM8994/MSM8992 devices"
  arch="aarch64"
  _carch="arm64"
-@@ -26,11 +26,39 @@ makedepends="
+@@ -26,11 +26,40 @@ makedepends="
  
  _tag=${pkgver//_/-}
  source="
@@ -9625,13 +9846,14 @@ index 229c7195ae..23e5867721 100644
 +	0031-iommu-qcom_iommu-MSM8974-style-instances-for-the-Venus-IOMMU.patch
 +	0032-media-venus-MSM8994-MSM8992-support-and-talkman-Venus-node.patch
 +	0033-PCI-qcom-MSM8994-on-6.18-port-binding-with-the-bridge-PHY.patch
++	0034-power-supply-qcom-smbchg-charge_behaviour-inhibit-charge.patch
  "
 -builddir="$srcdir/linux-${_tag#v}"
 +builddir="$srcdir/linux-$pkgver"
  
  prepare() {
  	default_prepare
-@@ -45,7 +73,15 @@ build() {
+@@ -45,7 +74,15 @@ build() {
  
  package() {
  	mkdir -p "$pkgdir"/boot
@@ -9648,7 +9870,7 @@ index 229c7195ae..23e5867721 100644
  		ARCH="$_carch" \
  		INSTALL_PATH="$pkgdir"/boot \
  		INSTALL_MOD_PATH="$pkgdir" \
-@@ -58,7 +94,35 @@ package() {
+@@ -58,7 +95,36 @@ package() {
  }
  
  sha512sums="
@@ -9686,6 +9908,7 @@ index 229c7195ae..23e5867721 100644
 +d8dd092cb7e4884fe30a6d590d965acd58a981b24e41478cb204485530daea08cbceb985d1eeff438c57bbc35f457b2470f20f5a0f8d100c130b6d0c847d2433  0031-iommu-qcom_iommu-MSM8974-style-instances-for-the-Venus-IOMMU.patch
 +2c85e9a14b6926f1636ae03afc8076f24fd7a326da09cc1c10759f245073519ed15513e98c0be80634395a12cd1c8797a5b5176038516ec9c599ba0b2465065e  0032-media-venus-MSM8994-MSM8992-support-and-talkman-Venus-node.patch
 +19b7d2af96c7d51e259fcc64b7df3d7af8cda8ca2f71d96d9a29a495d885dec54d7ec827eb3b1410f87127cd577f66e9213eefc266a07d128d04668b3f18cecd  0033-PCI-qcom-MSM8994-on-6.18-port-binding-with-the-bridge-PHY.patch
++6c171b75cf2430fc5657d9697eae7da99e95e4b59487aa4d979c1cd30a135e309471722b4692460f0bb1a808e80849fb91fdeafa811d16600958efd0c5587417  0034-power-supply-qcom-smbchg-charge_behaviour-inhibit-charge.patch
  "
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/config-postmarketos-qcom-msm8994.aarch64 b/device/testing/linux-postmarketos-qcom-msm8994/config-postmarketos-qcom-msm8994.aarch64
 index dc29dcd822..0921789451 100644

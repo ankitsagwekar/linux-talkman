@@ -3,7 +3,7 @@ maintainer="Ankit <ankits@outlook.sg>"
 pkgname=device-microsoft-talkman
 pkgdesc="Microsoft Lumia 950"
 pkgver=1
-pkgrel=13
+pkgrel=14
 url="https://postmarketos.org"
 license="MIT"
 arch="aarch64"
@@ -26,6 +26,9 @@ source="
 	talkman-display-off.c
 	talkman-panel-off.service
 	talkman-panel-off.timer
+	talkman-charge-limit.sh
+	talkman-charge-limit.service
+	talkman-charge-limit.conf
 	talkman-wifi.service
 	talkman-venus.conf
 	90-talkman-bluetooth-off.rules
@@ -69,6 +72,17 @@ package() {
 	ln -s /usr/lib/systemd/system/talkman-panel-off.timer \
 		"$pkgdir"/etc/systemd/system/timers.target.wants/talkman-panel-off.timer
 
+	# Charge limit: stop charging at 80 %, run from the charger, charge again
+	# at 75 % (needs the charge_behaviour property, kernel 6.18.66-r3+)
+	install -Dm755 "$srcdir"/talkman-charge-limit.sh \
+		"$pkgdir"/usr/libexec/talkman-charge-limit.sh
+	install -Dm644 "$srcdir"/talkman-charge-limit.service \
+		"$pkgdir"/usr/lib/systemd/system/talkman-charge-limit.service
+	install -Dm644 "$srcdir"/talkman-charge-limit.conf \
+		"$pkgdir"/etc/talkman-charge-limit.conf
+	ln -s /usr/lib/systemd/system/talkman-charge-limit.service \
+		"$pkgdir"/etc/systemd/system/multi-user.target.wants/talkman-charge-limit.service
+
 	# Venus video codec: experimental, not loaded automatically (needs the
 	# Lumia firmware qcvss8994.mbn; load by hand, see README)
 	install -Dm644 "$srcdir"/talkman-venus.conf \
@@ -89,6 +103,9 @@ bae0342330232ce14135232af18125a8ba725f8174af2dfcfd0152c71f50f2e684e29f3f77ba30d0
 e480a4e32775deba4de8dc5e93a39672b4fb0b741a0165779d9654fe2b47333c80b903c23d0ce16a6b82b5c20a0c0c01682f1f047696dfece80fd22039485c9d  talkman-display-off.c
 240a48b4529918ed2ecd588f164f2b039153b9994f31b9f6608dc0a932b3e0d6a4243fbdcd87287f8cd92055941a63883cca5cae96b66fa0542f029fdf8db190  talkman-panel-off.service
 6f3b3f3191a9970612cac857c5505f36821512a3f6eed8bb91afe20c95d2e8eebf2fbfb315108d7cb64db7e46eb529a71c4b7d5ca069cbc92a41c5e48299fbed  talkman-panel-off.timer
+31281788c37477ba52924950110fab69ad5f62750bb030521912db453e156749173dd819e9a519c9723d03748cb0dc2143fc71c812f8e5692303ccb047a6c061  talkman-charge-limit.sh
+5e510674b5b1cb610cefe3af3a39b950553f83f799cb8d395a37600678cb1b40e9f051ed50f87edd6b0297c3e773ed3469dd10b407912eccf26f07c56f1bf16a  talkman-charge-limit.service
+cd951f40d7df3837bfc6031d8090f9d014e0dffc4744a6f8f0a702de6ed3e837598e33a361a25a7688c3e7fcc8b3525de6535744bb4f23cc3a0943152b45087f  talkman-charge-limit.conf
 7e0713f89661feab461fe63cfb69e70186a2d4ed74f767b6d0f1d8b801e490071219df11851a84274172a1cc889a6dc54a63a4124b1ebb0483da5d69612f16da  talkman-wifi.service
 45dbc84d8777d1810981a7d64970ea66a6a5a833da6d63f1d37f9c69ab381b4ab50c636822060dee0f90e8b2d95954df265613d9ad08da24ccef3233d8c77878  talkman-venus.conf
 5afb1d0e07670dc15e7250648467921ae768aadfb818fe0e50231210ad4d2053a9a5f78f3e69d6c1d6640efc355080668c4d017bdd3386c1157f0324a6d00584  90-talkman-bluetooth-off.rules
