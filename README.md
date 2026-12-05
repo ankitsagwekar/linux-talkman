@@ -3,11 +3,13 @@
 Install guide for the postmarketOS **v26.06** (stable) port in this folder.
 
 - Device: Microsoft Lumia 950 (`microsoft-talkman`, Snapdragon 808 / MSM8992)
-- Kernel: `linux-postmarketos-qcom-msm8994` 6.16-r46 (mainline + USB, Wi-Fi,
-  battery, idle states, thermistors, screen blank, RPM fix, plus parked CPU
-  scaling and an untested Venus driver; patches 0002-0032). Device package
-  `device-microsoft-talkman` r8. Frozen known-good r39 copy in `stable/r39/`.
-- Status: **frozen 2026-11-15.** Everything below "Works" is tested on the phone.
+- Kernel: `linux-postmarketos-qcom-msm8994` 6.16-r55 (mainline + USB
+  networking, Wi-Fi, battery, idle states, thermistors, screen blank, RPM fix,
+  plus an untested Venus driver; patches 0002-0015 and 0020-0032).
+  Device package `device-microsoft-talkman` r13.
+- CPU frequency scaling was **removed** in r48 (see "CPU clocks"). USB host
+  mode was tried in r49-r54 and **removed** in r55 (see "USB host mode").
+  Everything below "Works" is tested on the phone.
 - User: `ankit`, hostname: `lumia950`, UI: console
 - Boot chain: Windows Boot Manager -> BootShim -> Lumia UEFI -> GRUB -> Linux
   (the image's systemd-boot does not start on this 2020 UEFI; GRUB lives on
@@ -25,14 +27,14 @@ Install guide for the postmarketOS **v26.06** (stable) port in this folder.
 | USB networking to a PC + SSH (172.16.42.1) | Works |
 | Wi-Fi (QCA6174), joins saved networks by itself ~65 s after boot | Works |
 | Bluetooth (hci0) | Radio off by default (driver must stay loaded: Wi-Fi needs it); `tools/bluetooth-off.sh on` turns it on |
-| CPU frequency scaling (A53 600-960 MHz, A57 384-768 MHz) | **Parked**: in the kernel but not loaded at boot (A57 freezes under load), see below |
+| CPU frequency scaling | **Removed** (r48): all 6 cores run at the firmware clocks, see "CPU clocks" |
 | Venus video decoder/encoder (H.264, MPEG-2/4, VC-1, VP8) | Experimental, **untested**, not loaded at boot, see below |
-| USB host via USB-C OTG (Ethernet, flash drive, HDD) | Experimental (new UC120 driver) |
+| USB host via USB-C (hubs, Ethernet adapters, disks) | **Not working**: the port is device-only (USB networking to a PC), see "USB host mode" |
 | Charging (SMBCHG) | Works on a wall charger (~1.2 A); a PC USB port cannot cover the idle draw, so the battery drains slowly there |
 | Battery percentage, voltage, current, temperature (`/sys/class/power_supply/battery`) | Works |
 | CPU idle states (PSCI) | Works |
-| Screen blanks after 3 minutes without a key press (black, AMOLED pixels off); volume up wakes it | Works (r42+) |
-| Board temperature sensors (`/sys/class/thermal`): CPU throttling at 65 °C, shutdown at 115 °C | Works (r40+; node names fixed in r46) |
+| Display off 3 minutes after boot (panel and display pipeline powered down, ~106 mA saved; back on only with a reboot) | Works (device package r13) |
+| Board temperature sensors (`/sys/class/thermal`): shutdown at 115 °C | Works (r40+; node names fixed in r46; no throttling, as there is no CPU scaling) |
 | Camera keys | Removed (the focus key reads as held and blocked screen blanking) |
 | Power button, native display, GPU, audio, camera, mobile data | Not working |
 
@@ -284,12 +286,118 @@ longer boots, put it in mass-storage mode and run
 
 ### Wi-Fi
 
-`talkman-wifi.service` powers the Wi-Fi chip at boot; `wlan0` appears about a
-minute after boot. Add a network once (type the password at the prompt):
+`talkman-wifi.service` powers the Wi-Fi chip (QCA6174, 2.4 and 5 GHz) at boot;
+`wlan0` appears about a minute after boot. NetworkManager saves every network
+you join and reconnects to it by itself after a reboot.
+
+Run these on the phone: on its console, or over SSH from the PC
+(`ssh ankit@172.16.42.1`, USB cable).
+
+1. Check that the Wi-Fi interface is up:
+
+   ```bash
+   nmcli dev status
+   ```
+
+   `wlan0` should be listed as `wifi`. If it is missing, wait a minute after
+   boot, or check `systemctl status talkman-wifi`.
+
+2. List the networks in range:
+
+   ```bash
+   nmcli dev wifi list
+   ```
+
+3. Join a network. `--ask` prompts for the password, so it never ends up in
+   your shell history:
+
+   ```bash
+   sudo nmcli dev wifi connect YOUR-SSID --ask
+   ```
+
+   For a hidden network add `hidden yes`:
+
+   ```bash
+   sudo nmcli dev wifi connect YOUR-SSID --ask hidden yes
+   ```
+
+4. Check that it is connected and note the phone's Wi-Fi address (use it for
+   SSH over Wi-Fi: `ssh ankit@ADDRESS`):
+
+   ```bash
+   nmcli -t -f DEVICE,STATE,CONNECTION dev
+   ```
+
+   ```bash
+   ip -4 addr show wlan0
+   ```
+
+From the PC in one go (type the phone's sudo password, then the Wi-Fi
+password):
 
 ```bash
 ssh -t ankit@172.16.42.1 'sudo nmcli dev wifi connect YOUR-SSID --ask'
 ```
+
+Manage saved networks:
+
+```bash
+nmcli con show
+```
+
+```bash
+sudo nmcli con down YOUR-SSID
+```
+
+```bash
+sudo nmcli con up YOUR-SSID
+```
+
+```bash
+sudo nmcli con delete YOUR-SSID
+```
+
+With several saved networks, the phone prefers the one with the higher
+priority:
+
+```bash
+sudo nmcli con modify YOUR-SSID connection.autoconnect-priority 10
+```
+
+If Wi-Fi does not come up after a reboot: Bluetooth's driver must stay loaded
+(Wi-Fi does not start without it), and the chip can take up to about two
+minutes to appear. `journalctl -b -u talkman-wifi` shows what the service did.
+
+### Display off after 3 minutes (saves about 106 mA)
+
+There is no display driver on this kernel: the UEFI's display setup keeps
+running and the 3-minute console blank only draws black frames. So 3 minutes
+after boot, `talkman-panel-off.timer` runs `/usr/libexec/talkman-display-off`,
+which stops the display controller pushing frames to the panel and holds the
+panel in reset (GPIO 78). Measured on the battery current:
+
+| Step | Saving |
+|---|---|
+| panel held in reset | about 44-53 mA |
+| frame push stopped (MDP auto-refresh, both DSI interfaces) | about 62 mA |
+| **total** | **about 106 mA** |
+
+**The screen can not be turned back on without a reboot** (releasing the
+panel reset is not enough: the panel needs the start-up commands only the UEFI
+sends). SSH over Wi-Fi or USB keeps working. To keep the screen on:
+
+- for one boot: add `talkman.panel=on` to the `linux` line in GRUB;
+- until you change it back:
+
+  ```bash
+  ssh -t ankit@172.16.42.1 'sudo systemctl disable talkman-panel-off.timer'
+  ```
+
+  (`enable` switches it on again.)
+
+The camera, GPU and Venus video blocks are already powered down (their power
+domains are off), so they cost nothing. The GPU's supply rail (VDD_GFX) must
+stay on: turning it off kills the RPM (see the RPM notes).
 
 ### Bluetooth
 
@@ -298,31 +406,26 @@ at boot. The `hci_uart` driver stays loaded because Wi-Fi does not come up
 without it. Turn the radio on or off with `sh ~/talkman/tools/bluetooth-off.sh on`
 (or `off`).
 
-### CPU frequency scaling (parked)
+### CPU clocks (no frequency scaling)
 
-The kernel has the CPU clock driver (`clk-cpu-8994`, modules) and the OPP tables
-(A53 600-960 MHz, A57 384-768 MHz), and the device package installs
-`talkman-cpufreq.service`, but the service is **not enabled**: the phone still
-freezes when the A57 cluster switches clocks under load. The CPUs run at the
-clocks the UEFI left. What is known:
+All six cores run at the clocks the Lumia UEFI sets: the four A53 cores at
+about 780 MHz (estimated from the benchmark below) and the two A57 cores at
+384 MHz. Mainline4Lumia's Lumia 950
+kernel does the same; there is no working CPU scaling for this phone.
 
-- A57 mux writes must happen with the other CPUs stopped (`stop_machine`), and
-  the PLLs the firmware left "on" have to be parked at probe (patch 0019).
-- The A57 "ACC" registers are secure-only on the Lumia (SCM write returns
-  -EOPNOTSUPP, a direct write hangs), so the A57 cannot go above 768 MHz.
-- A settle delay per step (`clk_cpu_8994.settle_us`, default 10000) made loading
-  survive, but not sustained load.
+Kernel r36-r47 carried an experimental clock driver (`clk-cpu-8994`, patches
+0016-0019 and 0033, now in `patches-dropped/cpu-scaling/`). It was removed in
+r48 because it was not worth it:
 
-To test it again (the modules are installed with
-`sh ~/talkman/tools/install-cpufreq.sh`; `tools/cpufreq-test.sh` and
-`tools/cpufreq-stress.sh` drive it by hand):
+- Changing the A57 clock hangs the phone (its "ACC" registers are secure-only on
+  the Lumia), so scaling needed the A57 cores switched off (`maxcpus=4`).
+- Even then, A53-only scaling (600-960 MHz) froze the phone after 6-10 minutes
+  of full load.
+- The gain was small: one A53 core at 960 MHz finished a benchmark in 8.75 s,
+  against 10.8 s at the firmware clock (about 20 % faster). That is less than
+  the throughput of the two A57 cores it cost.
 
-```bash
-ssh -t ankit@172.16.42.1 'sudo systemctl enable --now talkman-cpufreq'
-```
-
-If the phone dies while the modules load, the next boot skips them and leaves
-`/var/lib/talkman-cpufreq.loading`; delete that file to try again.
+`tools/cpu-bench.sh` times a fixed workload on each core and on all of them.
 
 ### Venus video codec (experimental, untested)
 
@@ -349,27 +452,31 @@ sh ~/talkman/tools/install-venus.sh
 sh ~/talkman/tools/venus-test.sh
 ```
 
-Run `install-venus.sh` after the r46 kernel is installed, so it copies the r46
+Run `install-venus.sh` after the r55 kernel is installed, so it copies the r55
 modules.
 
-### Testing USB host mode (experimental)
+### USB host mode (not working, removed in r55)
 
-1. Unplug from the PC.
-2. Connect a **USB-C OTG adapter** with a USB Ethernet dongle or a flash drive.
-   Try this before the HD-500 dock.
-3. Check what happened (over SSH, or on the phone's console):
+The USB-C port only works as a USB device (USB networking to a PC). Host mode
+(hub, Ethernet adapter, disk) was tried in kernels r49-r54 and taken out again.
+What was learned, for anyone picking it up (patches and test scripts are in
+`linux-postmarketos-qcom-msm8994/patches-dropped/usb-host/`):
 
-   ```bash
-   dmesg | grep -iE 'uc120|smbchg|role|xhci|r8152|ax88179'
-   ```
-
-   ```bash
-   cat /sys/class/typec/port0/data_role /sys/class/usb_role/*/role
-   ```
-
-   ```bash
-   ip link
-   ```
+- The DWC3 controller and xHCI work as a host once the port is put in host
+  mode by hand. A WCH CH336 hub and its CH397 Ethernet (`cdc_ether`) came up,
+  got DHCP and passed traffic.
+- That needs the host-mode USB2 PHY tuning `0x00D1C9A7` (MSM8994 downstream
+  `qcom,hsphy-host-init`); with the Lumia's device tuning `0x00D1D9A4` hubs fail
+  with `error -71`. USB CDC Ethernet adapters also need NetworkManager to keep
+  their real MAC address (postmarketOS sets a random "stable" one).
+- The UC120 USB-C chip, which should detect attached devices and switch the
+  role, never answers over SPI (every register reads 0). Its SPI clock pin
+  (GPIO 56) was missing from the pin setup. The boot firmware does load its
+  FPGA bitstream, and pulsing its reset (PMI8994 GPIO 4) from Linux resets the
+  whole phone, so never do that.
+- A powered hub could not charge the phone well enough in host mode (no USB-PD
+  negotiation without the UC120). With the weak battery the phone browned out
+  and boot-looped, so host mode is not safe on this phone as it is.
 
 ---
 
@@ -403,17 +510,16 @@ sudo dd if=~/lumia950-emmc-backup.img of=/dev/sdX bs=4M status=progress conv=fsy
 
 | Path | Contents |
 |---|---|
-| `device-microsoft-talkman/` | Device package r8 (deviceinfo, kernel command line, initramfs modules, Wi-Fi and USB-debug services, parked CPU-scaling service, Bluetooth-off rule, Venus module block) |
-| `linux-postmarketos-qcom-msm8994/v26.06-talkman.patch` | All pmaports changes (device package + kernel r46); apply to pmaports v26.06 |
-| `linux-postmarketos-qcom-msm8994/patches/` | The kernel patches on their own (0002-0032) |
-| `linux-postmarketos-qcom-msm8994/patches-dropped/` | Superseded patches, kept for reference |
+| `device-microsoft-talkman/` | Device package r13 (deviceinfo, kernel command line, initramfs modules, Wi-Fi and USB-debug services, display-off timer, Bluetooth-off rule, Venus module block) |
+| `linux-postmarketos-qcom-msm8994/v26.06-talkman.patch` | All pmaports changes (device package + kernel r55); apply to pmaports v26.06 |
+| `linux-postmarketos-qcom-msm8994/patches/` | The kernel patches on their own (0002-0015, 0020-0032) |
+| `linux-postmarketos-qcom-msm8994/patches-dropped/` | Superseded patches, kept for reference: `cpu-scaling/` (the removed CPU clock driver), `usb-host/` (USB host mode and UC120 work, with its test scripts in `usb-host/tools/`) |
 | `update/grub-efiesp.cfg` | The GRUB config installed on EFIESP (two entries, `consoleblank=180`) |
-| `stable/r39/` | Frozen known-good kernel r39: patches, device package, notes (`NOTES.md`) |
 | `next/patches/` | Carry-over patch for EpicLPer's 7.2-based octagon tree (built, not tested) |
-| `tools/` | Install and update: `ota-update.sh`, `recover-kernel.sh`, `install-grub-cfg.sh`, `install-modules.sh`, `install-wifi-service.sh`, `install-cpufreq.sh`, `install-venus.sh`, `get-venus-fw.sh`, `make-image.sh`, `usb-internet.sh`, `add-wifi.sh`. Settings: `screen-blank.sh`, `bluetooth-off.sh`. Diagnostics: `crash-log.sh`, `blank-diag.sh`, `cpufreq-test.sh`, `cpufreq-stress.sh`, `venus-test.sh`, `rpm-watch`, and the older `pcie-*`, `wifi-*`, `talkman-usb-exp*`, `regpoke.c` |
+| `tools/` | Install and update: `ota-update.sh`, `recover-kernel.sh`, `install-grub-cfg.sh`, `install-modules.sh`, `install-wifi-service.sh`, `install-venus.sh`, `get-venus-fw.sh`, `make-image.sh`, `build-packages.sh`, `usb-internet.sh`, `add-wifi.sh`. Settings: `screen-blank.sh`, `bluetooth-off.sh`. Diagnostics: `crash-log.sh`, `blank-diag.sh`, `cpu-bench.sh`, `display-regs.sh`, `display-off-test.sh`, `panel-off.sh`, `clk-on.sh`, `venus-test.sh`, `rpm-watch`, and the older `pcie-*`, `wifi-*`, `talkman-usb-exp*`, `regpoke.c` |
 
 Not in git (see `.gitignore`): built packages and images (`ota/`, `update/`
-binaries, `stable/*/image/`, `*.apk`), the 7.2 source tarball, logs, and
+binaries, `image/`, `*.apk`), the 7.2 source tarball, logs, and
 `firmware/` (proprietary Qualcomm firmware from the phone).
 
 ## Credits

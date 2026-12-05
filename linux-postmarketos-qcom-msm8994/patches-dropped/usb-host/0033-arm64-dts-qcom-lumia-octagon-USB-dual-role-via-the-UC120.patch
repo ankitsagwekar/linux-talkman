@@ -1,0 +1,72 @@
+From 10a05964183df3ddc7843ba9813ec6b1daaf6439 Mon Sep 17 00:00:00 2001
+From: Ankit <ankits@outlook.sg>
+Date: Thu, 3 Dec 2026 18:44:11 +0530
+Subject: [PATCH] arm64: dts: qcom: lumia-octagon: USB dual role via the UC120
+
+Put DWC3 back in OTG mode with a USB role switch linked to the UC120
+USB-C connector, so the UC120 driver can switch the port to host when a
+hub, Ethernet adapter or disk is attached (and supply VBUS unless a
+powered hub already does). Peripheral (USB gadget networking) stays the
+default role. This undoes the role-switch removal of patch 0007, which
+kept the port peripheral-only while the gadget was brought up.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../dts/qcom/msm8994-msft-lumia-octagon.dtsi  | 26 +++++++++++++++----
+ 1 file changed, 21 insertions(+), 5 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
+index 407414b..c989fe8 100644
+--- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
+@@ -534,6 +534,12 @@
+ 			try-power-role = "sink";
+ 			data-role = "dual";
+ 			typec-power-opmode = "default";
++
++			port {
++				uc120_hs_out: endpoint {
++					remote-endpoint = <&usb3_role_switch_in>;
++				};
++			};
+ 		};
+ 	};
+ };
+@@ -1028,10 +1034,6 @@
+ 	cd-gpios = <&pm8994_gpios 8 GPIO_ACTIVE_LOW>;
+ };
+ 
+-/*
+- * Peripheral only for now, as in the Android4Lumia950/EpicLPer trees where
+- * the USB gadget is known to work. Host mode via the UC120 comes later.
+- */
+ &usb3 {
+ 	/*
+ 	 * Windows (Lumia ACPI, URS0/UFN0 D0 state) keeps the CXO buffer
+@@ -1062,8 +1064,22 @@
+ 	qcom,hsphy-init = <0x00d1d9a4>;
+ };
+ 
++/*
++ * Dual role: the UC120 Type-C PHY switches DWC3 to host when a device (hub,
++ * Ethernet adapter, disk) is attached and back to peripheral (USB gadget,
++ * SSH to the PC) otherwise. Peripheral stays the default until it reports
++ * an attach.
++ */
+ &usb3_dwc3 {
+-	dr_mode = "peripheral";
++	dr_mode = "otg";
++	usb-role-switch;
++	role-switch-default-mode = "peripheral";
++
++	port {
++		usb3_role_switch_in: endpoint {
++			remote-endpoint = <&uc120_hs_out>;
++		};
++	};
+ };
+ 
+ &tlmm {
+-- 
+2.53.0
+

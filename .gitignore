@@ -5,7 +5,7 @@ ota/
 update/vmlinuz
 update/initramfs
 update/*.dtb
-stable/*/image/
+image/
 next/*.tar.gz
 
 # Proprietary Qualcomm firmware copied from the phone (tools/get-venus-fw.sh)

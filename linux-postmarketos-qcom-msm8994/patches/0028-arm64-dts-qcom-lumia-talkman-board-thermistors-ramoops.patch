@@ -1,31 +1,31 @@
+From 7100cd359ba7c5c752efac68f29a37fcdc53d20b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
-Subject: [PATCH] arm64: dts: qcom: lumia-talkman: board thermistors, CPU throttling, ramoops
+Date: Mon, 30 Nov 2026 09:44:18 +0530
+Subject: [PATCH] arm64: dts: qcom: lumia-talkman: board thermistors and
+ ramoops
 
-Board thermistors on the PM8994 VADC with critical trips (EpicLPer
-59975118), a 65 C passive trip on msm-therm that throttles both CPU clusters
-through cpufreq, and a ramoops region so the kernel log survives a freeze.
-
+Board thermistors on the PM8994 VADC (EpicLPer 59975118), each with a
+115 C critical trip, and a ramoops region so the kernel log survives a
+freeze. No passive trips: the Lumia port has no CPU frequency scaling,
+so there is no cooling device to throttle.
 ---
---- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts	2026-11-15 04:55:53.219577681 +0530
-+++ b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts	2026-11-15 04:56:41.521066622 +0530
-@@ -7,6 +7,7 @@
- /dts-v1/;
- 
- #include <dt-bindings/clock/qcom,msm8994-cpu.h>
-+#include <dt-bindings/thermal/thermal.h>
- 
- #include "msm8992.dtsi"
- #include "msm8994-msft-lumia-octagon.dtsi"
-@@ -300,3 +301,189 @@
+ .../msm8992-msft-lumia-octagon-talkman.dts    | 168 ++++++++++++++++++
+ 1 file changed, 168 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
+index 5ab762d..acfae54 100644
+--- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
++++ b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
+@@ -156,3 +156,171 @@
  &cpu5 {
  	cpu-idle-states = <&big_cpu_sleep_0>;
  };
 +
 +/*
 + * Board thermistors on the PM8994 VADC (EpicLPer 59975118, from the 3.10
-+ * mmo/common/adc.dtsi PU1 AMUX channels). msm-therm sits next to the SoC:
-+ * besides the critical trip it throttles both CPU clusters through cpufreq
-+ * from 65 C (only in effect while CPU frequency scaling is loaded).
++ * mmo/common/adc.dtsi PU1 AMUX channels), each with a critical trip that
++ * shuts the phone down at 115 C. There is no CPU frequency scaling on this
++ * phone, so there is nothing to throttle (no passive trips).
 + */
 +/ {
 +	msm_therm: msm-therm {
@@ -70,28 +70,10 @@ through cpufreq, and a ramoops region so the kernel log survives a freeze.
 +			thermal-sensors = <&msm_therm>;
 +
 +			trips {
-+				msm_therm_passive: msm-therm-passive {
-+					temperature = <65000>;
-+					hysteresis = <3000>;
-+					type = "passive";
-+				};
-+
 +				msm_therm_crit: msm-therm-crit {
 +					temperature = <115000>;
 +					hysteresis = <2000>;
 +					type = "critical";
-+				};
-+			};
-+
-+			cooling-maps {
-+				map0 {
-+					trip = <&msm_therm_passive>;
-+					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-+							 <&cpu1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-+							 <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-+							 <&cpu3 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-+							 <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-+							 <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
 +				};
 +			};
 +		};
@@ -206,3 +188,6 @@ through cpufreq, and a ramoops region so the kernel log survives a freeze.
 +		max-reason = <3>;
 +	};
 +};
+-- 
+2.53.0
+

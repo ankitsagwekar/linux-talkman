@@ -1,0 +1,13 @@
+[Unit]
+Description=USB host mode on the Lumia 950 USB-C port (GRUB "USB host" entry)
+ConditionKernelCommandLine=dwc3_qcom_legacy.usb_host=1
+After=systemd-modules-load.service
+Before=NetworkManager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/talkman-usb-host.sh
+
+[Install]
+WantedBy=multi-user.target

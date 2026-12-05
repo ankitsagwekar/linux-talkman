@@ -1,0 +1,9 @@
+[Unit]
+Description=Lumia 950: power the display panel down 3 minutes after boot
+
+[Timer]
+OnBootSec=3min
+Unit=talkman-panel-off.service
+
+[Install]
+WantedBy=timers.target

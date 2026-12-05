@@ -3,9 +3,9 @@
 #   1. pmbootstrap shutdown && pmbootstrap install --split      (you: asks passwords)
 #   2. sh ~/talkman/tools/make-image.sh [output-dir]
 # Writes root image, boot image and the loose boot files (vmlinuz, initramfs,
-# dtb, grub.cfg) to the output dir (default ~/talkman/stable/r39/image).
+# dtb, grub.cfg) to the output dir (default ~/talkman/image).
 set -eu
-out="${1:-$HOME/talkman/stable/r39/image}"
+out="${1:-$HOME/talkman/image}"
 W="$HOME/.local/var/pmbootstrap"
 src="$W/chroot_native/home/pmos/rootfs"
 root="$src/microsoft-talkman-root.img"; boot="$src/microsoft-talkman-boot.img"
@@ -26,7 +26,7 @@ $DBG -w -R "sif /etc/fstab mode 0100644" "$img" 2>/dev/null
 $DBG -R 'cat /etc/fstab' "$img" 2>/dev/null
 
 echo "== services: make sure the talkman units are enabled"
-for u in talkman-wifi talkman-cpufreq talkman-usb-debug; do
+for u in talkman-wifi talkman-usb-debug; do
 	if $DBG -R "stat /usr/lib/systemd/system/$u.service" "$img" 2>/dev/null | grep -q "Inode:"; then
 		$DBG -R "stat /etc/systemd/system/multi-user.target.wants/$u.service" "$img" 2>/dev/null | grep -q "Inode:" || \
 			$DBG -w -R "symlink /etc/systemd/system/multi-user.target.wants/$u.service /usr/lib/systemd/system/$u.service" "$img" 2>/dev/null

@@ -1,0 +1,298 @@
+From 500a7c9e8e946f758c39b92f68efd8993e3fe9c8 Mon Sep 17 00:00:00 2001
+From: Ankit <ankits@outlook.sg>
+Date: Thu, 3 Dec 2026 19:14:24 +0530
+Subject: [PATCH] usb: typec: uc120: FPGA upload (opt-in), SPI mode switch,
+ reinit
+
+Bring-up tools for the UC120 (iCE5LP-2K FPGA) on the Lumia 950:
+
+- fpga=1 re-uploads the bitstream at probe with the iCE40 SPI slave
+  sequence of drivers/fpga/ice40-spi.c (CRESET_B/CDONE from the DT,
+  firmware-name, default lattice/uc120.bin). Off by default: on the
+  Lumia 950 the boot firmware already configures the FPGA (CDONE high at
+  boot), and pulsing CRESET_B from Linux resets the whole phone within
+  ~300 ms, even on a legacy A-to-C charger. fpga_stop=1/2/3 stops after
+  the firmware load / reset pulse / bitstream, logging each step.
+- spi_clk_mode (0644, -1 = device tree): SPI mode 0-3 for register
+  access, applied before the next transfer. iCE40 parts usually need
+  mode 3 while the node describes none.
+- reinit (sysfs, write-only): redo the D0 register writes, e.g. after
+  changing the SPI mode.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ drivers/usb/typec/uc120.c | 213 +++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 212 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/usb/typec/uc120.c b/drivers/usb/typec/uc120.c
+index 2f5a06e..4008368 100644
+--- a/drivers/usb/typec/uc120.c
++++ b/drivers/usb/typec/uc120.c
+@@ -12,6 +12,7 @@
+ #include <linux/gpio/consumer.h>
+ #include <linux/interrupt.h>
+ #include <linux/irq.h>
++#include <linux/delay.h>
+ #include <linux/jiffies.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+@@ -125,6 +126,191 @@ static unsigned int spi_mode;
+ module_param(spi_mode, uint, 0644);
+ MODULE_PARM_DESC(spi_mode, "Register read framing: 0 = full duplex (Windows), 1 = command then read");
+ 
++/*
++ * The UC120 is an iCE5LP-2K FPGA that holds no configuration of its own: the
++ * stock Lumia firmware (and Lumia950XLPkg LiCE40SpiConfigDxe, when built in)
++ * uploads the USB-C PHY bitstream at every boot. Do it here, with the iCE40
++ * SPI slave sequence of drivers/fpga/ice40-spi.c.
++ */
++/*
++ * Off by default: on the Lumia 950 the boot firmware already configures the
++ * FPGA (CDONE is high at boot), and pulsing CRESET_B from Linux resets the
++ * whole phone within ~300 ms, even on a legacy charger. Only for bring-up.
++ */
++static bool fpga;
++module_param(fpga, bool, 0444);
++MODULE_PARM_DESC(fpga, "Re-upload the UC120 bitstream at probe (DANGEROUS on the Lumia 950: resets the phone)");
++
++/*
++ * Bring-up: stop the upload after a step, logging each one with a pause so
++ * the log reaches a remote "dmesg -w" before anything can go wrong.
++ * 0 = full upload, 1 = pins + firmware only (no hardware change),
++ * 2 = also pulse CRESET_B, 3 = also send the bitstream (no activation).
++ */
++static unsigned int fpga_stop;
++module_param(fpga_stop, uint, 0644);
++MODULE_PARM_DESC(fpga_stop, "Stop the upload after step 1/2/3 (0 = full)");
++
++static void uc120_fpga_step(struct device *dev, unsigned int step,
++			    const char *what, struct gpio_desc *cdone)
++{
++	dev_info(dev, "fpga step %u: %s (CDONE=%d)\n", step, what,
++		 cdone ? gpiod_get_value_cansleep(cdone) : -1);
++	msleep(300);
++}
++
++#define UC120_FPGA_RESET_US		1	/* > 200 ns */
++#define UC120_FPGA_HOUSEKEEPING_US	1200
++#define UC120_FPGA_PAD_BYTES		7	/* >= 49 clocks, as the UEFI does */
++#define UC120_FPGA_CHUNK		4096
++
++static int uc120_fpga_load(struct spi_device *spi)
++{
++	struct device *dev = &spi->dev;
++	struct spi_transfer assert_cs = {
++		.cs_change = 1,
++		.delay = { .value = UC120_FPGA_RESET_US,
++			   .unit = SPI_DELAY_UNIT_USECS },
++	};
++	struct spi_transfer housekeeping = {
++		.delay = { .value = UC120_FPGA_HOUSEKEEPING_US,
++			   .unit = SPI_DELAY_UNIT_USECS },
++	};
++	const char *name = "lattice/uc120.bin";
++	struct spi_transfer *xfers = NULL;
++	struct gpio_desc *reset, *cdone;
++	const struct firmware *fw;
++	struct spi_message msg;
++	size_t chunk, off, n, i;
++	u8 *buf = NULL, *pad = NULL;
++	int ret;
++
++	if (!fpga)
++		return 0;
++
++	uc120_fpga_step(dev, 0, "start", NULL);
++	cdone = devm_gpiod_get_optional(dev, "cdone", GPIOD_IN);
++	if (IS_ERR(cdone))
++		return dev_err_probe(dev, PTR_ERR(cdone), "FPGA cdone pin\n");
++	uc120_fpga_step(dev, 0, "got cdone pin", cdone);
++	/* GPIOD_ASIS: claiming the pin must not change CRESET_B yet. */
++	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_ASIS);
++	if (IS_ERR(reset))
++		return dev_err_probe(dev, PTR_ERR(reset), "FPGA reset pin\n");
++	uc120_fpga_step(dev, 0, "got reset pin (unchanged)", cdone);
++	if (!reset || !cdone) {
++		dev_info(dev, "no FPGA config pins: assuming the boot firmware configured it\n");
++		return 0;
++	}
++
++	device_property_read_string(dev, "firmware-name", &name);
++	ret = request_firmware(&fw, name, dev);
++	if (ret) {
++		dev_warn(dev, "no %s (%d): FPGA left as the boot firmware left it (CDONE=%d)\n",
++			 name, ret, gpiod_get_value_cansleep(cdone));
++		return 0;
++	}
++
++	buf = kmemdup(fw->data, fw->size, GFP_KERNEL);
++	pad = kzalloc(UC120_FPGA_PAD_BYTES, GFP_KERNEL);
++	chunk = min_t(size_t, spi_max_transfer_size(spi), UC120_FPGA_CHUNK);
++	n = DIV_ROUND_UP(fw->size, chunk);
++	xfers = kcalloc(n, sizeof(*xfers), GFP_KERNEL);
++	if (!buf || !pad || !xfers) {
++		ret = -ENOMEM;
++		goto out;
++	}
++
++	dev_info(dev, "uploading %s (%zu bytes, CDONE=%d, chunk %zu)\n", name,
++		 fw->size, gpiod_get_value_cansleep(cdone), chunk);
++	uc120_fpga_step(dev, 1, "firmware loaded", cdone);
++	if (fpga_stop == 1)
++		goto out;
++
++	/* Drive CRESET_B high (released) before using it, then reset. */
++	ret = gpiod_direction_output_raw(reset, 1);
++	if (ret)
++		goto out;
++	uc120_fpga_step(dev, 2, "CRESET_B driven high (released)", cdone);
++
++	/* Lock the bus, assert CRESET_B and SS_B, wait > 200 ns. */
++	spi_bus_lock(spi->controller);
++	gpiod_set_value_cansleep(reset, 1);
++	spi_message_init(&msg);
++	spi_message_add_tail(&assert_cs, &msg);
++	ret = spi_sync_locked(spi, &msg);
++	/* Release CRESET_B with SS_B low: SPI slave configuration mode. */
++	gpiod_set_value_cansleep(reset, 0);
++	if (!ret && gpiod_get_value_cansleep(cdone)) {
++		dev_err(dev, "CDONE still high after reset\n");
++		ret = -EIO;
++	}
++	if (!ret) {
++		/* Housekeeping, then release SS_B. */
++		spi_message_init(&msg);
++		spi_message_add_tail(&housekeeping, &msg);
++		ret = spi_sync_locked(spi, &msg);
++	}
++	spi_bus_unlock(spi->controller);
++	uc120_fpga_step(dev, 2, ret ? "reset pulse FAILED" : "reset pulse done", cdone);
++	if (ret || fpga_stop == 2)
++		goto out;
++
++	/* The bitstream, in one message so SS_B stays asserted. */
++	for (i = 0, off = 0; i < n; i++, off += chunk) {
++		xfers[i].tx_buf = buf + off;
++		xfers[i].len = min(chunk, fw->size - off);
++	}
++	spi_message_init_with_transfers(&msg, xfers, n);
++	ret = spi_sync(spi, &msg);
++	if (ret) {
++		dev_err(dev, "bitstream transfer failed: %d\n", ret);
++		goto out;
++	}
++	uc120_fpga_step(dev, 3, "bitstream sent", cdone);
++	if (fpga_stop == 3)
++		goto out;
++
++	if (!gpiod_get_value_cansleep(cdone)) {
++		dev_err(dev, "CDONE low after the bitstream: FPGA not configured\n");
++		ret = -EIO;
++		goto out;
++	}
++	/* Activation clocks. */
++	ret = spi_write(spi, pad, UC120_FPGA_PAD_BYTES);
++	if (!ret)
++		dev_info(dev, "FPGA configured (CDONE high)\n");
++out:
++	kfree(xfers);
++	kfree(pad);
++	kfree(buf);
++	release_firmware(fw);
++	/* A failed upload is reported, not fatal: keep the port registered. */
++	return ret == -EPROBE_DEFER ? ret : 0;
++}
++
++/*
++ * SPI clock mode (CPOL/CPHA). The DT node has none (mode 0); iCE40 parts
++ * conventionally use mode 3. Settable at runtime for bring-up; applied
++ * before the next transfer.
++ */
++static int spi_clk_mode = -1;
++module_param(spi_clk_mode, int, 0644);
++MODULE_PARM_DESC(spi_clk_mode, "SPI mode 0-3 for register access (-1 = as in the device tree)");
++
++static void uc120_spi_apply_mode(struct spi_device *spi)
++{
++	int m = READ_ONCE(spi_clk_mode);
++
++	if (m < 0 || m > 3 || (spi->mode & SPI_MODE_X_MASK) == m)
++		return;
++	spi->mode = (spi->mode & ~SPI_MODE_X_MASK) | m;
++	if (spi_setup(spi))
++		dev_warn(&spi->dev, "spi_setup for mode %d failed\n", m);
++	else
++		dev_info(&spi->dev, "SPI mode now %d\n", m);
++}
++
+ static int uc120_spi_read(struct uc120 *uc, u8 reg, u8 *val, size_t len)
+ {
+ 	u8 cmd = reg << 3;
+@@ -160,6 +346,7 @@ static int uc120_spi_read(struct uc120 *uc, u8 reg, u8 *val, size_t len)
+ 	 * failure. Do not retry a successful read that returned 0xfc —
+ 	 * that is an undecodable CC latch, not an SPI error.
+ 	 */
++	uc120_spi_apply_mode(uc->spi);
+ 	ret = -EIO;
+ 	for (tries = 0; tries < UC120_SPI_RETRIES; tries++) {
+ 		ret = spi_sync(uc->spi, &msg);
+@@ -187,6 +374,7 @@ static int uc120_spi_write(struct uc120 *uc, u8 reg, const u8 *val, size_t len)
+ 
+ 	tx[0] = (reg << 3) | 1;
+ 	memcpy(tx + 1, val, len);
++	uc120_spi_apply_mode(uc->spi);
+ 	ret = spi_write(uc->spi, tx, 1 + len);
+ 	kfree(tx);
+ 	return ret;
+@@ -688,17 +876,36 @@ static ssize_t regs_show(struct device *dev, struct device_attribute *attr,
+ 			n += sysfs_emit_at(buf, n, "reg%u=0x%02x ", regs[i], v);
+ 	}
+ 	n += sysfs_emit_at(buf, n,
+-			   "cached reg4=0x%02x reg5=0x%02x last_state=%u role=%d vbus_on=%d calibrated=%d INT=%s\n",
++			   "cached reg4=0x%02x reg5=0x%02x last_state=%u role=%d vbus_on=%d calibrated=%d spi_mode=%u INT=%s\n",
+ 			   uc->reg4, uc->reg5, uc->last_state, uc->role,
+ 			   uc->vbus_on, uc->calibrated,
++			   uc->spi->mode & SPI_MODE_X_MASK,
+ 			   uc120_irq_still_low(uc->spi->irq) ? "low" : "high");
+ 	mutex_unlock(&uc->lock);
+ 	return n;
+ }
+ static DEVICE_ATTR_RO(regs);
+ 
++static int uc120_hw_init(struct uc120 *uc);
++
++/* Bring-up: redo the D0 register writes (e.g. after changing spi_clk_mode). */
++static ssize_t reinit_store(struct device *dev, struct device_attribute *attr,
++			    const char *buf, size_t count)
++{
++	struct uc120 *uc = dev_get_drvdata(dev);
++	int ret;
++
++	mutex_lock(&uc->lock);
++	ret = uc120_hw_init(uc);
++	mutex_unlock(&uc->lock);
++	dev_info(dev, "reinit: %d\n", ret);
++	return ret ? ret : count;
++}
++static DEVICE_ATTR_WO(reinit);
++
+ static struct attribute *uc120_attrs[] = {
+ 	&dev_attr_regs.attr,
++	&dev_attr_reinit.attr,
+ 	NULL
+ };
+ ATTRIBUTE_GROUPS(uc120);
+@@ -963,6 +1170,10 @@ static int uc120_probe(struct spi_device *spi)
+ 	uc->cap.orientation_aware = true;
+ 	uc->cap.driver_data = uc;
+ 
++	ret = uc120_fpga_load(spi);
++	if (ret)
++		goto err_role;
++
+ 	uc->port = typec_register_port(dev, &uc->cap);
+ 	if (IS_ERR(uc->port)) {
+ 		ret = PTR_ERR(uc->port);
+-- 
+2.53.0
+

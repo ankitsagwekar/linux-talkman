@@ -1,0 +1,225 @@
+From 33a0332ffbc3cea692760a7b83fb911bba552c49 Mon Sep 17 00:00:00 2001
+From: Ankit <ankits@outlook.sg>
+Date: Thu, 3 Dec 2026 19:07:07 +0530
+Subject: [PATCH] usb: typec: uc120: Windows SPI read framing, CC polling,
+ trace, regs
+
+On the Lumia 950 every UC120 register read back as 0x00, even registers
+the driver had just written, and the interrupt never fired, so attaches
+were never seen. The Windows driver (WOA-Project Ice5Lp2k UC120SpiRead)
+reads with IOCTL_SPB_FULL_DUPLEX: the command byte goes out while
+2 + len bytes come in, and the value is at offset 2 of that one transfer.
+This driver sent the command and then read 2 + len bytes in a second
+transfer, so it sampled one byte too late.
+
+- spi_mode (0644): 0 = one full-duplex transfer like Windows (default),
+  1 = the old command-then-read framing, for comparison.
+- poll_ms (default 1000): poll register 2 and handle states the interrupt
+  did not deliver.
+- trace: log every raw state change.
+- regs (sysfs): known registers, cached state and the INT line level.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ drivers/usb/typec/uc120.c | 130 +++++++++++++++++++++++++++++++++++---
+ 1 file changed, 122 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/usb/typec/uc120.c b/drivers/usb/typec/uc120.c
+index 2265cac..2f5a06e 100644
+--- a/drivers/usb/typec/uc120.c
++++ b/drivers/usb/typec/uc120.c
+@@ -97,8 +97,34 @@ struct uc120 {
+ 	struct delayed_work pd_en_work;
+ 	struct delayed_work cc_resync_work;
+ 	unsigned int cc_resync_left;
++	struct delayed_work poll_work;
++	int poll_last;
+ };
+ 
++/*
++ * On the Lumia 950 the UC120 interrupt (GPIO 95) has not been seen to fire
++ * on mainline, so attach/detach would never be noticed. Poll register 2 as
++ * a fallback; "trace" logs every raw change for bring-up.
++ */
++static unsigned int poll_ms = 1000;
++module_param(poll_ms, uint, 0644);
++MODULE_PARM_DESC(poll_ms, "Poll the CC state every N ms (0 = interrupt only)");
++
++static bool trace;
++module_param(trace, bool, 0644);
++MODULE_PARM_DESC(trace, "Log every raw UC120 state change");
++
++/*
++ * Register read framing. The Windows driver (WOA-Project Ice5Lp2k
++ * UC120SpiRead) issues IOCTL_SPB_FULL_DUPLEX: the 1-byte command is clocked
++ * out while 2 + len bytes are clocked in, and the value is at offset 2 of
++ * that same transfer. 0 = that (one full-duplex transfer of 2 + len bytes);
++ * 1 = the old framing (command, then a separate 2 + len byte read).
++ */
++static unsigned int spi_mode;
++module_param(spi_mode, uint, 0644);
++MODULE_PARM_DESC(spi_mode, "Register read framing: 0 = full duplex (Windows), 1 = command then read");
++
+ static int uc120_spi_read(struct uc120 *uc, u8 reg, u8 *val, size_t len)
+ {
+ 	u8 cmd = reg << 3;
+@@ -107,18 +133,27 @@ static int uc120_spi_read(struct uc120 *uc, u8 reg, u8 *val, size_t len)
+ 	struct spi_message msg;
+ 	int ret, tries;
+ 
+-	rx = kzalloc(2 + len, GFP_KERNEL);
++	rx = kzalloc(2 * (2 + len), GFP_KERNEL);
+ 	if (!rx)
+ 		return -ENOMEM;
+ 
+-	xfers[0].tx_buf = &cmd;
+-	xfers[0].len = 1;
+-	xfers[1].rx_buf = rx;
+-	xfers[1].len = 2 + len;
+-
+ 	spi_message_init(&msg);
+-	spi_message_add_tail(&xfers[0], &msg);
+-	spi_message_add_tail(&xfers[1], &msg);
++	if (READ_ONCE(spi_mode) == 0) {
++		u8 *tx = rx + 2 + len;
++
++		tx[0] = cmd;
++		xfers[0].tx_buf = tx;
++		xfers[0].rx_buf = rx;
++		xfers[0].len = 2 + len;
++		spi_message_add_tail(&xfers[0], &msg);
++	} else {
++		xfers[0].tx_buf = &cmd;
++		xfers[0].len = 1;
++		xfers[1].rx_buf = rx;
++		xfers[1].len = 2 + len;
++		spi_message_add_tail(&xfers[0], &msg);
++		spi_message_add_tail(&xfers[1], &msg);
++	}
+ 
+ 	/*
+ 	 * Ice5Lp2k UC120SpiRead retries the SPB transfer three times on
+@@ -133,6 +168,9 @@ static int uc120_spi_read(struct uc120 *uc, u8 reg, u8 *val, size_t len)
+ 	}
+ 	if (!ret)
+ 		memcpy(val, rx + 2, len);
++	if (!ret && trace && len == 1)
++		dev_dbg(&uc->spi->dev, "read reg%u mode%u: %*ph\n", reg,
++			READ_ONCE(spi_mode), (int)(2 + len), rx);
+ 
+ 	kfree(rx);
+ 	return ret;
+@@ -491,6 +529,9 @@ static int uc120_sync(struct uc120 *uc, bool ack)
+ 	cur_chg = FIELD_GET(UC120_REG2_CUR_CHG, reg2);
+ 	reg7 = 0;
+ 	cur = 0;
++	if (trace)
++		dev_info(&uc->spi->dev, "sync: reg2=0x%02x state=%u cur_chg=%u ack=%d\n",
++			 reg2, state, cur_chg, ack);
+ 
+ 	if (state || cur_chg) {
+ 		ret = uc120_read8(uc, UC120_REG_7, &reg7);
+@@ -596,6 +637,72 @@ static irqreturn_t uc120_irq_thread(int irq, void *data)
+ 	return IRQ_HANDLED;
+ }
+ 
++static void uc120_poll_work(struct work_struct *work)
++{
++	struct uc120 *uc = container_of(work, struct uc120, poll_work.work);
++	u8 reg2;
++	int ret;
++
++	mutex_lock(&uc->lock);
++	ret = uc120_read8(uc, UC120_REG_2, &reg2);
++	if (!ret && reg2 != uc->poll_last) {
++		bool low = uc120_irq_still_low(uc->spi->irq);
++
++		if (trace)
++			dev_info(&uc->spi->dev,
++				 "poll: reg2 0x%02x -> 0x%02x (INT line %s)\n",
++				 uc->poll_last < 0 ? 0 : uc->poll_last, reg2,
++				 low ? "low" : "high");
++		uc->poll_last = reg2;
++		/* A new state nibble the interrupt did not deliver: handle it. */
++		if (FIELD_GET(UC120_REG2_STATE, reg2) ||
++		    FIELD_GET(UC120_REG2_CUR_CHG, reg2)) {
++			ret = uc120_sync(uc, true);
++			if (ret > 0)
++				uc120_arm_cc_resync(uc, UC120_CC_RESYNC_TRIES);
++			/* Read back what the ACK left, so it is not re-handled. */
++			if (!uc120_read8(uc, UC120_REG_2, &reg2))
++				uc->poll_last = reg2;
++		}
++	}
++	mutex_unlock(&uc->lock);
++
++	if (READ_ONCE(poll_ms))
++		mod_delayed_work(system_wq, &uc->poll_work,
++				 msecs_to_jiffies(READ_ONCE(poll_ms)));
++}
++
++static ssize_t regs_show(struct device *dev, struct device_attribute *attr,
++			 char *buf)
++{
++	static const u8 regs[] = { 2, 3, 4, 5, 7, 13 };
++	struct uc120 *uc = dev_get_drvdata(dev);
++	int i, n = 0;
++	u8 v;
++
++	mutex_lock(&uc->lock);
++	for (i = 0; i < ARRAY_SIZE(regs); i++) {
++		if (uc120_read8(uc, regs[i], &v))
++			n += sysfs_emit_at(buf, n, "reg%u=err ", regs[i]);
++		else
++			n += sysfs_emit_at(buf, n, "reg%u=0x%02x ", regs[i], v);
++	}
++	n += sysfs_emit_at(buf, n,
++			   "cached reg4=0x%02x reg5=0x%02x last_state=%u role=%d vbus_on=%d calibrated=%d INT=%s\n",
++			   uc->reg4, uc->reg5, uc->last_state, uc->role,
++			   uc->vbus_on, uc->calibrated,
++			   uc120_irq_still_low(uc->spi->irq) ? "low" : "high");
++	mutex_unlock(&uc->lock);
++	return n;
++}
++static DEVICE_ATTR_RO(regs);
++
++static struct attribute *uc120_attrs[] = {
++	&dev_attr_regs.attr,
++	NULL
++};
++ATTRIBUTE_GROUPS(uc120);
++
+ static void uc120_pmic2_detach(struct uc120 *uc)
+ {
+ 	uc->reg5 &= ~UC120_REG5_VBUS;
+@@ -896,6 +1003,11 @@ static int uc120_probe(struct spi_device *spi)
+ 	uc120_vbus_from_psy(uc);
+ 	mutex_unlock(&uc->lock);
+ 
++	uc->poll_last = -1;
++	INIT_DELAYED_WORK(&uc->poll_work, uc120_poll_work);
++	if (poll_ms)
++		schedule_delayed_work(&uc->poll_work, msecs_to_jiffies(poll_ms));
++
+ 	fwnode_handle_put(connector);
+ 	return 0;
+ 
+@@ -915,6 +1027,7 @@ static void uc120_remove(struct spi_device *spi)
+ {
+ 	struct uc120 *uc = spi_get_drvdata(spi);
+ 
++	cancel_delayed_work_sync(&uc->poll_work);
+ 	cancel_delayed_work_sync(&uc->cc_resync_work);
+ 	cancel_delayed_work_sync(&uc->pd_en_work);
+ 	cancel_delayed_work_sync(&uc->vbus_off_work);
+@@ -951,6 +1064,7 @@ static struct spi_driver uc120_driver = {
+ 	.driver = {
+ 		.name = "uc120",
+ 		.of_match_table = uc120_of_match,
++		.dev_groups = uc120_groups,
+ 	},
+ };
+ module_spi_driver(uc120_driver);
+-- 
+2.53.0
+

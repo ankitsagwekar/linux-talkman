@@ -1,0 +1,84 @@
+From 87dbba531b305a307dcb7652b22002aaf06bd887 Mon Sep 17 00:00:00 2001
+From: Ankit <ankits@outlook.sg>
+Date: Thu, 3 Dec 2026 20:11:46 +0530
+Subject: [PATCH] usb: dwc3: qcom-legacy: host PHY tuning for a USB host boot
+
+The Lumia 950's USB2 PHY tuning (qcom,hsphy-init 0x00d1d9a4, from the
+Windows device-mode setup) breaks high-speed host mode: a WCH CH336 hub
+enumerates, then "can't set config #1, error -71" and disconnects. With
+the MSM8994 downstream host tuning 0x00d1c9a7 (Nexus 6P
+qcom,hsphy-host-init) the hub, the CH397 Ethernet behind it and cdc_ether
+work. The glue does not see role changes, so add a boot-time choice:
+dwc3_qcom_legacy.usb_host=1 initialises the PHY with
+qcom,hsphy-host-init; userspace then switches the role to host.
+
+Add the host tuning to the Lumia octagon USB node.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../dts/qcom/msm8994-msft-lumia-octagon.dtsi  |  8 +++++++
+ drivers/usb/dwc3/dwc3-qcom-legacy.c           | 22 +++++++++++++++++++
+ 2 files changed, 30 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
+index 2783ddd..4024839 100644
+--- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
+@@ -1079,6 +1079,14 @@
+ 	 * and drive the D+ pull-up (VBUSVLDEXT0).
+ 	 */
+ 	qcom,hsphy-init = <0x00d1d9a4>;
++
++	/*
++	 * Host-mode tuning, used when booting with dwc3_qcom_legacy.usb_host=1
++	 * (Nexus 6P/MSM8994 downstream qcom,hsphy-host-init; tested with a
++	 * WCH CH336 hub + CH397 Ethernet). The device value above makes
++	 * high-speed hub transfers fail with -EPROTO.
++	 */
++	qcom,hsphy-host-init = <0x00d1c9a7>;
+ };
+ 
+ /*
+diff --git a/drivers/usb/dwc3/dwc3-qcom-legacy.c b/drivers/usb/dwc3/dwc3-qcom-legacy.c
+index 11085ac..969a8f0 100644
+--- a/drivers/usb/dwc3/dwc3-qcom-legacy.c
++++ b/drivers/usb/dwc3/dwc3-qcom-legacy.c
+@@ -210,6 +210,17 @@ static void dwc3_qcom_csr_wake(struct dwc3_qcom *qcom, void __iomem *csr)
+ 	dwc3_qcom_csr_dump(qcom, csr, "after");
+ }
+ 
++/*
++ * Boot the port as a USB host (hub, Ethernet adapter, disk): initialise the
++ * PHY with the host tuning "qcom,hsphy-host-init" (downstream
++ * phy-msm-hsusb.c hsphy_host_init_seq) instead of "qcom,hsphy-init". With
++ * the device tuning, high-speed transfers to a hub fail with -EPROTO. The
++ * role itself is switched by userspace (dwc3 debugfs "mode").
++ */
++static bool usb_host;
++module_param(usb_host, bool, 0444);
++MODULE_PARM_DESC(usb_host, "Use the host PHY tuning (qcom,hsphy-host-init) for a USB host boot");
++
+ /* Downstream phy-msm-hsusb.c msm_hsphy_init() + resume, device mode */
+ static void dwc3_qcom_snps_hsphy_init(struct dwc3_qcom *qcom, u32 init_seq)
+ {
+@@ -949,6 +960,17 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
+ 					dev_warn(dev, "cannot map USB2 PHY CSR\n");
+ 			}
+ 
++			if (usb_host) {
++				u32 host_init;
++
++				if (!device_property_read_u32(dev, "qcom,hsphy-host-init",
++							      &host_init)) {
++					dev_info(dev, "USB host boot: host PHY tuning\n");
++					hsphy_init = host_init;
++				} else {
++					dev_warn(dev, "usb_host set but no qcom,hsphy-host-init\n");
++				}
++			}
+ 			dwc3_qcom_snps_hsphy_init(qcom, hsphy_init);
+ 		}
+ 	}
+-- 
+2.53.0
+

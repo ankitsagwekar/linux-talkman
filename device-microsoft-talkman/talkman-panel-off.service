@@ -1,0 +1,8 @@
+[Unit]
+Description=Lumia 950: power the display down (pipeline + panel, until reboot)
+ConditionKernelCommandLine=!talkman.panel=on
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/talkman-display-off

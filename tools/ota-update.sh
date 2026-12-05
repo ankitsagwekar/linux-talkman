@@ -7,7 +7,7 @@
 # Asks for the phone's sudo password.
 set -eu
 
-phone=ankit@172.16.42.1
+phone="${PHONE:-ankit@172.16.42.1}"   # PHONE=ankit@lumia950.lan for Wi-Fi
 pkg="${1:-$(ls -t "$HOME"/talkman/ota/linux-postmarketos-qcom-msm8994-*.apk | head -1)}"
 [ -f "$pkg" ] || { echo "package not found: $pkg" >&2; exit 1; }
 dtb=msm8992-msft-lumia-octagon-talkman.dtb

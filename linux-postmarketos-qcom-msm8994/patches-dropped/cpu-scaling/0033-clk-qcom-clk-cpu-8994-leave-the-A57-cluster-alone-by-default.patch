@@ -1,0 +1,123 @@
+From 92cffba2667c75929934c496a091214f1bd0b91e Mon Sep 17 00:00:00 2001
+From: Ankit <ankits@outlook.sg>
+Date: Sun, 15 Nov 2026 18:00:26 +0530
+Subject: [PATCH] clk: qcom: clk-cpu-8994: leave the A57 cluster alone by
+ default
+
+On the Lumia 950 every A57 cluster clock switch can still freeze the
+phone under load, even with the stop_machine mux writes and PLL parking.
+Add a read-only module parameter "a57" (default off). With it off the
+driver never writes the A57 PLLs or muxes: no idle-PLL parking, no PLL1
+init, no 384 MHz safe rate at probe, and every A57 PLL rate, mux rate
+or mux parent change returns -EPERM. The A57 clocks stay registered
+(read-only) so cpufreq-dt can still build the cluster's OPP table.
+
+Use it with maxcpus=4 so the A57 cores never come online and only the
+A53 cluster is scaled. clk_cpu_8994.a57=1 restores the old behaviour.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ drivers/clk/qcom/clk-cpu-8994.c | 43 ++++++++++++++++++++++++++++-----
+ 1 file changed, 37 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/clk/qcom/clk-cpu-8994.c b/drivers/clk/qcom/clk-cpu-8994.c
+index 5520b42..dc5bf79 100644
+--- a/drivers/clk/qcom/clk-cpu-8994.c
++++ b/drivers/clk/qcom/clk-cpu-8994.c
+@@ -91,6 +91,17 @@ static bool a57_acc_unsupported;
+ static unsigned int settle_us = 10000;
+ module_param(settle_us, uint, 0644);
+ 
++/*
++ * A57 cluster scaling is off unless clk_cpu_8994.a57=1. On the Lumia 950 any
++ * A57 clock switch still freezes the phone under load, so by default the
++ * driver never writes the A57 PLLs or muxes: they keep the rate the boot
++ * firmware set, and every A57 rate or parent change is refused. Pair it with
++ * maxcpus=4 so the A57 cores are never started.
++ */
++static bool a57_scaling;
++module_param_named(a57, a57_scaling, bool, 0444);
++MODULE_PARM_DESC(a57, "Scale the A57 cluster too (unstable on the Lumia 950)");
++
+ static void clk_cpu_8994_settle(void)
+ {
+ 	if (settle_us)
+@@ -373,6 +384,9 @@ static int clk_cpu_8994_vote_bimc(unsigned long a57_rate)
+ 	return 0;
+ }
+ 
++static struct clk_cpu_8994_pll a57_pll0;
++static struct clk_cpu_8994_pll a57_pll1;
++
+ static int clk_cpu_8994_pll_set_rate(struct clk_hw *hw, unsigned long rate,
+ 				     unsigned long parent_rate)
+ {
+@@ -381,6 +395,9 @@ static int clk_cpu_8994_pll_set_rate(struct clk_hw *hw, unsigned long rate,
+ 	u32 l_val, old_l;
+ 	int ret;
+ 
++	if (!a57_scaling && (pll == &a57_pll0 || pll == &a57_pll1))
++		return -EPERM;
++
+ 	if (!parent_rate)
+ 		return -EINVAL;
+ 
+@@ -523,6 +540,10 @@ static int clk_cpu_8994_mux_set_parent(struct clk_hw *hw, u8 index)
+ 	u8 clk_index = index;
+ 	int ret;
+ 
++	if (!a57_scaling &&
++	    (hw == &a57_hf_mux.clkr.hw || hw == &a57_lf_mux.clkr.hw))
++		return -EPERM;
++
+ 	parent = clk_hw_get_parent_by_index(hw, clk_index);
+ 	if (parent) {
+ 		new_rate = clk_hw_get_rate(parent);
+@@ -613,6 +634,9 @@ static int clk_cpu_8994_mux_set_rate(struct clk_hw *hw, unsigned long rate,
+ 	else
+ 		return 0;
+ 
++	if (!a57_scaling && hw == &a57_hf_mux.clkr.hw)
++		return -EPERM;
++
+ 	if (hw == &a57_hf_mux.clkr.hw) {
+ 		ret = clk_cpu_8994_vote_bimc(rate);
+ 		if (ret)
+@@ -978,11 +1002,13 @@ static int clk_cpu_8994_probe(struct platform_device *pdev)
+ 
+ 		regmap_read(apcs, MUX_OFFSET, &a53_mux);
+ 		clk_cpu_8994_park_idle_plls(a53_mux, &a53_pll0, &a53_pll1);
+-		clk_cpu_8994_park_idle_plls(readl_relaxed(c1_mux + MUX_OFFSET),
+-					    &a57_pll0, &a57_pll1);
++		if (a57_scaling)
++			clk_cpu_8994_park_idle_plls(readl_relaxed(c1_mux + MUX_OFFSET),
++						    &a57_pll0, &a57_pll1);
+ 	}
+ 	clk_cpu_8994_pll1_init_hw(&a53_pll1);
+-	clk_cpu_8994_pll1_init_hw(&a57_pll1);
++	if (a57_scaling)
++		clk_cpu_8994_pll1_init_hw(&a57_pll1);
+ 
+ 	a53_lf_mux.clkr.regmap = apcs;
+ 	a53_hf_mux.clkr.regmap = apcs;
+@@ -1018,9 +1044,14 @@ static int clk_cpu_8994_probe(struct platform_device *pdev)
+ 	ret = clk_set_rate(a53_hf_mux.clkr.hw.clk, 600000000);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "a53 safe rate\n");
+-	ret = clk_set_rate(a57_hf_mux.clkr.hw.clk, 384000000);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "a57 safe rate\n");
++	if (a57_scaling) {
++		ret = clk_set_rate(a57_hf_mux.clkr.hw.clk, 384000000);
++		if (ret)
++			return dev_err_probe(dev, ret, "a57 safe rate\n");
++	} else {
++		dev_info(dev, "A57 scaling off: cluster kept at %lu Hz (a57=1 enables it)\n",
++			 a57_cpu_rate);
++	}
+ 
+ 	return 0;
+ }
+-- 
+2.53.0
+
