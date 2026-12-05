@@ -13,10 +13,10 @@ Talkman: Venus IOMMU and video codec nodes, the Windows video carveout
 
 ---
 diff --git a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
-index 50bdee1..9ebece3 100644
+index 2477ced..a51bf61 100644
 --- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
 +++ b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
-@@ -497,3 +497,77 @@
+@@ -334,3 +334,77 @@
  	/delete-node/ camsnap-key;
  	/delete-node/ camfocus-key;
  };
@@ -95,10 +95,10 @@ index 50bdee1..9ebece3 100644
 +	};
 +};
 diff --git a/drivers/media/platform/qcom/venus/core.c b/drivers/media/platform/qcom/venus/core.c
-index d305d74..cf0423f 100644
+index 236934a..acb70ec 100644
 --- a/drivers/media/platform/qcom/venus/core.c
 +++ b/drivers/media/platform/qcom/venus/core.c
-@@ -382,6 +382,19 @@ static int venus_probe(struct platform_device *pdev)
+@@ -438,6 +438,19 @@ static int venus_probe(struct platform_device *pdev)
  	core->dev = dev;
  
  	core->base = devm_platform_ioremap_resource(pdev, 0);
@@ -118,7 +118,7 @@ index d305d74..cf0423f 100644
  	if (IS_ERR(core->base))
  		return PTR_ERR(core->base);
  
-@@ -403,7 +416,10 @@ static int venus_probe(struct platform_device *pdev)
+@@ -459,7 +472,10 @@ static int venus_probe(struct platform_device *pdev)
  
  	mutex_init(&core->pm_lock);
  
@@ -130,7 +130,7 @@ index d305d74..cf0423f 100644
  	if (!core->pm_ops)
  		return -ENODEV;
  
-@@ -675,6 +691,40 @@ static const struct venus_resources msm8916_res = {
+@@ -748,6 +764,40 @@ static const struct venus_resources msm8916_res = {
  	.enc_nodename = "video-encoder",
  };
  
@@ -171,19 +171,19 @@ index d305d74..cf0423f 100644
  static const struct freq_tbl msm8996_freq_table[] = {
  	{ 1944000, 520000000 },	/* 4k UHD @ 60 (decode only) */
  	{  972000, 520000000 },	/* 4k UHD @ 30 */
-@@ -1059,6 +1109,7 @@ static const struct venus_resources sc7280_res = {
+@@ -1186,6 +1236,7 @@ static const struct venus_resources qcm2290_res = {
  
  static const struct of_device_id venus_dt_match[] = {
  	{ .compatible = "qcom,msm8916-venus", .data = &msm8916_res, },
 +	{ .compatible = "qcom,msm8994-venus", .data = &msm8994_res, },
  	{ .compatible = "qcom,msm8996-venus", .data = &msm8996_res, },
  	{ .compatible = "qcom,msm8998-venus", .data = &msm8998_res, },
- 	{ .compatible = "qcom,sdm660-venus", .data = &sdm660_res, },
+ 	{ .compatible = "qcom,qcm2290-venus", .data = &qcm2290_res, },
 diff --git a/drivers/media/platform/qcom/venus/pm_helpers.c b/drivers/media/platform/qcom/venus/pm_helpers.c
-index 409aa9b..e035db7 100644
+index a60af81..1ff0955 100644
 --- a/drivers/media/platform/qcom/venus/pm_helpers.c
 +++ b/drivers/media/platform/qcom/venus/pm_helpers.c
-@@ -406,6 +406,47 @@ static const struct venus_pm_ops pm_ops_v3 = {
+@@ -412,6 +412,47 @@ static const struct venus_pm_ops pm_ops_v3 = {
  	.load_scale = load_scale_v1,
  };
  

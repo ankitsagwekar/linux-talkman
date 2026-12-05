@@ -13,11 +13,8 @@ userspace sees charging as positive and discharging as negative.
 
 Co-authored-by: EpicLPer <epiclper7@gmail.com>
 ---
- drivers/power/supply/qcom-pmi8994-fg.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
 diff --git a/drivers/power/supply/qcom-pmi8994-fg.c b/drivers/power/supply/qcom-pmi8994-fg.c
-index 8da541a9f660e4..f5a14b05da9114 100644
+index 8da541a..f5a14b0 100644
 --- a/drivers/power/supply/qcom-pmi8994-fg.c
 +++ b/drivers/power/supply/qcom-pmi8994-fg.c
 @@ -422,9 +422,10 @@ static int fg_voltage_uv(struct pmi8994_fg *fg, int *uv)

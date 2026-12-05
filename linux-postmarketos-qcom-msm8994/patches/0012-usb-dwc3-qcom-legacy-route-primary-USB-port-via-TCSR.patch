@@ -11,10 +11,10 @@ Also vote LN_BB_CLK and DIV_CLK3 (+PMIC GPIO17) as Windows does for USB,
 configuration that was active when USB first worked on the Lumia 950.
 ---
 diff --git a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-index 11b519d..84dd660 100644
+index 70b4f69..0897fba 100644
 --- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
 +++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-@@ -550,6 +550,18 @@ qca6174_bt: bluetooth {
+@@ -550,6 +550,18 @@
  };
  
  &pm8994_gpios {
@@ -33,7 +33,7 @@ index 11b519d..84dd660 100644
  	wlan_vreg_default: wlan-vreg-state {
  		pinconf {
  			pins = "gpio9";
-@@ -997,8 +1009,26 @@ &sdhc2 {
+@@ -997,8 +1009,26 @@
   * the USB gadget is known to work. Host mode via the UC120 comes later.
   */
  &usb3 {

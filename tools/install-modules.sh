@@ -8,7 +8,8 @@ set -eu
 pkg=$(ls -t "$HOME"/talkman/ota/linux-postmarketos-qcom-msm8994-*.apk | head -1)
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 tar -xzf "$pkg" -C "$work" 2>/dev/null
-K=lib/modules/6.16.0/kernel
+kver=$(tar -tzf "$pkg" 2>/dev/null | sed -n 's#^lib/modules/\([^/]*\)/.*#\1#p' | head -1)
+K=lib/modules/$kver/kernel
 cmd="set -e"
 for m in "$@"; do
 	[ -f "$work/$K/$m" ] || { echo "not in $(basename "$pkg"): $m" >&2; exit 1; }
@@ -16,4 +17,4 @@ for m in "$@"; do
 	cmd="$cmd; sudo install -Dm644 /tmp/$(basename "$m") /$K/$m; rm -f /tmp/$(basename "$m")"
 done
 echo "== Installing $# module(s) from $(basename "$pkg") (sudo password for ${phone%@*} on the phone)"
-ssh -t "$phone" "$cmd; sudo depmod -a 6.16.0; echo installed"
+ssh -t "$phone" "$cmd; sudo depmod -a $kver; echo installed"

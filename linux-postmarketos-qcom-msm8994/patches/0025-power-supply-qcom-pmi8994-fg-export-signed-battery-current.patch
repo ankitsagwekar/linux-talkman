@@ -13,11 +13,8 @@ register, and the termination-current encoder uses the same weight.
 
 Co-authored-by: EpicLPer <epiclper7@gmail.com>
 ---
- drivers/power/supply/qcom-pmi8994-fg.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
-
 diff --git a/drivers/power/supply/qcom-pmi8994-fg.c b/drivers/power/supply/qcom-pmi8994-fg.c
-index 4e2b6d2383aa5f..8da541a9f660e4 100644
+index 4e2b6d2..8da541a 100644
 --- a/drivers/power/supply/qcom-pmi8994-fg.c
 +++ b/drivers/power/supply/qcom-pmi8994-fg.c
 @@ -420,6 +420,12 @@ static int fg_voltage_uv(struct pmi8994_fg *fg, int *uv)

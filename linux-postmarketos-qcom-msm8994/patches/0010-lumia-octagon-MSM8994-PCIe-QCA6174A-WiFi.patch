@@ -14,10 +14,10 @@ Talkman (MSM8992) additions:
 - pwrseq-qcom-wcn changes dropped (no consumer, needs newer pwrseq API).
 ---
 diff --git a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
-index db3c4d4b1..a6370aa3b 100644
+index db3c4d4..a6370aa 100644
 --- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
 +++ b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
-@@ -35,3 +35,26 @@ &pmi8994_smbchg {
+@@ -35,3 +35,26 @@
  &uc120 {
  	vbus-supply = <&pmi8994_otg>;
  };
@@ -45,7 +45,7 @@ index db3c4d4b1..a6370aa3b 100644
 +	};
 +};
 diff --git a/arch/arm64/boot/dts/qcom/msm8992.dtsi b/arch/arm64/boot/dts/qcom/msm8992.dtsi
-index b2dc46c25..b744732f7 100644
+index b2dc46c..b744732 100644
 --- a/arch/arm64/boot/dts/qcom/msm8992.dtsi
 +++ b/arch/arm64/boot/dts/qcom/msm8992.dtsi
 @@ -13,8 +13,14 @@
@@ -64,10 +64,10 @@ index b2dc46c25..b744732f7 100644
  	compatible = "qcom,mmcc-msm8992";
  
 diff --git a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon-cityman.dts b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon-cityman.dts
-index c59341820..10e4d27a2 100644
+index c593418..10e4d27 100644
 --- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon-cityman.dts
 +++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon-cityman.dts
-@@ -14,3 +14,52 @@ / {
+@@ -14,3 +14,52 @@
  	compatible = "microsoft,cityman", "qcom,msm8994";
  	chassis-type = "handset";
  };
@@ -121,10 +121,10 @@ index c59341820..10e4d27a2 100644
 +};
 +
 diff --git a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-index e3475b69f..a5ca16aa8 100644
+index 212d151..48c60d4 100644
 --- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
 +++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-@@ -59,6 +59,59 @@ divclk4: divclk4 {
+@@ -59,6 +59,59 @@
  		};
  	};
  
@@ -184,7 +184,7 @@ index e3475b69f..a5ca16aa8 100644
  	gpio-keys {
  		compatible = "gpio-keys";
  		autorepeat;
-@@ -497,6 +550,33 @@ qca6174_bt: bluetooth {
+@@ -497,6 +550,33 @@
  };
  
  &pm8994_gpios {
@@ -218,7 +218,7 @@ index e3475b69f..a5ca16aa8 100644
  	bt_en_gpios: bt-en-gpios-state {
  		pinconf {
  			pins = "gpio19";
-@@ -509,10 +589,17 @@ pinconf {
+@@ -509,10 +589,17 @@
  	};
  
  	divclk4_pin_a: divclk4-state {
@@ -236,7 +236,7 @@ index e3475b69f..a5ca16aa8 100644
  			bias-disable;
  		};
  	};
-@@ -604,6 +691,8 @@ vreg_s3a_1p3: s3 {
+@@ -604,6 +691,8 @@
  			regulator-max-microvolt = <1300000>;
  			regulator-allow-set-load;
  			regulator-system-load = <300000>;
@@ -245,7 +245,7 @@ index e3475b69f..a5ca16aa8 100644
  		};
  
  		vreg_s4a_1p8: s4 {
-@@ -678,6 +767,7 @@ vreg_l8a_1p8: l8 {
+@@ -678,6 +767,7 @@
  		vreg_l9a_1p8: l9 {
  			regulator-min-microvolt = <1800000>;
  			regulator-max-microvolt = <1800000>;
@@ -253,7 +253,7 @@ index e3475b69f..a5ca16aa8 100644
  		};
  
  		vreg_l10a_1p8: l10 {
-@@ -956,3 +1046,8 @@ hall_back_default: hall-back-default-state {
+@@ -956,3 +1046,8 @@
  		bias-disable;
  	};
  };
@@ -264,10 +264,10 @@ index e3475b69f..a5ca16aa8 100644
 +};
 \ No newline at end of file
 diff --git a/arch/arm64/boot/dts/qcom/msm8994.dtsi b/arch/arm64/boot/dts/qcom/msm8994.dtsi
-index b509c0103..31c03ba25 100644
+index b509c01..31c03ba 100644
 --- a/arch/arm64/boot/dts/qcom/msm8994.dtsi
 +++ b/arch/arm64/boot/dts/qcom/msm8994.dtsi
-@@ -674,8 +674,11 @@ blsp2_uart2: serial@f995e000 {
+@@ -674,8 +674,11 @@
  			clock-names = "core", "iface";
  			clocks = <&gcc GCC_BLSP2_UART2_APPS_CLK>,
  					<&gcc GCC_BLSP2_AHB_CLK>;
@@ -281,7 +281,7 @@ index b509c0103..31c03ba25 100644
  			pinctrl-names = "default", "sleep";
  			pinctrl-0 = <&blsp2_uart2_default>;
  			pinctrl-1 = <&blsp2_uart2_sleep>;
-@@ -742,8 +745,179 @@ gcc: clock-controller@fc400000 {
+@@ -742,8 +745,179 @@
  			#power-domain-cells = <1>;
  			reg = <0xfc400000 0x2000>;
  
@@ -463,7 +463,7 @@ index b509c0103..31c03ba25 100644
  		};
  
  		rpm_msg_ram: sram@fc428000 {
-@@ -1041,6 +1215,79 @@ sdc2_data_off: sdc2-data-off-state {
+@@ -1041,6 +1215,79 @@
  				bias-pull-up;
  				drive-strength = <2>;
  			};
@@ -544,7 +544,7 @@ index b509c0103..31c03ba25 100644
  
  		mmcc: clock-controller@fd8c0000 {
 diff --git a/drivers/clk/qcom/gcc-msm8994.c b/drivers/clk/qcom/gcc-msm8994.c
-index 6a6b7da2b..17f13af8f 100644
+index 6a6b7da..17f13af 100644
 --- a/drivers/clk/qcom/gcc-msm8994.c
 +++ b/drivers/clk/qcom/gcc-msm8994.c
 @@ -27,6 +27,7 @@ enum {
@@ -670,23 +670,24 @@ index 6a6b7da2b..17f13af8f 100644
  		.hw.init = &(struct clk_init_data){
  			.name = "gcc_pcie_1_mstr_axi_clk",
 diff --git a/drivers/pci/controller/dwc/pcie-designware.c b/drivers/pci/controller/dwc/pcie-designware.c
-index 4d794964f..00d2c1afb 100644
+index f2e2dba..bdb755c 100644
 --- a/drivers/pci/controller/dwc/pcie-designware.c
 +++ b/drivers/pci/controller/dwc/pcie-designware.c
-@@ -563,7 +563,7 @@ int dw_pcie_prog_outbound_atu(struct dw_pcie *pci,
+@@ -559,7 +559,8 @@ int dw_pcie_prog_outbound_atu(struct dw_pcie *pci,
  	if (upper_32_bits(limit_addr) > upper_32_bits(parent_bus_addr) &&
  	    dw_pcie_ver_is_ge(pci, 460A))
  		val |= PCIE_ATU_INCREASE_REGION_SIZE;
--	if (dw_pcie_ver_is(pci, 490A))
-+	if (dw_pcie_ver_is(pci, 490A) && !pci->no_ecrc)
+-	if (dw_pcie_ver_is(pci, 490A) || dw_pcie_ver_is(pci, 500A))
++	if ((dw_pcie_ver_is(pci, 490A) || dw_pcie_ver_is(pci, 500A)) &&
++	    !pci->no_ecrc)
  		val = dw_pcie_enable_ecrc(val);
  	dw_pcie_writel_atu_ob(pci, atu->index, PCIE_ATU_REGION_CTRL1, val);
  
 diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
-index ce9e18554..4e9a34449 100644
+index c01634c..834110b 100644
 --- a/drivers/pci/controller/dwc/pcie-designware.h
 +++ b/drivers/pci/controller/dwc/pcie-designware.h
-@@ -510,6 +510,14 @@ struct dw_pcie {
+@@ -519,6 +519,14 @@ struct dw_pcie {
  	u32			version;
  	u32			type;
  	unsigned long		caps;
@@ -702,7 +703,7 @@ index ce9e18554..4e9a34449 100644
  	int			max_link_speed;
  	u8			n_fts[2];
 diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
-index c789e3f85..82944a78a 100644
+index 559aa85..04eee96 100644
 --- a/drivers/pci/controller/dwc/pcie-qcom.c
 +++ b/drivers/pci/controller/dwc/pcie-qcom.c
 @@ -12,6 +12,8 @@
@@ -714,7 +715,7 @@ index c789e3f85..82944a78a 100644
  #include <linux/gpio/consumer.h>
  #include <linux/interconnect.h>
  #include <linux/interrupt.h>
-@@ -29,6 +31,7 @@
+@@ -31,6 +33,7 @@
  #include <linux/phy/phy.h>
  #include <linux/regulator/consumer.h>
  #include <linux/reset.h>
@@ -722,7 +723,7 @@ index c789e3f85..82944a78a 100644
  #include <linux/slab.h>
  #include <linux/types.h>
  #include <linux/units.h>
-@@ -242,6 +245,12 @@ struct qcom_pcie;
+@@ -238,6 +241,12 @@ struct qcom_pcie;
  
  struct qcom_pcie_ops {
  	int (*get_resources)(struct qcom_pcie *pcie);
@@ -735,8 +736,8 @@ index c789e3f85..82944a78a 100644
  	int (*init)(struct qcom_pcie *pcie);
  	int (*post_init)(struct qcom_pcie *pcie);
  	void (*host_post_init)(struct qcom_pcie *pcie);
-@@ -276,6 +285,11 @@ struct qcom_pcie {
- 	struct dentry *debugfs;
+@@ -278,6 +287,11 @@ struct qcom_pcie {
+ 	struct list_head ports;
  	bool suspended;
  	bool use_pm_opp;
 +
@@ -747,7 +748,7 @@ index c789e3f85..82944a78a 100644
  };
  
  #define to_qcom_pcie(x)		dev_get_drvdata((x)->dev)
-@@ -711,6 +725,317 @@ static int qcom_pcie_post_init_2_3_2(struct qcom_pcie *pcie)
+@@ -727,6 +741,317 @@ static int qcom_pcie_post_init_2_3_2(struct qcom_pcie *pcie)
  	return 0;
  }
  
@@ -1065,8 +1066,8 @@ index c789e3f85..82944a78a 100644
  static int qcom_pcie_get_resources_2_4_0(struct qcom_pcie *pcie)
  {
  	struct qcom_pcie_resources_2_4_0 *res = &pcie->res.v2_4_0;
-@@ -1229,12 +1554,34 @@ static bool qcom_pcie_link_up(struct dw_pcie *pci)
- 	return val & PCI_EXP_LNKSTA_DLLLA;
+@@ -1312,12 +1637,34 @@ static int qcom_pcie_phy_power_on(struct qcom_pcie *pcie)
+ 	return 0;
  }
  
 +/*
@@ -1100,7 +1101,7 @@ index c789e3f85..82944a78a 100644
  	qcom_ep_reset_assert(pcie);
  
  	ret = pcie->cfg->ops->init(pcie);
-@@ -1277,6 +1624,9 @@ static int qcom_pcie_host_init(struct dw_pcie_rp *pp)
+@@ -1358,6 +1705,9 @@ err_deinit:
  
  static void qcom_pcie_host_deinit(struct dw_pcie_rp *pp)
  {
@@ -1110,7 +1111,7 @@ index c789e3f85..82944a78a 100644
  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
  	struct qcom_pcie *pcie = to_qcom_pcie(pci);
  
-@@ -1327,6 +1677,17 @@ static const struct qcom_pcie_ops ops_2_3_2 = {
+@@ -1408,6 +1758,17 @@ static const struct qcom_pcie_ops ops_2_3_2 = {
  	.ltssm_enable = qcom_pcie_2_3_2_ltssm_enable,
  };
  
@@ -1128,8 +1129,8 @@ index c789e3f85..82944a78a 100644
  /* Qcom IP rev.: 2.4.0	Synopsys IP rev.: 4.20a */
  static const struct qcom_pcie_ops ops_2_4_0 = {
  	.get_resources = qcom_pcie_get_resources_2_4_0,
-@@ -1405,6 +1766,10 @@ static const struct qcom_pcie_cfg cfg_2_3_2 = {
- 	.ops = &ops_2_3_2,
+@@ -1488,6 +1849,10 @@ static const struct qcom_pcie_cfg cfg_2_3_2 = {
+ 	.no_l0s = true,
  };
  
 +static const struct qcom_pcie_cfg cfg_msm8994 = {
@@ -1139,7 +1140,7 @@ index c789e3f85..82944a78a 100644
  static const struct qcom_pcie_cfg cfg_2_3_3 = {
  	.ops = &ops_2_3_3,
  };
-@@ -1613,6 +1978,17 @@ static int qcom_pcie_probe(struct platform_device *pdev)
+@@ -1854,6 +2219,17 @@ static int qcom_pcie_probe(struct platform_device *pdev)
  
  	pci->dev = dev;
  	pci->ops = &dw_pcie_ops;
@@ -1157,16 +1158,16 @@ index c789e3f85..82944a78a 100644
  	pp = &pci->pp;
  
  	pcie->pci = pci;
-@@ -1847,6 +2223,7 @@ static const struct of_device_id qcom_pcie_match[] = {
+@@ -2068,6 +2444,7 @@ static const struct of_device_id qcom_pcie_match[] = {
  	{ .compatible = "qcom,pcie-ipq8074", .data = &cfg_2_3_3 },
  	{ .compatible = "qcom,pcie-ipq8074-gen3", .data = &cfg_2_9_0 },
  	{ .compatible = "qcom,pcie-ipq9574", .data = &cfg_2_9_0 },
 +	{ .compatible = "qcom,pcie-msm8994", .data = &cfg_msm8994 },
  	{ .compatible = "qcom,pcie-msm8996", .data = &cfg_2_3_2 },
  	{ .compatible = "qcom,pcie-qcs404", .data = &cfg_2_4_0 },
- 	{ .compatible = "qcom,pcie-sa8540p", .data = &cfg_sc8280xp },
+ 	{ .compatible = "qcom,pcie-sa8255p", .data = &cfg_fw_managed },
 diff --git a/drivers/phy/qualcomm/Kconfig b/drivers/phy/qualcomm/Kconfig
-index ef14f4e33..fd1a5ff5e 100644
+index 60a0ead..0489ea9 100644
 --- a/drivers/phy/qualcomm/Kconfig
 +++ b/drivers/phy/qualcomm/Kconfig
 @@ -77,6 +77,15 @@ config PHY_QCOM_QMP_PCIE
@@ -1186,10 +1187,10 @@ index ef14f4e33..fd1a5ff5e 100644
  	tristate "Qualcomm QMP PCIe 8996 PHY Driver"
  	depends on PCI || COMPILE_TEST
 diff --git a/drivers/phy/qualcomm/Makefile b/drivers/phy/qualcomm/Makefile
-index 3851e28a2..8e50c73f0 100644
+index b71a6a0..7e986ff 100644
 --- a/drivers/phy/qualcomm/Makefile
 +++ b/drivers/phy/qualcomm/Makefile
-@@ -11,6 +11,7 @@ obj-$(CONFIG_PHY_QCOM_QMP_COMBO)	+= phy-qcom-qmp-combo.o phy-qcom-qmp-usbc.o
+@@ -12,6 +12,7 @@ obj-$(CONFIG_PHY_QCOM_QMP_COMBO)	+= phy-qcom-qmp-combo.o phy-qcom-qmp-usbc.o
  obj-$(CONFIG_PHY_QCOM_QMP_PCIE)		+= phy-qcom-qmp-pcie.o
  obj-$(CONFIG_PHY_QCOM_QMP_PCIE_8996)	+= phy-qcom-qmp-pcie-msm8996.o
  obj-$(CONFIG_PHY_QCOM_QMP_UFS)		+= phy-qcom-qmp-ufs.o
@@ -1199,7 +1200,7 @@ index 3851e28a2..8e50c73f0 100644
  
 diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-pcie-msm8994.c b/drivers/phy/qualcomm/phy-qcom-qmp-pcie-msm8994.c
 new file mode 100644
-index 000000000..6b1bba77b
+index 0000000..6b1bba7
 --- /dev/null
 +++ b/drivers/phy/qualcomm/phy-qcom-qmp-pcie-msm8994.c
 @@ -0,0 +1,348 @@

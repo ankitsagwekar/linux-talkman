@@ -10,10 +10,10 @@ qcom-smbchg: leave D+ to the USB gadget"): the charger no longer
 soft-connects/disconnects the DWC3 gadget, which could break USB networking.
 ---
 diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
-index 79ddb00..7667f98 100644
+index dca4be2..15e43f0 100644
 --- a/drivers/power/supply/Kconfig
 +++ b/drivers/power/supply/Kconfig
-@@ -683,6 +683,20 @@ config CHARGER_MT6370
+@@ -698,6 +698,20 @@ config CHARGER_MT6370
  	  This driver can also be built as a module. If so, the module
  	  will be called "mt6370-charger".
  
@@ -35,10 +35,10 @@ index 79ddb00..7667f98 100644
  	tristate "Qualcomm Switch-Mode Battery Charger and Boost"
  	depends on MFD_SPMI_PMIC || COMPILE_TEST
 diff --git a/drivers/power/supply/Makefile b/drivers/power/supply/Makefile
-index 4f5f8e3..e58a53d 100644
+index 99a820d..e783ec5 100644
 --- a/drivers/power/supply/Makefile
 +++ b/drivers/power/supply/Makefile
-@@ -90,6 +90,7 @@ obj-$(CONFIG_CHARGER_MP2629)	+= mp2629_charger.o
+@@ -92,6 +92,7 @@ obj-$(CONFIG_CHARGER_MP2629)	+= mp2629_charger.o
  obj-$(CONFIG_CHARGER_MT6360)	+= mt6360_charger.o
  obj-$(CONFIG_CHARGER_MT6370)	+= mt6370-charger.o
  obj-$(CONFIG_CHARGER_QCOM_SMBB)	+= qcom_smbb.o

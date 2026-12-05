@@ -8,10 +8,10 @@ Subject: [PATCH] lumia-octagon: power the USB HS PHY rails, autoload uc120
   spi:<name>, so the module was never autoloaded.
 ---
 diff --git a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-index cf613e9..3060896 100644
+index c475fd8..0cfa023 100644
 --- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
 +++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-@@ -663,6 +663,9 @@ vreg_l6a_1p8: l6 {
+@@ -663,6 +663,9 @@
  			regulator-max-microvolt = <1800000>;
  			regulator-allow-set-load;
  			regulator-system-load = <1000>;
@@ -21,7 +21,7 @@ index cf613e9..3060896 100644
  		};
  
  		/* L7 is inaccessible from RPM */
-@@ -786,6 +789,9 @@ vreg_l24a_3p075: l24 {
+@@ -786,6 +789,9 @@
  			regulator-max-microvolt = <3150000>;
  			regulator-allow-set-load;
  			regulator-system-load = <5800>;

@@ -7,10 +7,10 @@ blsp2_spi4 never probes. Drop the BAM clocks on Octagon (as in
 Android4Lumia950/linux bff0b2666f) and run blsp2_spi4 in PIO mode.
 ---
 diff --git a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-index 890baf5..84699a2 100644
+index d158215..f7a2fe8 100644
 --- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
 +++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-@@ -431,9 +431,31 @@ vreg_lpddr_1p1: fan53526a@6c {
+@@ -431,9 +431,31 @@
  	/* ANX7816 HDMI bridge (needs MDSS HDMI) */
  };
  

@@ -9,11 +9,8 @@ negative current as discharging.
 
 Co-authored-by: Cursor <cursoragent@cursor.com>
 ---
- drivers/power/supply/qcom-pmi8994-fg.c | 116 ++++++++++++++++++++++---
- 1 file changed, 106 insertions(+), 10 deletions(-)
-
 diff --git a/drivers/power/supply/qcom-pmi8994-fg.c b/drivers/power/supply/qcom-pmi8994-fg.c
-index 6b1a50afe0c343..42e43beef35113 100644
+index 6b1a50a..42e43be 100644
 --- a/drivers/power/supply/qcom-pmi8994-fg.c
 +++ b/drivers/power/supply/qcom-pmi8994-fg.c
 @@ -90,8 +90,10 @@

@@ -3,9 +3,10 @@
 Install guide for the postmarketOS **v26.06** (stable) port in this folder.
 
 - Device: Microsoft Lumia 950 (`microsoft-talkman`, Snapdragon 808 / MSM8992)
-- Kernel: `linux-postmarketos-qcom-msm8994` 6.16-r55 (mainline + USB
-  networking, Wi-Fi, battery, idle states, thermistors, screen blank, RPM fix,
-  plus an untested Venus driver; patches 0002-0015 and 0020-0032).
+- Kernel: `linux-postmarketos-qcom-msm8994` **6.18.66-r2**, the 6.18 long-term
+  (LTS) kernel (mainline + USB networking, Wi-Fi, battery, idle states,
+  thermistors, screen blank, RPM fix, plus an untested Venus driver; patches
+  0002-0015 and 0020-0033). Moved from 6.16 on 2026-12-05.
   Device package `device-microsoft-talkman` r13.
 - CPU frequency scaling was **removed** in r48 (see "CPU clocks"). USB host
   mode was tried in r49-r54 and **removed** in r55 (see "USB host mode").
@@ -291,8 +292,9 @@ sudo ip route add default via 172.16.42.2 && echo "nameserver 1.1.1.1" | sudo te
 
 GRUB boots from the phone's `EFIESP` partition and reads
 `EFIESP:/EFI/boot/grub.cfg` (not `/boot/grub.cfg`). It has two entries:
-the current kernel and "previous kernel (fallback)", which boots the kernel
-`ota-update.sh` kept from before the last update. To change the kernel
+the current kernel and "previous kernel (fallback)", which boots the kernel,
+device tree and initramfs (`vmlinuz.prev`, `*.dtb.prev`, `initramfs.prev`) kept
+from before the last update. To change the kernel
 command line, edit `update/grub-efiesp.cfg` and run
 `sh ~/talkman/tools/install-grub-cfg.sh` (it keeps `grub.cfg.orig`).
 `sh ~/talkman/tools/screen-blank.sh N` sets the blank time to N minutes.
@@ -312,15 +314,31 @@ PHONE=USER@PHONE-IP sh ~/talkman/tools/ota-update.sh
 
 ### Updating the kernel over SSH (no mass-storage mode)
 
-Build the kernel package on the PC and copy it to `ota/`, then:
+Build the kernel and device packages on the PC (the kernel package lands in
+`ota/`):
+
+```bash
+sh ~/talkman/tools/build-packages.sh
+```
+
+**Same kernel version** (a new `-rN` of 6.18.66): only `vmlinuz` and the
+device tree change. This keeps the running kernel as the fallback:
 
 ```bash
 sh ~/talkman/tools/ota-update.sh
 ```
 
-It replaces `vmlinuz` and the device tree and keeps the working kernel as
-`vmlinuz.prev` (GRUB entry "previous kernel (fallback)" when the GRUB config
-has one). Reboot with `ssh -t USER@172.16.42.1 'sudo reboot'`. If the phone no
+`KEEP_PREV=1 sh ~/talkman/tools/ota-update.sh` leaves the current fallback
+alone, for example while a new kernel is still being tested.
+
+**New kernel version** (e.g. 6.16 -> 6.18): the modules and initramfs change
+too. This installs the package with apk (new modules, new initramfs) and keeps
+the running kernel, its initramfs and its `/lib/modules` directory as the
+fallback:
+
+```bash
+sh ~/talkman/tools/kernel-upgrade.sh
+``` Reboot with `ssh -t USER@172.16.42.1 'sudo reboot'`. If the phone no
 longer boots, put it in mass-storage mode and run
 `sh ~/talkman/tools/recover-kernel.sh` on the Linux PC.
 
@@ -492,8 +510,8 @@ sh ~/talkman/tools/install-venus.sh
 sh ~/talkman/tools/venus-test.sh
 ```
 
-Run `install-venus.sh` after the r55 kernel is installed, so it copies the r55
-modules.
+Run `install-venus.sh` after the current kernel is installed: it copies the
+modules from the newest kernel package in `ota/`.
 
 ### USB host mode (not working, removed in r55)
 
@@ -551,12 +569,12 @@ sudo dd if=~/lumia950-emmc-backup.img of=/dev/sdX bs=4M status=progress conv=fsy
 | Path | Contents |
 |---|---|
 | `device-microsoft-talkman/` | Device package r13 (deviceinfo, kernel command line, initramfs modules, Wi-Fi and USB-debug services, display-off timer, Bluetooth-off rule, Venus module block) |
-| `linux-postmarketos-qcom-msm8994/v26.06-talkman.patch` | All pmaports changes (device package + kernel r55); apply to pmaports v26.06 |
-| `linux-postmarketos-qcom-msm8994/patches/` | The kernel patches on their own (0002-0015, 0020-0032) |
+| `linux-postmarketos-qcom-msm8994/v26.06-talkman.patch` | All pmaports changes (device package + kernel 6.18.66-r2); apply to pmaports v26.06 |
+| `linux-postmarketos-qcom-msm8994/patches/` | The kernel patches on their own (0002-0015, 0020-0033), for Linux 6.18.66 |
 | `linux-postmarketos-qcom-msm8994/patches-dropped/` | Superseded patches, kept for reference: `cpu-scaling/` (the removed CPU clock driver), `usb-host/` (USB host mode and UC120 work, with its test scripts in `usb-host/tools/`) |
 | `update/grub-efiesp.cfg` | The GRUB config installed on EFIESP (two entries, `consoleblank=180`) |
 | `next/patches/` | Carry-over patch for EpicLPer's 7.2-based octagon tree (built, not tested) |
-| `tools/` | Install and update: `ota-update.sh`, `recover-kernel.sh`, `install-grub-cfg.sh`, `install-modules.sh`, `install-wifi-service.sh`, `install-venus.sh`, `get-venus-fw.sh`, `make-image.sh`, `flash-clean.sh`, `build-packages.sh`, `usb-internet.sh`, `add-wifi.sh`. Settings: `screen-blank.sh`, `bluetooth-off.sh`. Diagnostics: `crash-log.sh`, `blank-diag.sh`, `cpu-bench.sh`, `display-regs.sh`, `display-off-test.sh`, `panel-off.sh`, `clk-on.sh`, `venus-test.sh`, `rpm-watch`, and the older `pcie-*`, `wifi-*`, `talkman-usb-exp*`, `regpoke.c` |
+| `tools/` | Install and update: `ota-update.sh`, `recover-kernel.sh`, `install-grub-cfg.sh`, `install-modules.sh`, `kernel-upgrade.sh`, `install-wifi-service.sh`, `install-venus.sh`, `get-venus-fw.sh`, `make-image.sh`, `flash-clean.sh`, `build-packages.sh`, `usb-internet.sh`, `add-wifi.sh`. Settings: `screen-blank.sh`, `bluetooth-off.sh`. Diagnostics: `crash-log.sh`, `blank-diag.sh`, `cpu-bench.sh`, `display-regs.sh`, `display-off-test.sh`, `panel-off.sh`, `clk-on.sh`, `venus-test.sh`, `rpm-watch`, and the older `pcie-*`, `wifi-*`, `talkman-usb-exp*`, `regpoke.c` |
 
 Not in git (see `.gitignore`): built packages and images (`ota/`, `update/`
 binaries, `image/`, `*.apk`), the 7.2 source tarball, logs, and

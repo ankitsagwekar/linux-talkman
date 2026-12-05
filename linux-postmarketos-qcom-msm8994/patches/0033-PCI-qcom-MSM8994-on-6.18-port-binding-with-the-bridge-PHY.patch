@@ -1,0 +1,73 @@
+From 1dc75c4a697d63f4070349d19b780aa4dd7fca62 Mon Sep 17 00:00:00 2001
+From: Ankit <ankits@outlook.sg>
+Date: Sat, 5 Dec 2026 19:22:47 +0530
+Subject: [PATCH] PCI: qcom: MSM8994 on 6.18: port binding with the bridge PHY,
+ balanced PM
+
+Linux 6.18 parses Root Port child nodes ("pci" device_type) for their PHY
+and PERST#, and only falls back to the legacy Host Bridge properties when
+there is no such node. The Lumia 950 (MSM8994) DT has a pcie@0 Root Port
+node with reset-gpios (PERST# of the QCA6174), but the PHY stays on the
+Host Bridge ("pciephy"), so probe failed with "Failed to parse Root Port:
+-19" and Wi-Fi never came up.
+
+- A Root Port node without "phys" uses the Host Bridge PHY ("pciephy").
+- A Root Port node with neither "phys" nor "reset-gpios" is not a port
+  description: ret stays -ENOENT and the legacy binding is used.
+- The MSM8994 "PCIe is off" early return now leaves through
+  err_pm_runtime_put: in 6.18 it sits after pm_runtime_enable(), and the
+  later real bind warned "Unbalanced pm_runtime_enable!".
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ drivers/pci/controller/dwc/pcie-qcom.c | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
+index e711932..c1b0e7f 100644
+--- a/drivers/pci/controller/dwc/pcie-qcom.c
++++ b/drivers/pci/controller/dwc/pcie-qcom.c
+@@ -2134,7 +2134,14 @@ static int qcom_pcie_parse_port(struct qcom_pcie *pcie, struct device_node *node
+ 	if (IS_ERR(reset))
+ 		return PTR_ERR(reset);
+ 
+-	phy = devm_of_phy_get(dev, node, NULL);
++	/*
++	 * MSM8994 keeps the PHY on the Host Bridge ("pciephy") and only
++	 * PERST# in the Root Port node: use the bridge PHY in that case.
++	 */
++	if (of_property_present(node, "phys"))
++		phy = devm_of_phy_get(dev, node, NULL);
++	else
++		phy = devm_phy_get(dev, "pciephy");
+ 	if (IS_ERR(phy))
+ 		return PTR_ERR(phy);
+ 
+@@ -2163,6 +2170,14 @@ static int qcom_pcie_parse_ports(struct qcom_pcie *pcie)
+ 	for_each_available_child_of_node_scoped(dev->of_node, of_port) {
+ 		if (!of_node_is_type(of_port, "pci"))
+ 			continue;
++		/*
++		 * A Root Port node without its own PHY or PERST# (e.g. MSM8994,
++		 * where it only parents the endpoint) is not a port description:
++		 * leave ret at -ENOENT so the legacy Host Bridge binding is used.
++		 */
++		if (!of_property_present(of_port, "phys") &&
++		    !of_property_present(of_port, "reset-gpios"))
++			continue;
+ 		ret = qcom_pcie_parse_port(pcie, of_port);
+ 		if (ret)
+ 			goto err_port_del;
+@@ -2272,7 +2287,8 @@ static int qcom_pcie_probe(struct platform_device *pdev)
+ 	if (pcie_cfg->ops == &ops_msm8994 && !msm8994_enable) {
+ 		dev_info(dev, "MSM8994/8992 PCIe is off (set pcie_qcom.msm8994_enable=1, then bind %s)\n",
+ 			 dev_name(dev));
+-		return -ENODEV;
++		ret = -ENODEV;
++		goto err_pm_runtime_put;
+ 	}
+ 
+ 	pcie = devm_kzalloc(dev, sizeof(*pcie), GFP_KERNEL);
+-- 
+2.53.0
+

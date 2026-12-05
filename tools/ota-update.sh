@@ -4,7 +4,8 @@
 # Run on the PC with the phone booted and reachable at 172.16.42.1.
 # Only vmlinuz and the .dtb are replaced (no apk, no network on the phone
 # needed): modules and initramfs are unchanged between these builds.
-# Asks for the phone's sudo password.
+# Asks for the phone's sudo password. KEEP_PREV=1 leaves the current fallback
+# (.prev files) alone, e.g. while a new kernel is still being tested.
 set -eu
 
 . "$(dirname "$0")/phone.sh"
@@ -26,7 +27,7 @@ echo "== Copying vmlinuz and $dtb ..."
 scp "$work/boot/vmlinuz" "$work/boot/dtbs/qcom/$dtb" "$HOME/talkman/tools/ota-phone-install.sh" "$phone:/tmp/"
 
 echo "== Installing (sudo password for ${phone%@*} on the phone) ..."
-ssh -t "$phone" "sudo sh /tmp/ota-phone-install.sh; rm -f /tmp/ota-phone-install.sh"
+ssh -t "$phone" "sudo sh /tmp/ota-phone-install.sh ${KEEP_PREV:+keep-prev}; rm -f /tmp/ota-phone-install.sh"
 
 echo
 echo "== Done. Reboot the phone when ready:"

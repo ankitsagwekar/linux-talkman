@@ -9,10 +9,10 @@ battery description plus VBUS supply on the Lumia 950 (talkman).
 Based on Android4Lumia950/linux commit eb871dc826.
 ---
 diff --git a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
-index 8933b5369..db3c4d4b1 100644
+index 8933b53..db3c4d4 100644
 --- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
 +++ b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
-@@ -13,4 +13,25 @@ / {
+@@ -13,4 +13,25 @@
  	model = "Microsoft Lumia 950";
  	compatible = "microsoft,talkman", "qcom,msm8992";
  	chassis-type = "handset";
@@ -39,10 +39,10 @@ index 8933b5369..db3c4d4b1 100644
 +	vbus-supply = <&pmi8994_otg>;
  };
 diff --git a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-index 4c983b10d..37b41ea31 100644
+index 7ace354..634237f 100644
 --- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
 +++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-@@ -440,15 +440,32 @@ &blsp2_spi4 {
+@@ -440,15 +440,32 @@
  	 * the device firmware with a specific bitstream
  	 * enabling USB Type C PHY functionality.
  	 * Communication is done via a proprietary protocol over SPI.
@@ -80,7 +80,7 @@ index 4c983b10d..37b41ea31 100644
  	};
  };
  
-@@ -502,23 +519,13 @@ resin {
+@@ -502,23 +519,13 @@
  };
  
  &pmi8994_gpios {
@@ -107,7 +107,7 @@ index 4c983b10d..37b41ea31 100644
  
  	hd3ss460_amsel: amsel-high-state {
  		pins = "gpio9";
-@@ -873,7 +880,27 @@ &sdhc2 {
+@@ -873,7 +880,27 @@
  	cd-gpios = <&pm8994_gpios 8 GPIO_ACTIVE_LOW>;
  };
  
@@ -136,10 +136,10 @@ index 4c983b10d..37b41ea31 100644
  		pins = "gpio39";
  		function = "gpio";
 diff --git a/arch/arm64/boot/dts/qcom/msm8994.dtsi b/arch/arm64/boot/dts/qcom/msm8994.dtsi
-index b5cbdd620..b509c0103 100644
+index b5cbdd6..b509c01 100644
 --- a/arch/arm64/boot/dts/qcom/msm8994.dtsi
 +++ b/arch/arm64/boot/dts/qcom/msm8994.dtsi
-@@ -462,7 +462,7 @@ usb3: usb@f92f8800 {
+@@ -462,7 +462,7 @@
  			power-domains = <&gcc USB30_GDSC>;
  			qcom,select-utmi-as-pipe-clk;
  
@@ -149,10 +149,10 @@ index b5cbdd620..b509c0103 100644
  				reg = <0xf9200000 0xcc00>;
  				interrupts = <GIC_SPI 131 IRQ_TYPE_LEVEL_HIGH>;
 diff --git a/arch/arm64/boot/dts/qcom/pmi8994.dtsi b/arch/arm64/boot/dts/qcom/pmi8994.dtsi
-index 9ee59e6d2..b9f8bcdb9 100644
+index 9ee59e6..b9f8bcd 100644
 --- a/arch/arm64/boot/dts/qcom/pmi8994.dtsi
 +++ b/arch/arm64/boot/dts/qcom/pmi8994.dtsi
-@@ -20,6 +20,78 @@ pmi8994_gpios: gpio@c000 {
+@@ -20,6 +20,78 @@
  			#interrupt-cells = <2>;
  		};
  

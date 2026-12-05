@@ -8,8 +8,14 @@ mkdir -p /root/boot-backup
 [ -f /root/boot-backup/$dtb.orig ] || cp /boot/$dtb /root/boot-backup/$dtb.orig
 rm -f /usr/libexec/talkman-usb-exp.sh /var/lib/talkman-usb-exp.stage /var/lib/talkman-usb-exp.bad
 # the phone is reachable, so the kernel in /boot works: keep it as the fallback
-cp /boot/vmlinuz /boot/vmlinuz.prev
-cp /boot/$dtb /boot/$dtb.prev
+# (unless "keep-prev": the existing fallback stays, e.g. while testing)
+if [ "${1:-}" = keep-prev ]; then
+	echo "keeping the existing fallback (.prev) files"
+else
+	cp /boot/vmlinuz /boot/vmlinuz.prev
+	cp /boot/$dtb /boot/$dtb.prev
+	cp /boot/initramfs /boot/initramfs.prev
+fi
 cp /tmp/vmlinuz /boot/vmlinuz
 cp /tmp/$dtb /boot/$dtb
 for cfg in $(find /boot -maxdepth 3 -name grub.cfg); do
@@ -25,5 +31,5 @@ for cfg in $(find /boot -maxdepth 3 -name grub.cfg); do
 done
 sync
 rm -f /tmp/vmlinuz /tmp/$dtb /tmp/grub-fallback.entry
-echo; echo '/boot now:'; ls -la /boot/vmlinuz /boot/vmlinuz.prev /boot/$dtb /boot/$dtb.prev
+echo; echo '/boot now:'; ls -la /boot/vmlinuz /boot/vmlinuz.prev /boot/initramfs.prev /boot/$dtb /boot/$dtb.prev
 sha256sum /boot/vmlinuz /boot/$dtb

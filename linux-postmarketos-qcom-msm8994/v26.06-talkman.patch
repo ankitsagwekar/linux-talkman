@@ -392,6 +392,34 @@ index 0000000000..36b1ee856a
 +	i=$((i + 1))
 +done
 +[ -e "$EP" ] && echo "Wi-Fi chip found" || echo "Wi-Fi chip did not appear"
+diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0001-arm64-dts-qcom-msm8994-huawei-angler-Add-regulators.patch b/device/testing/linux-postmarketos-qcom-msm8994/0001-arm64-dts-qcom-msm8994-huawei-angler-Add-regulators.patch
+index 273142e949..1f936078c5 100644
+--- a/device/testing/linux-postmarketos-qcom-msm8994/0001-arm64-dts-qcom-msm8994-huawei-angler-Add-regulators.patch
++++ b/device/testing/linux-postmarketos-qcom-msm8994/0001-arm64-dts-qcom-msm8994-huawei-angler-Add-regulators.patch
+@@ -6,14 +6,11 @@ Subject: [PATCH] arm64: dts: qcom: msm8994-huawei-angler: Add regulators
+ Signed-off-by: Petr Vorel <petr.vorel@gmail.com>
+ Link: https://lore.kernel.org/linux-arm-msm/20230203122118.15219-1-pvorel@suse.cz/
+ ---
+- .../qcom/msm8994-huawei-angler-rev-101.dts    | 267 ++++++++++++++++++
+- 1 file changed, 267 insertions(+)
+-
+ diff --git a/arch/arm64/boot/dts/qcom/msm8994-huawei-angler-rev-101.dts b/arch/arm64/boot/dts/qcom/msm8994-huawei-angler-rev-101.dts
+-index 1aca11daf83c..178b1c88f2f6 100644
++index 1aca11d..178b1c8 100644
+ --- a/arch/arm64/boot/dts/qcom/msm8994-huawei-angler-rev-101.dts
+ +++ b/arch/arm64/boot/dts/qcom/msm8994-huawei-angler-rev-101.dts
+-@@ -78,6 +78,273 @@ &tlmm {
++@@ -78,6 +78,273 @@
+  	gpio-reserved-ranges = <85 4>;
+  };
+  
+@@ -287,6 +284,3 @@ index 1aca11daf83c..178b1c88f2f6 100644
+  &sdhc1 {
+  	status = "okay";
+  	mmc-hs400-1_8v;
+--- 
+-2.50.1
+-
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0002-usb-typec-add-Lattice-UC120-CC-PHY.patch b/device/testing/linux-postmarketos-qcom-msm8994/0002-usb-typec-add-Lattice-UC120-CC-PHY.patch
 new file mode 100644
 index 0000000000..c8792b9f91
@@ -1402,7 +1430,7 @@ index 0000000000..c8792b9f91
 ++MODULE_FIRMWARE(UC120_FW_NAME);
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0003-power-supply-add-Qualcomm-PMI8994-SMBCHG.patch b/device/testing/linux-postmarketos-qcom-msm8994/0003-power-supply-add-Qualcomm-PMI8994-SMBCHG.patch
 new file mode 100644
-index 0000000000..abc8646623
+index 0000000000..7479931c31
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0003-power-supply-add-Qualcomm-PMI8994-SMBCHG.patch
 @@ -0,0 +1,2338 @@
@@ -1418,10 +1446,10 @@ index 0000000000..abc8646623
 +soft-connects/disconnects the DWC3 gadget, which could break USB networking.
 +---
 +diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
-+index 79ddb00..7667f98 100644
++index dca4be2..15e43f0 100644
 +--- a/drivers/power/supply/Kconfig
 ++++ b/drivers/power/supply/Kconfig
-+@@ -683,6 +683,20 @@ config CHARGER_MT6370
++@@ -698,6 +698,20 @@ config CHARGER_MT6370
 + 	  This driver can also be built as a module. If so, the module
 + 	  will be called "mt6370-charger".
 + 
@@ -1443,10 +1471,10 @@ index 0000000000..abc8646623
 + 	tristate "Qualcomm Switch-Mode Battery Charger and Boost"
 + 	depends on MFD_SPMI_PMIC || COMPILE_TEST
 +diff --git a/drivers/power/supply/Makefile b/drivers/power/supply/Makefile
-+index 4f5f8e3..e58a53d 100644
++index 99a820d..e783ec5 100644
 +--- a/drivers/power/supply/Makefile
 ++++ b/drivers/power/supply/Makefile
-+@@ -90,6 +90,7 @@ obj-$(CONFIG_CHARGER_MP2629)	+= mp2629_charger.o
++@@ -92,6 +92,7 @@ obj-$(CONFIG_CHARGER_MP2629)	+= mp2629_charger.o
 + obj-$(CONFIG_CHARGER_MT6360)	+= mt6360_charger.o
 + obj-$(CONFIG_CHARGER_MT6370)	+= mt6370-charger.o
 + obj-$(CONFIG_CHARGER_QCOM_SMBB)	+= qcom_smbb.o
@@ -3746,7 +3774,7 @@ index 0000000000..abc8646623
 ++};
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0004-arm64-dts-qcom-lumia-octagon-enable-USB-C-OTG.patch b/device/testing/linux-postmarketos-qcom-msm8994/0004-arm64-dts-qcom-lumia-octagon-enable-USB-C-OTG.patch
 new file mode 100644
-index 0000000000..d385cb2049
+index 0000000000..be27392458
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0004-arm64-dts-qcom-lumia-octagon-enable-USB-C-OTG.patch
 @@ -0,0 +1,233 @@
@@ -3761,10 +3789,10 @@ index 0000000000..d385cb2049
 +Based on Android4Lumia950/linux commit eb871dc826.
 +---
 +diff --git a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
-+index 8933b5369..db3c4d4b1 100644
++index 8933b53..db3c4d4 100644
 +--- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
 ++++ b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
-+@@ -13,4 +13,25 @@ / {
++@@ -13,4 +13,25 @@
 + 	model = "Microsoft Lumia 950";
 + 	compatible = "microsoft,talkman", "qcom,msm8992";
 + 	chassis-type = "handset";
@@ -3791,10 +3819,10 @@ index 0000000000..d385cb2049
 ++	vbus-supply = <&pmi8994_otg>;
 + };
 +diff --git a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-+index 4c983b10d..37b41ea31 100644
++index 7ace354..634237f 100644
 +--- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
 ++++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-+@@ -440,15 +440,32 @@ &blsp2_spi4 {
++@@ -440,15 +440,32 @@
 + 	 * the device firmware with a specific bitstream
 + 	 * enabling USB Type C PHY functionality.
 + 	 * Communication is done via a proprietary protocol over SPI.
@@ -3832,7 +3860,7 @@ index 0000000000..d385cb2049
 + 	};
 + };
 + 
-+@@ -502,23 +519,13 @@ resin {
++@@ -502,23 +519,13 @@
 + };
 + 
 + &pmi8994_gpios {
@@ -3859,7 +3887,7 @@ index 0000000000..d385cb2049
 + 
 + 	hd3ss460_amsel: amsel-high-state {
 + 		pins = "gpio9";
-+@@ -873,7 +880,27 @@ &sdhc2 {
++@@ -873,7 +880,27 @@
 + 	cd-gpios = <&pm8994_gpios 8 GPIO_ACTIVE_LOW>;
 + };
 + 
@@ -3888,10 +3916,10 @@ index 0000000000..d385cb2049
 + 		pins = "gpio39";
 + 		function = "gpio";
 +diff --git a/arch/arm64/boot/dts/qcom/msm8994.dtsi b/arch/arm64/boot/dts/qcom/msm8994.dtsi
-+index b5cbdd620..b509c0103 100644
++index b5cbdd6..b509c01 100644
 +--- a/arch/arm64/boot/dts/qcom/msm8994.dtsi
 ++++ b/arch/arm64/boot/dts/qcom/msm8994.dtsi
-+@@ -462,7 +462,7 @@ usb3: usb@f92f8800 {
++@@ -462,7 +462,7 @@
 + 			power-domains = <&gcc USB30_GDSC>;
 + 			qcom,select-utmi-as-pipe-clk;
 + 
@@ -3901,10 +3929,10 @@ index 0000000000..d385cb2049
 + 				reg = <0xf9200000 0xcc00>;
 + 				interrupts = <GIC_SPI 131 IRQ_TYPE_LEVEL_HIGH>;
 +diff --git a/arch/arm64/boot/dts/qcom/pmi8994.dtsi b/arch/arm64/boot/dts/qcom/pmi8994.dtsi
-+index 9ee59e6d2..b9f8bcdb9 100644
++index 9ee59e6..b9f8bcd 100644
 +--- a/arch/arm64/boot/dts/qcom/pmi8994.dtsi
 ++++ b/arch/arm64/boot/dts/qcom/pmi8994.dtsi
-+@@ -20,6 +20,78 @@ pmi8994_gpios: gpio@c000 {
++@@ -20,6 +20,78 @@
 + 			#interrupt-cells = <2>;
 + 		};
 + 
@@ -3985,7 +4013,7 @@ index 0000000000..d385cb2049
 + 			reg = <0xa000>;
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0005-arm64-dts-qcom-lumia-octagon-fix-hall-sensors-and-camera-focus-key.patch b/device/testing/linux-postmarketos-qcom-msm8994/0005-arm64-dts-qcom-lumia-octagon-fix-hall-sensors-and-camera-focus-key.patch
 new file mode 100644
-index 0000000000..b9af1541b3
+index 0000000000..6d1835c607
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0005-arm64-dts-qcom-lumia-octagon-fix-hall-sensors-and-camera-focus-key.patch
 @@ -0,0 +1,43 @@
@@ -4002,10 +4030,10 @@ index 0000000000..b9af1541b3
 +  debug shell; report KEY_CAMERA_FOCUS instead.
 +---
 +diff --git a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-+index 37b41ea31..890baf556 100644
++index 634237f..d158215 100644
 +--- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
 ++++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-+@@ -85,7 +85,7 @@ camfocus-key {
++@@ -85,7 +85,7 @@
 + 			label = "Camera Focus";
 + 			gpios = <&pm8994_gpios 5 GPIO_ACTIVE_LOW>;
 + 			linux,input-type = <1>;
@@ -4014,7 +4042,7 @@ index 0000000000..b9af1541b3
 + 			wakeup-source;
 + 			debounce-interval = <15>;
 + 		};
-+@@ -101,7 +101,7 @@ gpio-hall-sensor {
++@@ -101,7 +101,7 @@
 + 
 + 		event-hall-front-sensor {
 + 			label = "Hall Effect Front Sensor";
@@ -4023,7 +4051,7 @@ index 0000000000..b9af1541b3
 + 			linux,input-type = <EV_SW>;
 + 			linux,code = <SW_LID>;
 + 			linux,can-disable;
-+@@ -109,7 +109,7 @@ event-hall-front-sensor {
++@@ -109,7 +109,7 @@
 + 
 + 		event-hall-back-sensor {
 + 			label = "Hall Effect Back Sensor";
@@ -4034,7 +4062,7 @@ index 0000000000..b9af1541b3
 + 			linux,can-disable;
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0006-arm64-dts-qcom-lumia-octagon-fix-BLSP-DMA.patch b/device/testing/linux-postmarketos-qcom-msm8994/0006-arm64-dts-qcom-lumia-octagon-fix-BLSP-DMA.patch
 new file mode 100644
-index 0000000000..0f43405ff8
+index 0000000000..cc05c67d62
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0006-arm64-dts-qcom-lumia-octagon-fix-BLSP-DMA.patch
 @@ -0,0 +1,44 @@
@@ -4047,10 +4075,10 @@ index 0000000000..0f43405ff8
 +Android4Lumia950/linux bff0b2666f) and run blsp2_spi4 in PIO mode.
 +---
 +diff --git a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-+index 890baf5..84699a2 100644
++index d158215..f7a2fe8 100644
 +--- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
 ++++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-+@@ -431,9 +431,31 @@ vreg_lpddr_1p1: fan53526a@6c {
++@@ -431,9 +431,31 @@
 + 	/* ANX7816 HDMI bridge (needs MDSS HDMI) */
 + };
 + 
@@ -4084,7 +4112,7 @@ index 0000000000..0f43405ff8
 + 	 * It is actually a Lattice iCE40 FPGA pre-programmed by
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0007-arm64-dts-qcom-lumia-octagon-keep-DWC3-in-peripheral-mode.patch b/device/testing/linux-postmarketos-qcom-msm8994/0007-arm64-dts-qcom-lumia-octagon-keep-DWC3-in-peripheral-mode.patch
 new file mode 100644
-index 0000000000..a0350c094b
+index 0000000000..c2cb89835c
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0007-arm64-dts-qcom-lumia-octagon-keep-DWC3-in-peripheral-mode.patch
 @@ -0,0 +1,46 @@
@@ -4096,10 +4124,10 @@ index 0000000000..a0350c094b
 +the UC120 connector until host mode is brought up separately.
 +---
 +diff --git a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-+index 84699a2..cf613e9 100644
++index f7a2fe8..c475fd8 100644
 +--- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
 ++++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-+@@ -481,12 +481,6 @@ connector {
++@@ -481,12 +481,6 @@
 + 			try-power-role = "sink";
 + 			data-role = "dual";
 + 			typec-power-opmode = "default";
@@ -4112,7 +4140,7 @@ index 0000000000..a0350c094b
 + 		};
 + 	};
 + };
-+@@ -902,16 +896,12 @@ &sdhc2 {
++@@ -902,16 +896,12 @@
 + 	cd-gpios = <&pm8994_gpios 8 GPIO_ACTIVE_LOW>;
 + };
 + 
@@ -4136,7 +4164,7 @@ index 0000000000..a0350c094b
 + &tlmm {
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0008-lumia-octagon-power-USB-HS-PHY-rails-autoload-uc120.patch b/device/testing/linux-postmarketos-qcom-msm8994/0008-lumia-octagon-power-USB-HS-PHY-rails-autoload-uc120.patch
 new file mode 100644
-index 0000000000..1bc2b4f88b
+index 0000000000..dbfee69e9e
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0008-lumia-octagon-power-USB-HS-PHY-rails-autoload-uc120.patch
 @@ -0,0 +1,55 @@
@@ -4150,10 +4178,10 @@ index 0000000000..1bc2b4f88b
 +  spi:<name>, so the module was never autoloaded.
 +---
 +diff --git a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-+index cf613e9..3060896 100644
++index c475fd8..0cfa023 100644
 +--- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
 ++++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-+@@ -663,6 +663,9 @@ vreg_l6a_1p8: l6 {
++@@ -663,6 +663,9 @@
 + 			regulator-max-microvolt = <1800000>;
 + 			regulator-allow-set-load;
 + 			regulator-system-load = <1000>;
@@ -4163,7 +4191,7 @@ index 0000000000..1bc2b4f88b
 + 		};
 + 
 + 		/* L7 is inaccessible from RPM */
-+@@ -786,6 +789,9 @@ vreg_l24a_3p075: l24 {
++@@ -786,6 +789,9 @@
 + 			regulator-max-microvolt = <3150000>;
 + 			regulator-allow-set-load;
 + 			regulator-system-load = <5800>;
@@ -4197,7 +4225,7 @@ index 0000000000..1bc2b4f88b
 + 		.of_match_table = uc120_of_match,
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0009-usb-dwc3-qcom-legacy-init-MSM8994-SNPS-HS-PHY.patch b/device/testing/linux-postmarketos-qcom-msm8994/0009-usb-dwc3-qcom-legacy-init-MSM8994-SNPS-HS-PHY.patch
 new file mode 100644
-index 0000000000..8dadbd0c46
+index 0000000000..23ad39a631
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0009-usb-dwc3-qcom-legacy-init-MSM8994-SNPS-HS-PHY.patch
 @@ -0,0 +1,153 @@
@@ -4214,10 +4242,10 @@ index 0000000000..8dadbd0c46
 +Set the Lumia device-mode tuning value in the Octagon DT.
 +---
 +diff --git a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-+index 3060896..e3475b6 100644
++index 0cfa023..212d151 100644
 +--- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
 ++++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-+@@ -906,6 +906,15 @@ &sdhc2 {
++@@ -906,6 +906,15 @@
 +  * Peripheral only for now, as in the Android4Lumia950/EpicLPer trees where
 +  * the USB gadget is known to work. Host mode via the UC120 comes later.
 +  */
@@ -4356,10 +4384,10 @@ index 0000000000..8dadbd0c46
 + 		dev_err(dev, "failed to register DWC3 Core, err=%d\n", ret);
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0010-lumia-octagon-MSM8994-PCIe-QCA6174A-WiFi.patch b/device/testing/linux-postmarketos-qcom-msm8994/0010-lumia-octagon-MSM8994-PCIe-QCA6174A-WiFi.patch
 new file mode 100644
-index 0000000000..36f9fa15ce
+index 0000000000..c5373e0493
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0010-lumia-octagon-MSM8994-PCIe-QCA6174A-WiFi.patch
-@@ -0,0 +1,1553 @@
+@@ -0,0 +1,1554 @@
 +From: Stefan (EpicLPer) / Ankit <ankits@outlook.sg>
 +Subject: [PATCH] lumia-octagon: MSM8994/8992 PCIe RC + QCA6174A Wi-Fi
 +
@@ -4376,10 +4404,10 @@ index 0000000000..36f9fa15ce
 +- pwrseq-qcom-wcn changes dropped (no consumer, needs newer pwrseq API).
 +---
 +diff --git a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
-+index db3c4d4b1..a6370aa3b 100644
++index db3c4d4..a6370aa 100644
 +--- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
 ++++ b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
-+@@ -35,3 +35,26 @@ &pmi8994_smbchg {
++@@ -35,3 +35,26 @@
 + &uc120 {
 + 	vbus-supply = <&pmi8994_otg>;
 + };
@@ -4407,7 +4435,7 @@ index 0000000000..36f9fa15ce
 ++	};
 ++};
 +diff --git a/arch/arm64/boot/dts/qcom/msm8992.dtsi b/arch/arm64/boot/dts/qcom/msm8992.dtsi
-+index b2dc46c25..b744732f7 100644
++index b2dc46c..b744732 100644
 +--- a/arch/arm64/boot/dts/qcom/msm8992.dtsi
 ++++ b/arch/arm64/boot/dts/qcom/msm8992.dtsi
 +@@ -13,8 +13,14 @@
@@ -4426,10 +4454,10 @@ index 0000000000..36f9fa15ce
 + 	compatible = "qcom,mmcc-msm8992";
 + 
 +diff --git a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon-cityman.dts b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon-cityman.dts
-+index c59341820..10e4d27a2 100644
++index c593418..10e4d27 100644
 +--- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon-cityman.dts
 ++++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon-cityman.dts
-+@@ -14,3 +14,52 @@ / {
++@@ -14,3 +14,52 @@
 + 	compatible = "microsoft,cityman", "qcom,msm8994";
 + 	chassis-type = "handset";
 + };
@@ -4483,10 +4511,10 @@ index 0000000000..36f9fa15ce
 ++};
 ++
 +diff --git a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-+index e3475b69f..a5ca16aa8 100644
++index 212d151..48c60d4 100644
 +--- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
 ++++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-+@@ -59,6 +59,59 @@ divclk4: divclk4 {
++@@ -59,6 +59,59 @@
 + 		};
 + 	};
 + 
@@ -4546,7 +4574,7 @@ index 0000000000..36f9fa15ce
 + 	gpio-keys {
 + 		compatible = "gpio-keys";
 + 		autorepeat;
-+@@ -497,6 +550,33 @@ qca6174_bt: bluetooth {
++@@ -497,6 +550,33 @@
 + };
 + 
 + &pm8994_gpios {
@@ -4580,7 +4608,7 @@ index 0000000000..36f9fa15ce
 + 	bt_en_gpios: bt-en-gpios-state {
 + 		pinconf {
 + 			pins = "gpio19";
-+@@ -509,10 +589,17 @@ pinconf {
++@@ -509,10 +589,17 @@
 + 	};
 + 
 + 	divclk4_pin_a: divclk4-state {
@@ -4598,7 +4626,7 @@ index 0000000000..36f9fa15ce
 + 			bias-disable;
 + 		};
 + 	};
-+@@ -604,6 +691,8 @@ vreg_s3a_1p3: s3 {
++@@ -604,6 +691,8 @@
 + 			regulator-max-microvolt = <1300000>;
 + 			regulator-allow-set-load;
 + 			regulator-system-load = <300000>;
@@ -4607,7 +4635,7 @@ index 0000000000..36f9fa15ce
 + 		};
 + 
 + 		vreg_s4a_1p8: s4 {
-+@@ -678,6 +767,7 @@ vreg_l8a_1p8: l8 {
++@@ -678,6 +767,7 @@
 + 		vreg_l9a_1p8: l9 {
 + 			regulator-min-microvolt = <1800000>;
 + 			regulator-max-microvolt = <1800000>;
@@ -4615,7 +4643,7 @@ index 0000000000..36f9fa15ce
 + 		};
 + 
 + 		vreg_l10a_1p8: l10 {
-+@@ -956,3 +1046,8 @@ hall_back_default: hall-back-default-state {
++@@ -956,3 +1046,8 @@
 + 		bias-disable;
 + 	};
 + };
@@ -4626,10 +4654,10 @@ index 0000000000..36f9fa15ce
 ++};
 +\ No newline at end of file
 +diff --git a/arch/arm64/boot/dts/qcom/msm8994.dtsi b/arch/arm64/boot/dts/qcom/msm8994.dtsi
-+index b509c0103..31c03ba25 100644
++index b509c01..31c03ba 100644
 +--- a/arch/arm64/boot/dts/qcom/msm8994.dtsi
 ++++ b/arch/arm64/boot/dts/qcom/msm8994.dtsi
-+@@ -674,8 +674,11 @@ blsp2_uart2: serial@f995e000 {
++@@ -674,8 +674,11 @@
 + 			clock-names = "core", "iface";
 + 			clocks = <&gcc GCC_BLSP2_UART2_APPS_CLK>,
 + 					<&gcc GCC_BLSP2_AHB_CLK>;
@@ -4643,7 +4671,7 @@ index 0000000000..36f9fa15ce
 + 			pinctrl-names = "default", "sleep";
 + 			pinctrl-0 = <&blsp2_uart2_default>;
 + 			pinctrl-1 = <&blsp2_uart2_sleep>;
-+@@ -742,8 +745,179 @@ gcc: clock-controller@fc400000 {
++@@ -742,8 +745,179 @@
 + 			#power-domain-cells = <1>;
 + 			reg = <0xfc400000 0x2000>;
 + 
@@ -4825,7 +4853,7 @@ index 0000000000..36f9fa15ce
 + 		};
 + 
 + 		rpm_msg_ram: sram@fc428000 {
-+@@ -1041,6 +1215,79 @@ sdc2_data_off: sdc2-data-off-state {
++@@ -1041,6 +1215,79 @@
 + 				bias-pull-up;
 + 				drive-strength = <2>;
 + 			};
@@ -4906,7 +4934,7 @@ index 0000000000..36f9fa15ce
 + 
 + 		mmcc: clock-controller@fd8c0000 {
 +diff --git a/drivers/clk/qcom/gcc-msm8994.c b/drivers/clk/qcom/gcc-msm8994.c
-+index 6a6b7da2b..17f13af8f 100644
++index 6a6b7da..17f13af 100644
 +--- a/drivers/clk/qcom/gcc-msm8994.c
 ++++ b/drivers/clk/qcom/gcc-msm8994.c
 +@@ -27,6 +27,7 @@ enum {
@@ -5032,23 +5060,24 @@ index 0000000000..36f9fa15ce
 + 		.hw.init = &(struct clk_init_data){
 + 			.name = "gcc_pcie_1_mstr_axi_clk",
 +diff --git a/drivers/pci/controller/dwc/pcie-designware.c b/drivers/pci/controller/dwc/pcie-designware.c
-+index 4d794964f..00d2c1afb 100644
++index f2e2dba..bdb755c 100644
 +--- a/drivers/pci/controller/dwc/pcie-designware.c
 ++++ b/drivers/pci/controller/dwc/pcie-designware.c
-+@@ -563,7 +563,7 @@ int dw_pcie_prog_outbound_atu(struct dw_pcie *pci,
++@@ -559,7 +559,8 @@ int dw_pcie_prog_outbound_atu(struct dw_pcie *pci,
 + 	if (upper_32_bits(limit_addr) > upper_32_bits(parent_bus_addr) &&
 + 	    dw_pcie_ver_is_ge(pci, 460A))
 + 		val |= PCIE_ATU_INCREASE_REGION_SIZE;
-+-	if (dw_pcie_ver_is(pci, 490A))
-++	if (dw_pcie_ver_is(pci, 490A) && !pci->no_ecrc)
++-	if (dw_pcie_ver_is(pci, 490A) || dw_pcie_ver_is(pci, 500A))
+++	if ((dw_pcie_ver_is(pci, 490A) || dw_pcie_ver_is(pci, 500A)) &&
+++	    !pci->no_ecrc)
 + 		val = dw_pcie_enable_ecrc(val);
 + 	dw_pcie_writel_atu_ob(pci, atu->index, PCIE_ATU_REGION_CTRL1, val);
 + 
 +diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
-+index ce9e18554..4e9a34449 100644
++index c01634c..834110b 100644
 +--- a/drivers/pci/controller/dwc/pcie-designware.h
 ++++ b/drivers/pci/controller/dwc/pcie-designware.h
-+@@ -510,6 +510,14 @@ struct dw_pcie {
++@@ -519,6 +519,14 @@ struct dw_pcie {
 + 	u32			version;
 + 	u32			type;
 + 	unsigned long		caps;
@@ -5064,7 +5093,7 @@ index 0000000000..36f9fa15ce
 + 	int			max_link_speed;
 + 	u8			n_fts[2];
 +diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
-+index c789e3f85..82944a78a 100644
++index 559aa85..04eee96 100644
 +--- a/drivers/pci/controller/dwc/pcie-qcom.c
 ++++ b/drivers/pci/controller/dwc/pcie-qcom.c
 +@@ -12,6 +12,8 @@
@@ -5076,7 +5105,7 @@ index 0000000000..36f9fa15ce
 + #include <linux/gpio/consumer.h>
 + #include <linux/interconnect.h>
 + #include <linux/interrupt.h>
-+@@ -29,6 +31,7 @@
++@@ -31,6 +33,7 @@
 + #include <linux/phy/phy.h>
 + #include <linux/regulator/consumer.h>
 + #include <linux/reset.h>
@@ -5084,7 +5113,7 @@ index 0000000000..36f9fa15ce
 + #include <linux/slab.h>
 + #include <linux/types.h>
 + #include <linux/units.h>
-+@@ -242,6 +245,12 @@ struct qcom_pcie;
++@@ -238,6 +241,12 @@ struct qcom_pcie;
 + 
 + struct qcom_pcie_ops {
 + 	int (*get_resources)(struct qcom_pcie *pcie);
@@ -5097,8 +5126,8 @@ index 0000000000..36f9fa15ce
 + 	int (*init)(struct qcom_pcie *pcie);
 + 	int (*post_init)(struct qcom_pcie *pcie);
 + 	void (*host_post_init)(struct qcom_pcie *pcie);
-+@@ -276,6 +285,11 @@ struct qcom_pcie {
-+ 	struct dentry *debugfs;
++@@ -278,6 +287,11 @@ struct qcom_pcie {
++ 	struct list_head ports;
 + 	bool suspended;
 + 	bool use_pm_opp;
 ++
@@ -5109,7 +5138,7 @@ index 0000000000..36f9fa15ce
 + };
 + 
 + #define to_qcom_pcie(x)		dev_get_drvdata((x)->dev)
-+@@ -711,6 +725,317 @@ static int qcom_pcie_post_init_2_3_2(struct qcom_pcie *pcie)
++@@ -727,6 +741,317 @@ static int qcom_pcie_post_init_2_3_2(struct qcom_pcie *pcie)
 + 	return 0;
 + }
 + 
@@ -5427,8 +5456,8 @@ index 0000000000..36f9fa15ce
 + static int qcom_pcie_get_resources_2_4_0(struct qcom_pcie *pcie)
 + {
 + 	struct qcom_pcie_resources_2_4_0 *res = &pcie->res.v2_4_0;
-+@@ -1229,12 +1554,34 @@ static bool qcom_pcie_link_up(struct dw_pcie *pci)
-+ 	return val & PCI_EXP_LNKSTA_DLLLA;
++@@ -1312,12 +1637,34 @@ static int qcom_pcie_phy_power_on(struct qcom_pcie *pcie)
++ 	return 0;
 + }
 + 
 ++/*
@@ -5462,7 +5491,7 @@ index 0000000000..36f9fa15ce
 + 	qcom_ep_reset_assert(pcie);
 + 
 + 	ret = pcie->cfg->ops->init(pcie);
-+@@ -1277,6 +1624,9 @@ static int qcom_pcie_host_init(struct dw_pcie_rp *pp)
++@@ -1358,6 +1705,9 @@ err_deinit:
 + 
 + static void qcom_pcie_host_deinit(struct dw_pcie_rp *pp)
 + {
@@ -5472,7 +5501,7 @@ index 0000000000..36f9fa15ce
 + 	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
 + 	struct qcom_pcie *pcie = to_qcom_pcie(pci);
 + 
-+@@ -1327,6 +1677,17 @@ static const struct qcom_pcie_ops ops_2_3_2 = {
++@@ -1408,6 +1758,17 @@ static const struct qcom_pcie_ops ops_2_3_2 = {
 + 	.ltssm_enable = qcom_pcie_2_3_2_ltssm_enable,
 + };
 + 
@@ -5490,8 +5519,8 @@ index 0000000000..36f9fa15ce
 + /* Qcom IP rev.: 2.4.0	Synopsys IP rev.: 4.20a */
 + static const struct qcom_pcie_ops ops_2_4_0 = {
 + 	.get_resources = qcom_pcie_get_resources_2_4_0,
-+@@ -1405,6 +1766,10 @@ static const struct qcom_pcie_cfg cfg_2_3_2 = {
-+ 	.ops = &ops_2_3_2,
++@@ -1488,6 +1849,10 @@ static const struct qcom_pcie_cfg cfg_2_3_2 = {
++ 	.no_l0s = true,
 + };
 + 
 ++static const struct qcom_pcie_cfg cfg_msm8994 = {
@@ -5501,7 +5530,7 @@ index 0000000000..36f9fa15ce
 + static const struct qcom_pcie_cfg cfg_2_3_3 = {
 + 	.ops = &ops_2_3_3,
 + };
-+@@ -1613,6 +1978,17 @@ static int qcom_pcie_probe(struct platform_device *pdev)
++@@ -1854,6 +2219,17 @@ static int qcom_pcie_probe(struct platform_device *pdev)
 + 
 + 	pci->dev = dev;
 + 	pci->ops = &dw_pcie_ops;
@@ -5519,16 +5548,16 @@ index 0000000000..36f9fa15ce
 + 	pp = &pci->pp;
 + 
 + 	pcie->pci = pci;
-+@@ -1847,6 +2223,7 @@ static const struct of_device_id qcom_pcie_match[] = {
++@@ -2068,6 +2444,7 @@ static const struct of_device_id qcom_pcie_match[] = {
 + 	{ .compatible = "qcom,pcie-ipq8074", .data = &cfg_2_3_3 },
 + 	{ .compatible = "qcom,pcie-ipq8074-gen3", .data = &cfg_2_9_0 },
 + 	{ .compatible = "qcom,pcie-ipq9574", .data = &cfg_2_9_0 },
 ++	{ .compatible = "qcom,pcie-msm8994", .data = &cfg_msm8994 },
 + 	{ .compatible = "qcom,pcie-msm8996", .data = &cfg_2_3_2 },
 + 	{ .compatible = "qcom,pcie-qcs404", .data = &cfg_2_4_0 },
-+ 	{ .compatible = "qcom,pcie-sa8540p", .data = &cfg_sc8280xp },
++ 	{ .compatible = "qcom,pcie-sa8255p", .data = &cfg_fw_managed },
 +diff --git a/drivers/phy/qualcomm/Kconfig b/drivers/phy/qualcomm/Kconfig
-+index ef14f4e33..fd1a5ff5e 100644
++index 60a0ead..0489ea9 100644
 +--- a/drivers/phy/qualcomm/Kconfig
 ++++ b/drivers/phy/qualcomm/Kconfig
 +@@ -77,6 +77,15 @@ config PHY_QCOM_QMP_PCIE
@@ -5548,10 +5577,10 @@ index 0000000000..36f9fa15ce
 + 	tristate "Qualcomm QMP PCIe 8996 PHY Driver"
 + 	depends on PCI || COMPILE_TEST
 +diff --git a/drivers/phy/qualcomm/Makefile b/drivers/phy/qualcomm/Makefile
-+index 3851e28a2..8e50c73f0 100644
++index b71a6a0..7e986ff 100644
 +--- a/drivers/phy/qualcomm/Makefile
 ++++ b/drivers/phy/qualcomm/Makefile
-+@@ -11,6 +11,7 @@ obj-$(CONFIG_PHY_QCOM_QMP_COMBO)	+= phy-qcom-qmp-combo.o phy-qcom-qmp-usbc.o
++@@ -12,6 +12,7 @@ obj-$(CONFIG_PHY_QCOM_QMP_COMBO)	+= phy-qcom-qmp-combo.o phy-qcom-qmp-usbc.o
 + obj-$(CONFIG_PHY_QCOM_QMP_PCIE)		+= phy-qcom-qmp-pcie.o
 + obj-$(CONFIG_PHY_QCOM_QMP_PCIE_8996)	+= phy-qcom-qmp-pcie-msm8996.o
 + obj-$(CONFIG_PHY_QCOM_QMP_UFS)		+= phy-qcom-qmp-ufs.o
@@ -5561,7 +5590,7 @@ index 0000000000..36f9fa15ce
 + 
 +diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-pcie-msm8994.c b/drivers/phy/qualcomm/phy-qcom-qmp-pcie-msm8994.c
 +new file mode 100644
-+index 000000000..6b1bba77b
++index 0000000..6b1bba7
 +--- /dev/null
 ++++ b/drivers/phy/qualcomm/phy-qcom-qmp-pcie-msm8994.c
 +@@ -0,0 +1,348 @@
@@ -5915,7 +5944,7 @@ index 0000000000..36f9fa15ce
 ++MODULE_LICENSE("GPL");
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0011-usb-dwc3-qcom-legacy-wake-MSM8994-USB2-PHY-via-CSR.patch b/device/testing/linux-postmarketos-qcom-msm8994/0011-usb-dwc3-qcom-legacy-wake-MSM8994-USB2-PHY-via-CSR.patch
 new file mode 100644
-index 0000000000..e014314b7d
+index 0000000000..a8b4156c94
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0011-usb-dwc3-qcom-legacy-wake-MSM8994-USB2-PHY-via-CSR.patch
 @@ -0,0 +1,135 @@
@@ -5929,10 +5958,10 @@ index 0000000000..e014314b7d
 +Also keep Talkman PCIe0 (Wi-Fi) disabled by default until it is fixed.
 +---
 +diff --git a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
-+index a6370aa3b..8d33a4e0a 100644
++index a6370aa..8d33a4e 100644
 +--- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
 ++++ b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
-+@@ -41,12 +41,16 @@ &uc120 {
++@@ -41,12 +41,16 @@
 +  * CLKREQ# as pci_e1 mux, WAKE#), i.e. the pins named pcie1_default here
 +  * (downstream msm8992-pinctrl.dtsi pcie0_*). Supplies as on Cityman RC1.
 +  */
@@ -5952,10 +5981,10 @@ index 0000000000..e014314b7d
 + 	pinctrl-0 = <&pcie1_default &wlan_bootstrap_default>;
 + 	vdda-supply = <&vreg_l28a_1p0>;
 +diff --git a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-+index a5ca16aa8..11b519df8 100644
++index 48c60d4..70b4f69 100644
 +--- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
 ++++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-+@@ -997,6 +997,9 @@ &sdhc2 {
++@@ -997,6 +997,9 @@
 +  * the USB gadget is known to work. Host mode via the UC120 comes later.
 +  */
 + &usb3 {
@@ -5966,7 +5995,7 @@ index 0000000000..e014314b7d
 + 	 * Lumia device-mode USB2 PHY tuning (downstream msm8992-chi.dtsi
 + 	 * &hsphy0 qcom,hsphy-init). Also makes the glue initialise the PHY
 +diff --git a/drivers/usb/dwc3/dwc3-qcom-legacy.c b/drivers/usb/dwc3/dwc3-qcom-legacy.c
-+index 0afd7879b..676d183b5 100644
++index 0afd787..676d183 100644
 +--- a/drivers/usb/dwc3/dwc3-qcom-legacy.c
 ++++ b/drivers/usb/dwc3/dwc3-qcom-legacy.c
 +@@ -53,6 +53,20 @@
@@ -6056,7 +6085,7 @@ index 0000000000..e014314b7d
 + 	}
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0012-usb-dwc3-qcom-legacy-route-primary-USB-port-via-TCSR.patch b/device/testing/linux-postmarketos-qcom-msm8994/0012-usb-dwc3-qcom-legacy-route-primary-USB-port-via-TCSR.patch
 new file mode 100644
-index 0000000000..dde56b4e47
+index 0000000000..dd8bebfa9f
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0012-usb-dwc3-qcom-legacy-route-primary-USB-port-via-TCSR.patch
 @@ -0,0 +1,97 @@
@@ -6073,10 +6102,10 @@ index 0000000000..dde56b4e47
 +configuration that was active when USB first worked on the Lumia 950.
 +---
 +diff --git a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-+index 11b519d..84dd660 100644
++index 70b4f69..0897fba 100644
 +--- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
 ++++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-+@@ -550,6 +550,18 @@ qca6174_bt: bluetooth {
++@@ -550,6 +550,18 @@
 + };
 + 
 + &pm8994_gpios {
@@ -6095,7 +6124,7 @@ index 0000000000..dde56b4e47
 + 	wlan_vreg_default: wlan-vreg-state {
 + 		pinconf {
 + 			pins = "gpio9";
-+@@ -997,8 +1009,26 @@ &sdhc2 {
++@@ -997,8 +1009,26 @@
 +  * the USB gadget is known to work. Host mode via the UC120 comes later.
 +  */
 + &usb3 {
@@ -6159,10 +6188,10 @@ index 0000000000..dde56b4e47
 + 			if (res) {
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0013-pci-qcom-msm8994-gate-bringup-and-trace-steps.patch b/device/testing/linux-postmarketos-qcom-msm8994/0013-pci-qcom-msm8994-gate-bringup-and-trace-steps.patch
 new file mode 100644
-index 0000000000..f23ce1dbf5
+index 0000000000..df97625a5b
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0013-pci-qcom-msm8994-gate-bringup-and-trace-steps.patch
-@@ -0,0 +1,258 @@
+@@ -0,0 +1,254 @@
 +From: Ankit <ankits@outlook.sg>
 +Subject: [PATCH] PCI: qcom: msm8994: gate bring-up and trace each step
 +
@@ -6175,10 +6204,10 @@ index 0000000000..f23ce1dbf5
 +Talkman again.
 +---
 +diff --git a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
-+index 8d33a4e0a..895429b65 100644
++index 8d33a4e..895429b 100644
 +--- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
 ++++ b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
-+@@ -43,14 +43,15 @@ &uc120 {
++@@ -43,14 +43,15 @@
 +  */
 + /*
 +  * Wi-Fi bring-up on RC0 is still being debugged: the link does not train and
@@ -6198,10 +6227,10 @@ index 0000000000..f23ce1dbf5
 + 	pinctrl-0 = <&pcie1_default &wlan_bootstrap_default>;
 + 	vdda-supply = <&vreg_l28a_1p0>;
 +diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
-+index 82944a78a..2e13e97d6 100644
++index 04eee96..4bfb5ef 100644
 +--- a/drivers/pci/controller/dwc/pcie-qcom.c
 ++++ b/drivers/pci/controller/dwc/pcie-qcom.c
-+@@ -40,6 +40,20 @@
++@@ -43,6 +43,20 @@
 + #include "pcie-designware.h"
 + #include "pcie-qcom-common.h"
 + 
@@ -6222,7 +6251,7 @@ index 0000000000..f23ce1dbf5
 + /* PARF registers */
 + #define PARF_SYS_CTRL				0x00
 + #define PARF_PM_CTRL				0x20
-+@@ -834,7 +848,9 @@ static int qcom_pcie_init_msm8994(struct qcom_pcie *pcie)
++@@ -850,7 +864,9 @@ static int qcom_pcie_init_msm8994(struct qcom_pcie *pcie)
 + 		 */
 + 		usleep_range(2000, 2500);	/* VDDIO (1.8V) settled */
 + 
@@ -6232,7 +6261,7 @@ index 0000000000..f23ce1dbf5
 + 		if (ret) {
 + 			dev_err(dev, "cannot enable the endpoint rail\n");
 + 			return ret;
-+@@ -848,6 +864,7 @@ static int qcom_pcie_init_msm8994(struct qcom_pcie *pcie)
++@@ -864,6 +880,7 @@ static int qcom_pcie_init_msm8994(struct qcom_pcie *pcie)
 + 		usleep_range(2000, 2500);
 + 	}
 + 
@@ -6240,7 +6269,7 @@ index 0000000000..f23ce1dbf5
 + 	for (i = 0; i < res->num_clks; i++) {
 + 		if (res->clks[i].id && !strcmp(res->clks[i].id, "aux")) {
 + 			ret = clk_set_rate(res->clks[i].clk, 1011000);
-+@@ -859,7 +876,9 @@ static int qcom_pcie_init_msm8994(struct qcom_pcie *pcie)
++@@ -875,7 +892,9 @@ static int qcom_pcie_init_msm8994(struct qcom_pcie *pcie)
 + 		}
 + 	}
 + 
@@ -6250,7 +6279,7 @@ index 0000000000..f23ce1dbf5
 + 	if (ret) {
 + 		dev_err(dev, "cannot prepare/enable clocks\n");
 + 		goto err_disable_regulators;
-+@@ -877,6 +896,7 @@ static int qcom_pcie_init_msm8994(struct qcom_pcie *pcie)
++@@ -893,6 +912,7 @@ static int qcom_pcie_init_msm8994(struct qcom_pcie *pcie)
 + 		}
 + 	}
 + 
@@ -6258,7 +6287,7 @@ index 0000000000..f23ce1dbf5
 + 	/* 3.10 PARF: PHY_CTRL bit0 clear, DBI base 0, SYS_CTRL 0x365E. */
 + 	val = readl(pcie->parf + PARF_PHY_CTRL);
 + 	val &= ~PHY_TEST_PWR_DOWN;
-+@@ -898,12 +918,14 @@ static int qcom_pcie_init_msm8994(struct qcom_pcie *pcie)
++@@ -914,12 +934,14 @@ static int qcom_pcie_init_msm8994(struct qcom_pcie *pcie)
 + 
 + 		of_property_read_u32(dev->of_node, "linux,pci-domain", &domain);
 + 		bcr = domain ? 0x1b40 : 0x1ac0;
@@ -6273,7 +6302,7 @@ index 0000000000..f23ce1dbf5
 + 	}
 + 
 + 	return 0;
-+@@ -984,38 +1006,50 @@ static void qcom_pcie_host_post_msm8994(struct qcom_pcie *pcie)
++@@ -1000,38 +1022,50 @@ static void qcom_pcie_host_post_msm8994(struct qcom_pcie *pcie)
 + 	if (!dw_pcie_link_up(pci)) {
 + 		dev_info(pci->dev, "first pass trained no link, redoing it powered\n");
 + 
@@ -6324,7 +6353,7 @@ index 0000000000..f23ce1dbf5
 + 	}
 + 
 + 	/*
-+@@ -1582,9 +1616,12 @@ static int qcom_pcie_host_init(struct dw_pcie_rp *pp)
++@@ -1665,13 +1699,18 @@ static int qcom_pcie_host_init(struct dw_pcie_rp *pp)
 + 			return ret;
 + 	}
 + 
@@ -6337,19 +6366,15 @@ index 0000000000..f23ce1dbf5
 + 	if (ret)
 + 		return ret;
 + 
-+@@ -1592,7 +1629,9 @@ static int qcom_pcie_host_init(struct dw_pcie_rp *pp)
-+ 	if (ret)
-+ 		goto err_deinit;
-+ 
 ++	QTRACE(pci->dev, "H4 phy_power_on");
-+ 	ret = phy_power_on(pcie->phy);
++ 	ret = qcom_pcie_phy_power_on(pcie);
 ++	QTRACE(pci->dev, "H5 phy_power_on done ret=%d", ret);
 + 	if (ret)
 + 		goto err_deinit;
 + 
-+@@ -1602,7 +1641,9 @@ static int qcom_pcie_host_init(struct dw_pcie_rp *pp)
-+ 			goto err_disable_phy;
-+ 	}
++@@ -1683,7 +1722,9 @@ static int qcom_pcie_host_init(struct dw_pcie_rp *pp)
++ 
++ 	qcom_pcie_clear_aspm_l0s(pcie->pci);
 + 
 ++	QTRACE(pci->dev, "H6 reset deassert");
 + 	qcom_ep_reset_deassert(pcie);
@@ -6357,22 +6382,22 @@ index 0000000000..f23ce1dbf5
 + 
 + 	if (pcie->cfg->ops->config_sid) {
 + 		ret = pcie->cfg->ops->config_sid(pcie);
-+@@ -1630,9 +1671,13 @@ static void qcom_pcie_host_deinit(struct dw_pcie_rp *pp)
++@@ -1711,9 +1752,13 @@ static void qcom_pcie_host_deinit(struct dw_pcie_rp *pp)
 + 	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
 + 	struct qcom_pcie *pcie = to_qcom_pcie(pci);
 + 
 ++	QTRACE(pci->dev, "D1 reset assert");
 + 	qcom_ep_reset_assert(pcie);
 ++	QTRACE(pci->dev, "D2 phy_power_off");
-+ 	phy_power_off(pcie->phy);
++ 	qcom_pcie_phy_power_off(pcie);
 ++	QTRACE(pci->dev, "D3 ops->deinit");
 + 	pcie->cfg->ops->deinit(pcie);
 ++	QTRACE(pci->dev, "D4 deinit done");
 + }
 + 
 + static void qcom_pcie_host_post_init(struct dw_pcie_rp *pp)
-+@@ -1963,6 +2008,12 @@ static int qcom_pcie_probe(struct platform_device *pdev)
-+ 		return -EINVAL;
++@@ -2203,6 +2248,12 @@ static int qcom_pcie_probe(struct platform_device *pdev)
++ 		return 0;
 + 	}
 + 
 ++	if (pcie_cfg->ops == &ops_msm8994 && !msm8994_enable) {
@@ -6382,9 +6407,9 @@ index 0000000000..f23ce1dbf5
 ++	}
 ++
 + 	pcie = devm_kzalloc(dev, sizeof(*pcie), GFP_KERNEL);
-+ 	if (!pcie)
-+ 		return -ENOMEM;
-+@@ -2263,7 +2314,7 @@ static struct platform_driver qcom_pcie_driver = {
++ 	if (!pcie) {
++ 		ret = -ENOMEM;
++@@ -2485,7 +2536,7 @@ static struct platform_driver qcom_pcie_driver = {
 + 	.probe = qcom_pcie_probe,
 + 	.driver = {
 + 		.name = "qcom-pcie",
@@ -6394,7 +6419,7 @@ index 0000000000..f23ce1dbf5
 + 		.pm = &qcom_pcie_pm_ops,
 + 		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
 +diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-pcie-msm8994.c b/drivers/phy/qualcomm/phy-qcom-qmp-pcie-msm8994.c
-+index 6b1bba77b..4f64e0226 100644
++index 6b1bba7..4f64e02 100644
 +--- a/drivers/phy/qualcomm/phy-qcom-qmp-pcie-msm8994.c
 ++++ b/drivers/phy/qualcomm/phy-qcom-qmp-pcie-msm8994.c
 +@@ -94,6 +94,7 @@ static int qmp_pcie_msm8994_power_on(struct phy *phy)
@@ -6423,10 +6448,10 @@ index 0000000000..f23ce1dbf5
 + 
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0014-pci-qcom-msm8994-keep-root-port-awake-during-reinit.patch b/device/testing/linux-postmarketos-qcom-msm8994/0014-pci-qcom-msm8994-keep-root-port-awake-during-reinit.patch
 new file mode 100644
-index 0000000000..bb06a03dd2
+index 0000000000..381358cb36
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0014-pci-qcom-msm8994-keep-root-port-awake-during-reinit.patch
-@@ -0,0 +1,35 @@
+@@ -0,0 +1,34 @@
 +From: Claude <noreply@anthropic.com>
 +Subject: [PATCH] PCI: qcom: msm8994: keep the root port awake while the RC is reinitialised
 +
@@ -6439,12 +6464,11 @@ index 0000000000..bb06a03dd2
 +Forbid runtime PM on the root port before the teardown.
 +
 +---
-+ drivers/pci/controller/dwc/pcie-qcom.c | 12 ++++++++++++
-+ 1 file changed, 12 insertions(+)
-+
++diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
++index 4bfb5ef..ff6d561 100644
 +--- a/drivers/pci/controller/dwc/pcie-qcom.c
 ++++ b/drivers/pci/controller/dwc/pcie-qcom.c
-+@@ -1006,6 +1006,17 @@ static void qcom_pcie_host_post_msm8994(struct qcom_pcie *pcie)
++@@ -1022,6 +1022,17 @@ static void qcom_pcie_host_post_msm8994(struct qcom_pcie *pcie)
 + 	if (!dw_pcie_link_up(pci)) {
 + 		dev_info(pci->dev, "first pass trained no link, redoing it powered\n");
 + 
@@ -6464,10 +6488,10 @@ index 0000000000..bb06a03dd2
 + 		QTRACE(pci->dev, "P2 host_deinit done");
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0015-pci-qcom-msm8994-wait-longer-for-the-slow-link.patch b/device/testing/linux-postmarketos-qcom-msm8994/0015-pci-qcom-msm8994-wait-longer-for-the-slow-link.patch
 new file mode 100644
-index 0000000000..5956d3fa1e
+index 0000000000..00f23f0af9
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0015-pci-qcom-msm8994-wait-longer-for-the-slow-link.patch
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,29 @@
 +From: Claude <noreply@anthropic.com>
 +Subject: [PATCH] PCI: qcom: msm8994: wait up to 10 s for the QCA6174 link
 +
@@ -6476,12 +6500,11 @@ index 0000000000..5956d3fa1e
 +finds it). Keep polling before declaring the endpoint missing.
 +
 +---
-+ drivers/pci/controller/dwc/pcie-qcom.c | 10 ++++++++++
-+ 1 file changed, 10 insertions(+)
-+
++diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
++index ff6d561..e711932 100644
 +--- a/drivers/pci/controller/dwc/pcie-qcom.c
 ++++ b/drivers/pci/controller/dwc/pcie-qcom.c
-+@@ -1052,6 +1052,16 @@ static void qcom_pcie_host_post_msm8994(struct qcom_pcie *pcie)
++@@ -1068,6 +1068,16 @@ static void qcom_pcie_host_post_msm8994(struct qcom_pcie *pcie)
 + 
 + 		QTRACE(pci->dev, "P9 wait_for_link");
 + 		ret = dw_pcie_wait_for_link(pci);
@@ -6500,10 +6523,10 @@ index 0000000000..5956d3fa1e
 + 			dev_err(pci->dev, "endpoint did not answer (%d)\n", ret);
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0020-arm64-dts-qcom-lumia-octagon-keep-VDD_GFX-on.patch b/device/testing/linux-postmarketos-qcom-msm8994/0020-arm64-dts-qcom-lumia-octagon-keep-VDD_GFX-on.patch
 new file mode 100644
-index 0000000000..7d0004ca74
+index 0000000000..832e694125
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0020-arm64-dts-qcom-lumia-octagon-keep-VDD_GFX-on.patch
-@@ -0,0 +1,29 @@
+@@ -0,0 +1,31 @@
 +From: Claude <noreply@anthropic.com>
 +Subject: [PATCH] arm64: dts: qcom: lumia-octagon: keep VDD_GFX on
 +
@@ -6512,9 +6535,11 @@ index 0000000000..7d0004ca74
 +(every RPM request times out) and the phone resets minutes later.
 +
 +---
-+--- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi	2026-11-14 17:51:13.838844140 +0530
-++++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi	2026-11-14 17:51:16.200798186 +0530
-+@@ -536,9 +536,18 @@
++diff --git a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
++index 0897fba..ed80be8 100644
++--- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
+++++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
++@@ -658,9 +658,18 @@
 + };
 + 
 + &pmi8994_spmi_regulators {
@@ -6535,10 +6560,10 @@ index 0000000000..7d0004ca74
 + 
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0021-power-supply-qcom-add-PMI8994-QPNP-fuel-gauge.patch b/device/testing/linux-postmarketos-qcom-msm8994/0021-power-supply-qcom-add-PMI8994-QPNP-fuel-gauge.patch
 new file mode 100644
-index 0000000000..eef18edaba
+index 0000000000..018e570718
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0021-power-supply-qcom-add-PMI8994-QPNP-fuel-gauge.patch
-@@ -0,0 +1,1023 @@
+@@ -0,0 +1,1014 @@
 +From d81ae8d73b3d8995612ec84bf8378bcfba8748a0 Mon Sep 17 00:00:00 2001
 +From: Stefan <EpicLPer@users.noreply.github.com>
 +Date: Wed, 9 Sep 2026 19:00:12 +0200
@@ -6550,18 +6575,9 @@ index 0000000000..eef18edaba
 +
 +Co-authored-by: Cursor <cursoragent@cursor.com>
 +---
-+ .../power/supply/qcom,pmi8994-fg.yaml         |  96 ++
-+ arch/arm64/configs/mmo_defconfig              |   1 +
-+ drivers/power/supply/Kconfig                  |  11 +
-+ drivers/power/supply/Makefile                 |   1 +
-+ drivers/power/supply/qcom-pmi8994-fg.c        | 861 ++++++++++++++++++
-+ 5 files changed, 970 insertions(+)
-+ create mode 100644 Documentation/devicetree/bindings/power/supply/qcom,pmi8994-fg.yaml
-+ create mode 100644 drivers/power/supply/qcom-pmi8994-fg.c
-+
 +diff --git a/Documentation/devicetree/bindings/power/supply/qcom,pmi8994-fg.yaml b/Documentation/devicetree/bindings/power/supply/qcom,pmi8994-fg.yaml
 +new file mode 100644
-+index 00000000000000..48ff8ac99609e9
++index 0000000..48ff8ac
 +--- /dev/null
 ++++ b/Documentation/devicetree/bindings/power/supply/qcom,pmi8994-fg.yaml
 +@@ -0,0 +1,96 @@
@@ -6662,10 +6678,10 @@ index 0000000000..eef18edaba
 ++      };
 ++    };
 +diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
-+index b89ef40df7f82a..796a7f30fc3087 100644
++index 15e43f0..0e17731 100644
 +--- a/drivers/power/supply/Kconfig
 ++++ b/drivers/power/supply/Kconfig
-+@@ -756,6 +756,17 @@ config BATTERY_PM8916_BMS_VM
++@@ -737,6 +737,17 @@ config BATTERY_PM8916_BMS_VM
 + 	  To compile this driver as module, choose M here: the
 + 	  module will be called pm8916_bms_vm.
 + 
@@ -6684,12 +6700,12 @@ index 0000000000..eef18edaba
 + 	tristate "Qualcomm PM8916 Linear Battery Charger support"
 + 	depends on MFD_SPMI_PMIC || COMPILE_TEST
 +diff --git a/drivers/power/supply/Makefile b/drivers/power/supply/Makefile
-+index f3c0d1006c1a2a..3c1f991522ab42 100644
++index e783ec5..e6e7d47 100644
 +--- a/drivers/power/supply/Makefile
 ++++ b/drivers/power/supply/Makefile
-+@@ -96,6 +96,7 @@ obj-$(CONFIG_CHARGER_MT6360)	+= mt6360_charger.o
-+ obj-$(CONFIG_CHARGER_MT6370)	+= mt6370-charger.o
++@@ -94,6 +94,7 @@ obj-$(CONFIG_CHARGER_MT6370)	+= mt6370-charger.o
 + obj-$(CONFIG_CHARGER_QCOM_SMBB)	+= qcom_smbb.o
++ obj-$(CONFIG_CHARGER_QCOM_SMBCHG)	+= qcom-smbchg.o
 + obj-$(CONFIG_BATTERY_PM8916_BMS_VM)	+= pm8916_bms_vm.o
 ++obj-$(CONFIG_BATTERY_QCOM_PMI8994_FG)	+= qcom-pmi8994-fg.o
 + obj-$(CONFIG_CHARGER_PM8916_LBC)	+= pm8916_lbc.o
@@ -6697,7 +6713,7 @@ index 0000000000..eef18edaba
 + obj-$(CONFIG_CHARGER_BQ24190)	+= bq24190_charger.o
 +diff --git a/drivers/power/supply/qcom-pmi8994-fg.c b/drivers/power/supply/qcom-pmi8994-fg.c
 +new file mode 100644
-+index 00000000000000..6b1a50afe0c343
++index 0000000..6b1a50a
 +--- /dev/null
 ++++ b/drivers/power/supply/qcom-pmi8994-fg.c
 +@@ -0,0 +1,861 @@
@@ -7564,10 +7580,10 @@ index 0000000000..eef18edaba
 ++MODULE_LICENSE("GPL");
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0022-power-supply-qcom-pmi8994-fg-follow-charger-status.patch b/device/testing/linux-postmarketos-qcom-msm8994/0022-power-supply-qcom-pmi8994-fg-follow-charger-status.patch
 new file mode 100644
-index 0000000000..17a9bd0458
+index 0000000000..24fb575432
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0022-power-supply-qcom-pmi8994-fg-follow-charger-status.patch
-@@ -0,0 +1,207 @@
+@@ -0,0 +1,204 @@
 +From 059a03c49e91e6d3c401abd06831cf1403bfac11 Mon Sep 17 00:00:00 2001
 +From: Stefan <EpicLPer@users.noreply.github.com>
 +Date: Thu, 10 Sep 2026 18:35:21 +0200
@@ -7579,11 +7595,8 @@ index 0000000000..17a9bd0458
 +
 +Co-authored-by: Cursor <cursoragent@cursor.com>
 +---
-+ drivers/power/supply/qcom-pmi8994-fg.c | 116 ++++++++++++++++++++++---
-+ 1 file changed, 106 insertions(+), 10 deletions(-)
-+
 +diff --git a/drivers/power/supply/qcom-pmi8994-fg.c b/drivers/power/supply/qcom-pmi8994-fg.c
-+index 6b1a50afe0c343..42e43beef35113 100644
++index 6b1a50a..42e43be 100644
 +--- a/drivers/power/supply/qcom-pmi8994-fg.c
 ++++ b/drivers/power/supply/qcom-pmi8994-fg.c
 +@@ -90,8 +90,10 @@
@@ -7777,10 +7790,10 @@ index 0000000000..17a9bd0458
 + 			 rc);
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0023-power-supply-qcom-pmi8994-fg-hold-MEMIF-for-board-SRAM.patch b/device/testing/linux-postmarketos-qcom-msm8994/0023-power-supply-qcom-pmi8994-fg-hold-MEMIF-for-board-SRAM.patch
 new file mode 100644
-index 0000000000..b040886d48
+index 0000000000..179c7fbfff
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0023-power-supply-qcom-pmi8994-fg-hold-MEMIF-for-board-SRAM.patch
-@@ -0,0 +1,221 @@
+@@ -0,0 +1,218 @@
 +From f6c5b72f0b0752a4b2d6fd5157e414f80f0eb68d Mon Sep 17 00:00:00 2001
 +From: Stefan <EpicLPer@users.noreply.github.com>
 +Date: Thu, 10 Sep 2026 20:51:36 +0200
@@ -7793,11 +7806,8 @@ index 0000000000..b040886d48
 +
 +Co-authored-by: Cursor <cursoragent@cursor.com>
 +---
-+ drivers/power/supply/qcom-pmi8994-fg.c | 78 +++++++++++++++++++++-----
-+ 1 file changed, 65 insertions(+), 13 deletions(-)
-+
 +diff --git a/drivers/power/supply/qcom-pmi8994-fg.c b/drivers/power/supply/qcom-pmi8994-fg.c
-+index 42e43beef35113..4e2b6d2383aa5f 100644
++index 42e43be..4e2b6d2 100644
 +--- a/drivers/power/supply/qcom-pmi8994-fg.c
 ++++ b/drivers/power/supply/qcom-pmi8994-fg.c
 +@@ -19,6 +19,7 @@
@@ -8004,10 +8014,10 @@ index 0000000000..b040886d48
 + 
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0024-arm64-dts-qcom-lumia-octagon-PMI8994-fuel-gauge.patch b/device/testing/linux-postmarketos-qcom-msm8994/0024-arm64-dts-qcom-lumia-octagon-PMI8994-fuel-gauge.patch
 new file mode 100644
-index 0000000000..59bf13fd98
+index 0000000000..3765f6f882
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0024-arm64-dts-qcom-lumia-octagon-PMI8994-fuel-gauge.patch
-@@ -0,0 +1,76 @@
+@@ -0,0 +1,82 @@
 +From: Claude <noreply@anthropic.com>
 +Subject: [PATCH] arm64: dts: qcom: lumia-octagon: PMI8994 fuel gauge (talkman)
 +
@@ -8016,10 +8026,12 @@ index 0000000000..59bf13fd98
 +already exists).
 +
 +---
-+--- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts	2026-11-14 19:49:47.904359070 +0530
-++++ b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts	2026-11-14 19:49:47.915024865 +0530
-+@@ -207,3 +207,27 @@
-+ 		};
++diff --git a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
++index 895429b..8e06f7b 100644
++--- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
+++++ b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
++@@ -63,3 +63,27 @@
++ 		reset-gpios = <&tlmm 35 GPIO_ACTIVE_LOW>;
 + 	};
 + };
 ++
@@ -8046,8 +8058,10 @@ index 0000000000..59bf13fd98
 ++		F0 11 30 03 00 00 00 0C
 ++	];
 ++};
-+--- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi	2026-11-14 19:49:47.901981066 +0530
-++++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi	2026-11-14 19:49:47.914971033 +0530
++diff --git a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
++index ed80be8..f2dbfc6 100644
++--- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
+++++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
 +@@ -633,6 +633,21 @@
 + 	};
 + };
@@ -8070,8 +8084,10 @@ index 0000000000..59bf13fd98
 + &pmi8994_gpios {
 + 	pinctrl-0 = <&hd3ss460_amsel &hd3ss460_en>;
 + 	pinctrl-names = "default";
-+--- a/arch/arm64/boot/dts/qcom/pmi8994.dtsi	2026-11-14 19:49:47.900006933 +0530
-++++ b/arch/arm64/boot/dts/qcom/pmi8994.dtsi	2026-11-14 19:49:47.914858879 +0530
++diff --git a/arch/arm64/boot/dts/qcom/pmi8994.dtsi b/arch/arm64/boot/dts/qcom/pmi8994.dtsi
++index b9f8bcd..5d74926 100644
++--- a/arch/arm64/boot/dts/qcom/pmi8994.dtsi
+++++ b/arch/arm64/boot/dts/qcom/pmi8994.dtsi
 +@@ -20,6 +20,11 @@
 + 			#interrupt-cells = <2>;
 + 		};
@@ -8086,10 +8102,10 @@ index 0000000000..59bf13fd98
 + 			reg = <0x1000>;
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0025-power-supply-qcom-pmi8994-fg-export-signed-battery-current.patch b/device/testing/linux-postmarketos-qcom-msm8994/0025-power-supply-qcom-pmi8994-fg-export-signed-battery-current.patch
 new file mode 100644
-index 0000000000..1a939fe76e
+index 0000000000..bb581ea384
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0025-power-supply-qcom-pmi8994-fg-export-signed-battery-current.patch
-@@ -0,0 +1,51 @@
+@@ -0,0 +1,48 @@
 +From c7cee04715fd2da9c0cbff06a00ddb9789df5c59 Mon Sep 17 00:00:00 2001
 +From: Cursor Agent <cursoragent@cursor.com>
 +Date: Tue, 6 Oct 2026 11:29:50 +0000
@@ -8105,11 +8121,8 @@ index 0000000000..1a939fe76e
 +
 +Co-authored-by: EpicLPer <epiclper7@gmail.com>
 +---
-+ drivers/power/supply/qcom-pmi8994-fg.c | 15 ++++++++++++---
-+ 1 file changed, 12 insertions(+), 3 deletions(-)
-+
 +diff --git a/drivers/power/supply/qcom-pmi8994-fg.c b/drivers/power/supply/qcom-pmi8994-fg.c
-+index 4e2b6d2383aa5f..8da541a9f660e4 100644
++index 4e2b6d2..8da541a 100644
 +--- a/drivers/power/supply/qcom-pmi8994-fg.c
 ++++ b/drivers/power/supply/qcom-pmi8994-fg.c
 +@@ -420,6 +420,12 @@ static int fg_voltage_uv(struct pmi8994_fg *fg, int *uv)
@@ -8143,10 +8156,10 @@ index 0000000000..1a939fe76e
 + 		rc = fg_refresh_telem(fg);
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0026-power-supply-qcom-pmi8994-fg-report-charging-current-as-positive.patch b/device/testing/linux-postmarketos-qcom-msm8994/0026-power-supply-qcom-pmi8994-fg-report-charging-current-as-positive.patch
 new file mode 100644
-index 0000000000..c66ec146df
+index 0000000000..d1ed3d772a
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0026-power-supply-qcom-pmi8994-fg-report-charging-current-as-positive.patch
-@@ -0,0 +1,57 @@
+@@ -0,0 +1,54 @@
 +From 4dd2468bc2e165a19f0e974598c9cd8d7e2fc5d9 Mon Sep 17 00:00:00 2001
 +From: Cursor Agent <cursoragent@cursor.com>
 +Date: Tue, 6 Oct 2026 13:07:19 +0000
@@ -8162,11 +8175,8 @@ index 0000000000..c66ec146df
 +
 +Co-authored-by: EpicLPer <epiclper7@gmail.com>
 +---
-+ drivers/power/supply/qcom-pmi8994-fg.c | 14 +++++++-------
-+ 1 file changed, 7 insertions(+), 7 deletions(-)
-+
 +diff --git a/drivers/power/supply/qcom-pmi8994-fg.c b/drivers/power/supply/qcom-pmi8994-fg.c
-+index 8da541a9f660e4..f5a14b05da9114 100644
++index 8da541a..f5a14b0 100644
 +--- a/drivers/power/supply/qcom-pmi8994-fg.c
 ++++ b/drivers/power/supply/qcom-pmi8994-fg.c
 +@@ -422,9 +422,10 @@ static int fg_voltage_uv(struct pmi8994_fg *fg, int *uv)
@@ -8206,10 +8216,10 @@ index 0000000000..c66ec146df
 + 		return 0;
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0027-arm64-dts-qcom-lumia-talkman-PSCI-CPU-idle-states.patch b/device/testing/linux-postmarketos-qcom-msm8994/0027-arm64-dts-qcom-lumia-talkman-PSCI-CPU-idle-states.patch
 new file mode 100644
-index 0000000000..e4ee953b7c
+index 0000000000..fdbfa0a082
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0027-arm64-dts-qcom-lumia-talkman-PSCI-CPU-idle-states.patch
-@@ -0,0 +1,84 @@
+@@ -0,0 +1,86 @@
 +From: Claude <noreply@anthropic.com>
 +Subject: [PATCH] arm64: dts: qcom: lumia-talkman: PSCI CPU idle states
 +
@@ -8219,9 +8229,11 @@ index 0000000000..e4ee953b7c
 +USB port supplies.
 +
 +---
-+--- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts	2026-11-14 23:55:29.197479133 +0530
-++++ b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts	2026-11-14 23:55:49.521341794 +0530
-+@@ -231,3 +231,72 @@
++diff --git a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
++index 8e06f7b..5ab762d 100644
++--- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
+++++ b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
++@@ -87,3 +87,72 @@
 + 		F0 11 30 03 00 00 00 0C
 + 	];
 + };
@@ -8296,10 +8308,10 @@ index 0000000000..e4ee953b7c
 ++};
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0028-arm64-dts-qcom-lumia-talkman-board-thermistors-ramoops.patch b/device/testing/linux-postmarketos-qcom-msm8994/0028-arm64-dts-qcom-lumia-talkman-board-thermistors-ramoops.patch
 new file mode 100644
-index 0000000000..eede9a4964
+index 0000000000..a8b9754075
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0028-arm64-dts-qcom-lumia-talkman-board-thermistors-ramoops.patch
-@@ -0,0 +1,193 @@
+@@ -0,0 +1,187 @@
 +From 7100cd359ba7c5c752efac68f29a37fcdc53d20b Mon Sep 17 00:00:00 2001
 +From: Claude <noreply@anthropic.com>
 +Date: Mon, 30 Nov 2026 09:44:18 +0530
@@ -8311,9 +8323,6 @@ index 0000000000..eede9a4964
 +freeze. No passive trips: the Lumia port has no CPU frequency scaling,
 +so there is no cooling device to throttle.
 +---
-+ .../msm8992-msft-lumia-octagon-talkman.dts    | 168 ++++++++++++++++++
-+ 1 file changed, 168 insertions(+)
-+
 +diff --git a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
 +index 5ab762d..acfae54 100644
 +--- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
@@ -8490,15 +8499,12 @@ index 0000000000..eede9a4964
 ++		max-reason = <3>;
 ++	};
 ++};
-+-- 
-+2.53.0
-+
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0029-drm-fb-helper-soft-blank-the-console.patch b/device/testing/linux-postmarketos-qcom-msm8994/0029-drm-fb-helper-soft-blank-the-console.patch
 new file mode 100644
-index 0000000000..5a5021b172
+index 0000000000..13892d890d
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0029-drm-fb-helper-soft-blank-the-console.patch
-@@ -0,0 +1,41 @@
+@@ -0,0 +1,43 @@
 +From: Claude <noreply@anthropic.com>
 +Subject: [PATCH] drm/fb-helper: let fbcon soft-blank the console
 +
@@ -8509,9 +8515,11 @@ index 0000000000..5a5021b172
 +drawing until it is unblanked (AMOLED pixels off).
 +
 +---
-+--- a/drivers/gpu/drm/drm_fb_helper.c	2025-07-28 02:56:38.000000000 +0530
-++++ b/drivers/gpu/drm/drm_fb_helper.c	2026-11-15 09:59:34.877786090 +0530
-+@@ -53,6 +53,18 @@
++diff --git a/drivers/gpu/drm/drm_fb_helper.c b/drivers/gpu/drm/drm_fb_helper.c
++index 3599423..fa80d57 100644
++--- a/drivers/gpu/drm/drm_fb_helper.c
+++++ b/drivers/gpu/drm/drm_fb_helper.c
++@@ -52,6 +52,18 @@ MODULE_PARM_DESC(fbdev_emulation,
 + 
 + static int drm_fbdev_overalloc = CONFIG_DRM_FBDEV_OVERALLOC;
 + module_param(drm_fbdev_overalloc, int, 0444);
@@ -8530,7 +8538,7 @@ index 0000000000..5a5021b172
 + MODULE_PARM_DESC(drm_fbdev_overalloc,
 + 		 "Overallocation of the fbdev buffer (%) [default="
 + 		 __MODULE_STRING(CONFIG_DRM_FBDEV_OVERALLOC) "]");
-+@@ -323,6 +335,9 @@
++@@ -323,6 +335,9 @@ int drm_fb_helper_blank(int blank, struct fb_info *info)
 + 	if (oops_in_progress)
 + 		return -EBUSY;
 + 
@@ -8542,10 +8550,10 @@ index 0000000000..5a5021b172
 + 	case FB_BLANK_UNBLANK:
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0030-arm64-dts-qcom-lumia-talkman-drop-the-camera-keys.patch b/device/testing/linux-postmarketos-qcom-msm8994/0030-arm64-dts-qcom-lumia-talkman-drop-the-camera-keys.patch
 new file mode 100644
-index 0000000000..28b0b7fa9c
+index 0000000000..644a90a391
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0030-arm64-dts-qcom-lumia-talkman-drop-the-camera-keys.patch
-@@ -0,0 +1,24 @@
+@@ -0,0 +1,26 @@
 +From: Claude <noreply@anthropic.com>
 +Subject: [PATCH] arm64: dts: qcom: lumia-talkman: drop the camera keys
 +
@@ -8554,9 +8562,11 @@ index 0000000000..28b0b7fa9c
 +console blank timer. Remove both camera keys; volume up stays.
 +
 +---
-+--- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts	2026-11-15 10:15:42.014431396 +0530
-++++ b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts	2026-11-15 10:15:42.040624199 +0530
-+@@ -487,3 +487,13 @@
++diff --git a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
++index acfae54..2477ced 100644
++--- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
+++++ b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
++@@ -324,3 +324,13 @@
 + 		max-reason = <3>;
 + 	};
 + };
@@ -8572,10 +8582,10 @@ index 0000000000..28b0b7fa9c
 ++};
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0031-iommu-qcom_iommu-MSM8974-style-instances-for-the-Venus-IOMMU.patch b/device/testing/linux-postmarketos-qcom-msm8994/0031-iommu-qcom_iommu-MSM8974-style-instances-for-the-Venus-IOMMU.patch
 new file mode 100644
-index 0000000000..3cd364bcaa
+index 0000000000..0ed52e1fa8
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0031-iommu-qcom_iommu-MSM8974-style-instances-for-the-Venus-IOMMU.patch
-@@ -0,0 +1,657 @@
+@@ -0,0 +1,658 @@
 +From: Claude <noreply@anthropic.com>
 +Subject: [PATCH] iommu: qcom_iommu: MSM8974-style instances (Venus IOMMU)
 +
@@ -8600,7 +8610,7 @@ index 0000000000..3cd364bcaa
 + 	help
 + 	  Support for IOMMU on certain Qualcomm SoCs.
 +diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.h b/drivers/iommu/arm/arm-smmu/arm-smmu.h
-+index 2dbf324..b77bf1d 100644
++index 26d2e33..baaa6d6 100644
 +--- a/drivers/iommu/arm/arm-smmu/arm-smmu.h
 ++++ b/drivers/iommu/arm/arm-smmu/arm-smmu.h
 +@@ -26,11 +26,13 @@
@@ -8645,7 +8655,7 @@ index 0000000000..3cd364bcaa
 + 	S2CR_PRIVCFG_DEFAULT,
 + 	S2CR_PRIVCFG_DIPAN,
 +diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
-+index 3907924..5af4a3b 100644
++index 1a04612..28460d8 100644
 +--- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
 ++++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
 +@@ -34,6 +34,20 @@
@@ -8939,7 +8949,7 @@ index 0000000000..3cd364bcaa
 ++	fmt = qcom_iommu_pgtbl_fmt(qcom_iommu);
 ++
 + 	pgtbl_cfg = (struct io_pgtable_cfg) {
-+ 		.pgsize_bitmap	= qcom_iommu_ops.pgsize_bitmap,
++ 		.pgsize_bitmap	= domain->pgsize_bitmap,
 + 		.ias		= 32,
 +-		.oas		= 40,
 ++		.oas		= fmt == ARM_V7S ? 32 : 40,
@@ -8955,7 +8965,7 @@ index 0000000000..3cd364bcaa
 + 	if (!pgtbl_ops) {
 + 		dev_err(qcom_iommu->dev, "failed to allocate pagetable ops\n");
 + 		ret = -ENOMEM;
-+@@ -254,7 +487,7 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
++@@ -252,7 +485,7 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
 + 	for (i = 0; i < fwspec->num_ids; i++) {
 + 		struct qcom_iommu_ctx *ctx = to_ctx(qcom_domain, fwspec->ids[i]);
 + 
@@ -8964,7 +8974,7 @@ index 0000000000..3cd364bcaa
 + 			ret = qcom_scm_restore_sec_cfg(qcom_iommu->sec_id, ctx->asid);
 + 			if (ret) {
 + 				dev_err(qcom_iommu->dev, "secure init failed: %d\n", ret);
-+@@ -269,32 +502,23 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
++@@ -267,32 +500,23 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
 + 			continue;
 + 		}
 + 
@@ -9013,7 +9023,7 @@ index 0000000000..3cd364bcaa
 + 		reg = ARM_SMMU_SCTLR_CFIE | ARM_SMMU_SCTLR_CFRE |
 + 		      ARM_SMMU_SCTLR_AFE | ARM_SMMU_SCTLR_TRE |
 + 		      ARM_SMMU_SCTLR_M | ARM_SMMU_SCTLR_S1_ASIDPNE |
-+@@ -303,7 +527,15 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
++@@ -301,7 +525,15 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
 + 		if (IS_ENABLED(CONFIG_CPU_BIG_ENDIAN))
 + 			reg |= ARM_SMMU_SCTLR_E;
 + 
@@ -9030,20 +9040,21 @@ index 0000000000..3cd364bcaa
 + 
 + 		ctx->domain = domain;
 + 	}
-+@@ -705,9 +937,10 @@ static int qcom_iommu_ctx_probe(struct platform_device *pdev)
++@@ -701,9 +933,11 @@ static int qcom_iommu_ctx_probe(struct platform_device *pdev)
 + 		ctx->secured_ctx = true;
 + 
 + 	/* clear IRQs before registering fault handler, just in case the
 +-	 * boot-loader left us a surprise:
 ++	 * boot-loader left us a surprise.  Instances with a power domain
-++	 * may not be accessible yet; they are reset at first resume.
+++	 * (MSM8974-style, qcom_iommu->cfg) may not be accessible yet; they
+++	 * are reset at first resume.
 + 	 */
-+-	if (!ctx->secured_ctx)
-++	if (!ctx->secured_ctx && !qcom_iommu->cfg)
-+ 		iommu_writel(ctx, ARM_SMMU_CB_FSR, iommu_readl(ctx, ARM_SMMU_CB_FSR));
-+ 
-+ 	ret = devm_request_irq(dev, irq,
-+@@ -798,12 +1031,22 @@ static int qcom_iommu_device_probe(struct platform_device *pdev)
++-	if (!ctx->secured_ctx) {
+++	if (!ctx->secured_ctx && !qcom_iommu->cfg) {
++ 		ret = pm_runtime_resume_and_get(dev->parent);
++ 		if (ret)
++ 			return ret;
++@@ -799,12 +1033,22 @@ static int qcom_iommu_device_probe(struct platform_device *pdev)
 + 		return -ENOMEM;
 + 	qcom_iommu->max_asid = max_asid;
 + 	qcom_iommu->dev = dev;
@@ -9069,7 +9080,7 @@ index 0000000000..3cd364bcaa
 + 	}
 + 
 + 	clk = devm_clk_get(dev, "iface");
-+@@ -829,8 +1072,12 @@ static int qcom_iommu_device_probe(struct platform_device *pdev)
++@@ -830,8 +1074,12 @@ static int qcom_iommu_device_probe(struct platform_device *pdev)
 + 
 + 	if (of_property_read_u32(dev->of_node, "qcom,iommu-secure-id",
 + 				 &qcom_iommu->sec_id)) {
@@ -9084,7 +9095,7 @@ index 0000000000..3cd364bcaa
 + 	}
 + 
 + 	if (qcom_iommu_has_secure_context(qcom_iommu)) {
-+@@ -891,14 +1138,34 @@ static void qcom_iommu_device_remove(struct platform_device *pdev)
++@@ -898,14 +1146,34 @@ static void qcom_iommu_device_remove(struct platform_device *pdev)
 + static int __maybe_unused qcom_iommu_resume(struct device *dev)
 + {
 + 	struct qcom_iommu_dev *qcom_iommu = dev_get_drvdata(dev);
@@ -9121,7 +9132,7 @@ index 0000000000..3cd364bcaa
 + 
 + 	return ret;
 + }
-+@@ -918,9 +1185,111 @@ static const struct dev_pm_ops qcom_iommu_pm_ops = {
++@@ -925,9 +1193,111 @@ static const struct dev_pm_ops qcom_iommu_pm_ops = {
 + 				pm_runtime_force_resume)
 + };
 + 
@@ -9235,7 +9246,7 @@ index 0000000000..3cd364bcaa
 + 
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0032-media-venus-MSM8994-MSM8992-support-and-talkman-Venus-node.patch b/device/testing/linux-postmarketos-qcom-msm8994/0032-media-venus-MSM8994-MSM8992-support-and-talkman-Venus-node.patch
 new file mode 100644
-index 0000000000..d4a7b8999a
+index 0000000000..ed6804e7f9
 --- /dev/null
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/0032-media-venus-MSM8994-MSM8992-support-and-talkman-Venus-node.patch
 @@ -0,0 +1,245 @@
@@ -9254,10 +9265,10 @@ index 0000000000..d4a7b8999a
 +
 +---
 +diff --git a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
-+index 50bdee1..9ebece3 100644
++index 2477ced..a51bf61 100644
 +--- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
 ++++ b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
-+@@ -497,3 +497,77 @@
++@@ -334,3 +334,77 @@
 + 	/delete-node/ camsnap-key;
 + 	/delete-node/ camfocus-key;
 + };
@@ -9336,10 +9347,10 @@ index 0000000000..d4a7b8999a
 ++	};
 ++};
 +diff --git a/drivers/media/platform/qcom/venus/core.c b/drivers/media/platform/qcom/venus/core.c
-+index d305d74..cf0423f 100644
++index 236934a..acb70ec 100644
 +--- a/drivers/media/platform/qcom/venus/core.c
 ++++ b/drivers/media/platform/qcom/venus/core.c
-+@@ -382,6 +382,19 @@ static int venus_probe(struct platform_device *pdev)
++@@ -438,6 +438,19 @@ static int venus_probe(struct platform_device *pdev)
 + 	core->dev = dev;
 + 
 + 	core->base = devm_platform_ioremap_resource(pdev, 0);
@@ -9359,7 +9370,7 @@ index 0000000000..d4a7b8999a
 + 	if (IS_ERR(core->base))
 + 		return PTR_ERR(core->base);
 + 
-+@@ -403,7 +416,10 @@ static int venus_probe(struct platform_device *pdev)
++@@ -459,7 +472,10 @@ static int venus_probe(struct platform_device *pdev)
 + 
 + 	mutex_init(&core->pm_lock);
 + 
@@ -9371,7 +9382,7 @@ index 0000000000..d4a7b8999a
 + 	if (!core->pm_ops)
 + 		return -ENODEV;
 + 
-+@@ -675,6 +691,40 @@ static const struct venus_resources msm8916_res = {
++@@ -748,6 +764,40 @@ static const struct venus_resources msm8916_res = {
 + 	.enc_nodename = "video-encoder",
 + };
 + 
@@ -9412,19 +9423,19 @@ index 0000000000..d4a7b8999a
 + static const struct freq_tbl msm8996_freq_table[] = {
 + 	{ 1944000, 520000000 },	/* 4k UHD @ 60 (decode only) */
 + 	{  972000, 520000000 },	/* 4k UHD @ 30 */
-+@@ -1059,6 +1109,7 @@ static const struct venus_resources sc7280_res = {
++@@ -1186,6 +1236,7 @@ static const struct venus_resources qcm2290_res = {
 + 
 + static const struct of_device_id venus_dt_match[] = {
 + 	{ .compatible = "qcom,msm8916-venus", .data = &msm8916_res, },
 ++	{ .compatible = "qcom,msm8994-venus", .data = &msm8994_res, },
 + 	{ .compatible = "qcom,msm8996-venus", .data = &msm8996_res, },
 + 	{ .compatible = "qcom,msm8998-venus", .data = &msm8998_res, },
-+ 	{ .compatible = "qcom,sdm660-venus", .data = &sdm660_res, },
++ 	{ .compatible = "qcom,qcm2290-venus", .data = &qcm2290_res, },
 +diff --git a/drivers/media/platform/qcom/venus/pm_helpers.c b/drivers/media/platform/qcom/venus/pm_helpers.c
-+index 409aa9b..e035db7 100644
++index a60af81..1ff0955 100644
 +--- a/drivers/media/platform/qcom/venus/pm_helpers.c
 ++++ b/drivers/media/platform/qcom/venus/pm_helpers.c
-+@@ -406,6 +406,47 @@ static const struct venus_pm_ops pm_ops_v3 = {
++@@ -412,6 +412,47 @@ static const struct venus_pm_ops pm_ops_v3 = {
 + 	.load_scale = load_scale_v1,
 + };
 + 
@@ -9484,21 +9495,106 @@ index 0000000000..d4a7b8999a
 + 
 + static inline int venus_pm_load_scale(struct venus_inst *inst)
 + {
+diff --git a/device/testing/linux-postmarketos-qcom-msm8994/0033-PCI-qcom-MSM8994-on-6.18-port-binding-with-the-bridge-PHY.patch b/device/testing/linux-postmarketos-qcom-msm8994/0033-PCI-qcom-MSM8994-on-6.18-port-binding-with-the-bridge-PHY.patch
+new file mode 100644
+index 0000000000..3b15c12e55
+--- /dev/null
++++ b/device/testing/linux-postmarketos-qcom-msm8994/0033-PCI-qcom-MSM8994-on-6.18-port-binding-with-the-bridge-PHY.patch
+@@ -0,0 +1,73 @@
++From 1dc75c4a697d63f4070349d19b780aa4dd7fca62 Mon Sep 17 00:00:00 2001
++From: Ankit <ankits@outlook.sg>
++Date: Sat, 5 Dec 2026 19:22:47 +0530
++Subject: [PATCH] PCI: qcom: MSM8994 on 6.18: port binding with the bridge PHY,
++ balanced PM
++
++Linux 6.18 parses Root Port child nodes ("pci" device_type) for their PHY
++and PERST#, and only falls back to the legacy Host Bridge properties when
++there is no such node. The Lumia 950 (MSM8994) DT has a pcie@0 Root Port
++node with reset-gpios (PERST# of the QCA6174), but the PHY stays on the
++Host Bridge ("pciephy"), so probe failed with "Failed to parse Root Port:
++-19" and Wi-Fi never came up.
++
++- A Root Port node without "phys" uses the Host Bridge PHY ("pciephy").
++- A Root Port node with neither "phys" nor "reset-gpios" is not a port
++  description: ret stays -ENOENT and the legacy binding is used.
++- The MSM8994 "PCIe is off" early return now leaves through
++  err_pm_runtime_put: in 6.18 it sits after pm_runtime_enable(), and the
++  later real bind warned "Unbalanced pm_runtime_enable!".
++
++Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
++---
++ drivers/pci/controller/dwc/pcie-qcom.c | 20 ++++++++++++++++++--
++ 1 file changed, 18 insertions(+), 2 deletions(-)
++
++diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
++index e711932..c1b0e7f 100644
++--- a/drivers/pci/controller/dwc/pcie-qcom.c
+++++ b/drivers/pci/controller/dwc/pcie-qcom.c
++@@ -2134,7 +2134,14 @@ static int qcom_pcie_parse_port(struct qcom_pcie *pcie, struct device_node *node
++ 	if (IS_ERR(reset))
++ 		return PTR_ERR(reset);
++ 
++-	phy = devm_of_phy_get(dev, node, NULL);
+++	/*
+++	 * MSM8994 keeps the PHY on the Host Bridge ("pciephy") and only
+++	 * PERST# in the Root Port node: use the bridge PHY in that case.
+++	 */
+++	if (of_property_present(node, "phys"))
+++		phy = devm_of_phy_get(dev, node, NULL);
+++	else
+++		phy = devm_phy_get(dev, "pciephy");
++ 	if (IS_ERR(phy))
++ 		return PTR_ERR(phy);
++ 
++@@ -2163,6 +2170,14 @@ static int qcom_pcie_parse_ports(struct qcom_pcie *pcie)
++ 	for_each_available_child_of_node_scoped(dev->of_node, of_port) {
++ 		if (!of_node_is_type(of_port, "pci"))
++ 			continue;
+++		/*
+++		 * A Root Port node without its own PHY or PERST# (e.g. MSM8994,
+++		 * where it only parents the endpoint) is not a port description:
+++		 * leave ret at -ENOENT so the legacy Host Bridge binding is used.
+++		 */
+++		if (!of_property_present(of_port, "phys") &&
+++		    !of_property_present(of_port, "reset-gpios"))
+++			continue;
++ 		ret = qcom_pcie_parse_port(pcie, of_port);
++ 		if (ret)
++ 			goto err_port_del;
++@@ -2272,7 +2287,8 @@ static int qcom_pcie_probe(struct platform_device *pdev)
++ 	if (pcie_cfg->ops == &ops_msm8994 && !msm8994_enable) {
++ 		dev_info(dev, "MSM8994/8992 PCIe is off (set pcie_qcom.msm8994_enable=1, then bind %s)\n",
++ 			 dev_name(dev));
++-		return -ENODEV;
+++		ret = -ENODEV;
+++		goto err_pm_runtime_put;
++ 	}
++ 
++ 	pcie = devm_kzalloc(dev, sizeof(*pcie), GFP_KERNEL);
++-- 
++2.53.0
++
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/APKBUILD b/device/testing/linux-postmarketos-qcom-msm8994/APKBUILD
-index 229c7195ae..87be40b68b 100644
+index 229c7195ae..23e5867721 100644
 --- a/device/testing/linux-postmarketos-qcom-msm8994/APKBUILD
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/APKBUILD
-@@ -3,7 +3,7 @@ maintainer="Petr Vorel <petr.vorel@gmail.com>"
+@@ -2,8 +2,8 @@
+ maintainer="Petr Vorel <petr.vorel@gmail.com>"
  _flavor="postmarketos-qcom-msm8994"
  pkgname=linux-$_flavor
- pkgver=6.16
+-pkgver=6.16
 -pkgrel=0
-+pkgrel=55
++pkgver=6.18.66
++pkgrel=2
  pkgdesc="Mainline kernel for Qualcomm MSM8994/MSM8992 devices"
  arch="aarch64"
  _carch="arm64"
-@@ -29,6 +29,33 @@ source="
- 	https://git.kernel.org/torvalds/t/linux-$_tag.tar.gz
+@@ -26,11 +26,39 @@ makedepends="
+ 
+ _tag=${pkgver//_/-}
+ source="
+-	https://git.kernel.org/torvalds/t/linux-$_tag.tar.gz
++	https://cdn.kernel.org/pub/linux/kernel/v${pkgver%%.*}.x/linux-$pkgver.tar.xz
  	config-$_flavor.$arch
  	0001-arm64-dts-qcom-msm8994-huawei-angler-Add-regulators.patch
 +	0002-usb-typec-add-Lattice-UC120-CC-PHY.patch
@@ -9528,10 +9624,14 @@ index 229c7195ae..87be40b68b 100644
 +	0030-arm64-dts-qcom-lumia-talkman-drop-the-camera-keys.patch
 +	0031-iommu-qcom_iommu-MSM8974-style-instances-for-the-Venus-IOMMU.patch
 +	0032-media-venus-MSM8994-MSM8992-support-and-talkman-Venus-node.patch
++	0033-PCI-qcom-MSM8994-on-6.18-port-binding-with-the-bridge-PHY.patch
  "
- builddir="$srcdir/linux-${_tag#v}"
+-builddir="$srcdir/linux-${_tag#v}"
++builddir="$srcdir/linux-$pkgver"
  
-@@ -45,7 +72,15 @@ build() {
+ prepare() {
+ 	default_prepare
+@@ -45,7 +73,15 @@ build() {
  
  package() {
  	mkdir -p "$pkgdir"/boot
@@ -9548,48 +9648,54 @@ index 229c7195ae..87be40b68b 100644
  		ARCH="$_carch" \
  		INSTALL_PATH="$pkgdir"/boot \
  		INSTALL_MOD_PATH="$pkgdir" \
-@@ -59,6 +94,33 @@ package() {
+@@ -58,7 +94,35 @@ package() {
+ }
  
  sha512sums="
- 9b6ff9b707d9e9b3d1a20ad1b65efd029911856a6f7890af4755b702c67ccb85c3ce4c4efe739fd3435e45d8f5bdd7ae7c0131c35fbf1c409034134dfedad1bd  linux-6.16.tar.gz
+-9b6ff9b707d9e9b3d1a20ad1b65efd029911856a6f7890af4755b702c67ccb85c3ce4c4efe739fd3435e45d8f5bdd7ae7c0131c35fbf1c409034134dfedad1bd  linux-6.16.tar.gz
 -1866d8e9d5a4a854db7f5d8c4bc74dbdac1a57418e2d4eab25ef97b96d135a95d30b621b3db8836209d67ece464f692f4074b179bbeaa35633d8717cc47185da  config-postmarketos-qcom-msm8994.aarch64
-+69857de36fb5f30349da560cbd97c6dc34ea16d96fb3e9954fbffdb3f69d607e8d093a26ba16b426ad2b819ab13263d5b19b2fbbeb5858801486adfbf228f03b  config-postmarketos-qcom-msm8994.aarch64
- c2561ffe00687a1fc2ea4a1dec8e132c9c47f522a587cb9d7511a0de9378abe8a5a08428a21822cff8d103c5e61c116182d5adb52e334d69bfc425579bb52f32  0001-arm64-dts-qcom-msm8994-huawei-angler-Add-regulators.patch
+-c2561ffe00687a1fc2ea4a1dec8e132c9c47f522a587cb9d7511a0de9378abe8a5a08428a21822cff8d103c5e61c116182d5adb52e334d69bfc425579bb52f32  0001-arm64-dts-qcom-msm8994-huawei-angler-Add-regulators.patch
++5892942f78f06a2080640e0adbcc9449d38a742af436bb10ef94ed9e058dbfb8165f92cfe0fb47d78a35100391a3d7e7c282e154d245a9c3f3e08b88b31fe615  linux-6.18.66.tar.xz
++be0d0db0d312a207a301530b760069bf5ad9be47a390e2908dab96be824744c67462414e218ab730772381840c89d1ea70c07fb976c784a49ac4f8493ca918c7  config-postmarketos-qcom-msm8994.aarch64
++fdc62b5f6e39f9b430e91a6a1a7090a4263920ca7bfdc11beb05f8523d40d253f649b7276944babd494b9f5d731659e6a0ae0f41cf54dc0178624b2626a13f23  0001-arm64-dts-qcom-msm8994-huawei-angler-Add-regulators.patch
 +332f1928573ea2c1354fe7dc8caca2bef071cfc0926381b79a64ef8b5fdf5d4658a78961684ac13c9604beb882b3d7ed9fd6feedccfd4f28501e4734a9a0a2be  0002-usb-typec-add-Lattice-UC120-CC-PHY.patch
-+a96745aa496a4d983efb9363b157d9acf2d9bf4af7fdc7a0af2d587b8d68e91ca38dba36eec044d367968b519811e7dba3154a412d22fb9b1248c423991784fc  0003-power-supply-add-Qualcomm-PMI8994-SMBCHG.patch
-+5f8c469f46c19591a1bffb621d8ef6ea83dea6e99712e8c24b2b99399fe9122b35597d211c3a3697c95964a27eb3f216401d8dd7e2c250e95140805b7722fe61  0004-arm64-dts-qcom-lumia-octagon-enable-USB-C-OTG.patch
-+ef1f320c72d3a36f216d4b458d6d21bb994ead585f685ab462bed9ed8ac6fcd3866a4b05826b925300ce44bf816ef91bdef8c4728e1f435c95c56c512053e8ee  0005-arm64-dts-qcom-lumia-octagon-fix-hall-sensors-and-camera-focus-key.patch
-+2b044e9d71014c96d77a63a0df20ba0f6b1b00d9f456b2e8c078f96ec7350e51ed89ac5300fded6c2899815d2afbd30482e5d4c2099177b74bcfac908e358b83  0006-arm64-dts-qcom-lumia-octagon-fix-BLSP-DMA.patch
-+d4036bdfec79f1bdb50b999d0d92b4f2b5e82f2e0e9186b3b194b17e00e52b28d4b217312848325bff1d5fe07580c3437ac2c7898727e9a88a9d17b106ffd70f  0007-arm64-dts-qcom-lumia-octagon-keep-DWC3-in-peripheral-mode.patch
-+95ad6fa2461d1369457b915c8810628c5f30faf0b3e916149f696181cece90d17784b0e2c3c8e4e23cd2865825a47564706338e1e9d8237189279ba865dd5b17  0008-lumia-octagon-power-USB-HS-PHY-rails-autoload-uc120.patch
-+a3a496bd774f344579d581423c6326ecd490d338baad27d1ae6fc1d13e549ba04e86b117e6f503e978363b2ec94ad3b8331814b700cdc84d16559846e197ca37  0009-usb-dwc3-qcom-legacy-init-MSM8994-SNPS-HS-PHY.patch
-+566d9ac9c7fae2da104594e6937c15fa2865e4722962e3fd03773d46427bbfbca9dc8bb2ef359da8bc4992520d45448e862635bf476fdfad8144b52f2f343e35  0010-lumia-octagon-MSM8994-PCIe-QCA6174A-WiFi.patch
-+b44103bc1acf1cf52f82f00229943df8fa0e49a0a286193700aa9feb1c00d77c2dd44958c10725968809071e26d0a9c871058a38ba3590269263d68733cb8ce7  0011-usb-dwc3-qcom-legacy-wake-MSM8994-USB2-PHY-via-CSR.patch
-+e1226e4771dfa07ad4f6095b9f8a07ec124766792d95bcf633dfb169db79e5f890e5c8c55a69c72424f9c14f32a3782d81382268ba2243e8d440574e19e392fd  0012-usb-dwc3-qcom-legacy-route-primary-USB-port-via-TCSR.patch
-+8aba3791454e2d3369481018ca8241e4ae5a94a076aaa8e3f57f3bba1d7de6ea83268dc3384c2384083efacf2bdd06ce67453e735dd6c3bfa05292f07f20a7f9  0013-pci-qcom-msm8994-gate-bringup-and-trace-steps.patch
-+4985edee3b12ee9375cad2d91154cffc29e6b282e55f6fcd88fc04940ac9873aab8672e0fcb62b06e31cda1fe1a16f1af1e336ab7964bb1c2ffed297a47ead36  0014-pci-qcom-msm8994-keep-root-port-awake-during-reinit.patch
-+a155889499592cfaae66f9af6ebf06a9d097cdea64468bd70e86a72ec1fed71b9cc846add0f36ab88b56a4e70c77cb5ed2d521b56b739ecab59b7647ea0cc97f  0015-pci-qcom-msm8994-wait-longer-for-the-slow-link.patch
-+e8a87254ea288572f075f82ed7a463020e37dc6de39d0b4826db6575051c8bbe50fc79fdb837cbc9bb59df7a47fe6a07d61ff28883e48fd0b4de34260eb55152  0020-arm64-dts-qcom-lumia-octagon-keep-VDD_GFX-on.patch
-+c46f1609afed35944ca6cc0265caa43b19bc3eb2aca5efd5cd4a2e484ce7e51915c9c35a5cfba412dee753c6c8a581f309a851b9ebef830e6b063d76c122cba4  0021-power-supply-qcom-add-PMI8994-QPNP-fuel-gauge.patch
-+883f4e01c8bd351070597cbb8f1ac741e8252e809afdbc8f542f688d7913b03a9a49bee38878bf681b33129611149e9b1bdf2810f035fd58f8e82c8c1e26b7e2  0022-power-supply-qcom-pmi8994-fg-follow-charger-status.patch
-+6fdf9b97843bd82ed173665bf4c7c437e61e32b77170a5a4cd0cdeaddfd79ab56fd24d5726c4e3fe4aa9a5d0dc7bd297db107ce6bf5c56b801123d2efe19ed95  0023-power-supply-qcom-pmi8994-fg-hold-MEMIF-for-board-SRAM.patch
-+ead84d1722c9bb1483841c3efbc31cf6cbc1336c81afe13c6c86a09a0805d4b14083cf2b52e4658f469c18bca4dee6a3be143ea3a8a8db887a1f1d424c170fb9  0024-arm64-dts-qcom-lumia-octagon-PMI8994-fuel-gauge.patch
-+3c9d8b6e138707102937308f7893cef510aca49a2ead07de5ed79e626228b983b4b9e4fd028766a99a6c3478ff09440edb6ff3ba7e0059ec1cabf27c91e89d6b  0025-power-supply-qcom-pmi8994-fg-export-signed-battery-current.patch
-+207152ee7ecfd4c37e9b8a53288c5f77d2bad4a163c3554385b380463e6b07823141cb8b650bc735adb3a082bdb82dbe9dea76f87ebc273f3b26c5604676bb8a  0026-power-supply-qcom-pmi8994-fg-report-charging-current-as-positive.patch
-+19eb50e81c7574e3664b99df76e3bfedb188241c29a2e606b58c89506240a46f41956b68a79d950564741513290abb1006f6033f577fb91b1c81548136f5c4c4  0027-arm64-dts-qcom-lumia-talkman-PSCI-CPU-idle-states.patch
-+6c5f83ea17214a3b2b63f8ccb52ffc900441935165f31b2f7279625c01f627e38be101df6d9d2e24613fc6b6d81ff2fc0ec9467aca570e2ee1af31abe605e73c  0028-arm64-dts-qcom-lumia-talkman-board-thermistors-ramoops.patch
-+4df64a8d75c8b1937c0625c980ab4fc2377cf767637e273ba8370e0d4c821882ce701bbe16abb0a25296fec2d23de0faee20c92906e40b8ed59d9001dd59118a  0029-drm-fb-helper-soft-blank-the-console.patch
-+cf9350d1ffc00818605078d5a86e6687b64bcdea565103bc1fd2aaeef9fd87611d12c4dbebe0f4c5c706d6c03adc20d3496e7f224b766a6a709c1d88b4e5c3db  0030-arm64-dts-qcom-lumia-talkman-drop-the-camera-keys.patch
-+958bdd0982388ece372a3e37d5c485dcffdb5e535c29ed299b83a4e0a85a976daa470b9595ed6530dbad3603350bee25691f37173f8e1fa4edb5667654de729b  0031-iommu-qcom_iommu-MSM8974-style-instances-for-the-Venus-IOMMU.patch
-+06f9758b4289650261d9ec26bd8070425e72fa8dead5ce9130998c29de0f51504357a09a40b22851ea1572a177e711b690a32d298009fc88f2e3cad7805a5efa  0032-media-venus-MSM8994-MSM8992-support-and-talkman-Venus-node.patch
++d878242f3f926627424bdee02a7d53514f320aafbd4f5ef1c7580428f1e967576333a00cb8206a6308224dc223eacee56bc8236d792a89ff8ba844cc4aa4a6d0  0003-power-supply-add-Qualcomm-PMI8994-SMBCHG.patch
++8e0799898fa05977961b1894ee5ead7dbe0a091ed13d6519bf0a9cbb6afec6ad379514bf4ba90a8006e60ccc8a587f61a5cb21280f307592c2e0ba3d807c5535  0004-arm64-dts-qcom-lumia-octagon-enable-USB-C-OTG.patch
++b39a027310285fe4b39b7c3999ba4b5624b71e9c1c5340a03adf84775ee9c98e7acdb991aebbaab37f4a8503e204b339cb4a7ebfa8dcf1d89b062659d09b3db7  0005-arm64-dts-qcom-lumia-octagon-fix-hall-sensors-and-camera-focus-key.patch
++d646671e1cd7ddf94f5d6082a1efe400bca2f9fa0ad231ce3a015e89e8447467c5dceaca74826a4152c9bc32407b275ae8f74369458967aa297d8034ccfabe2d  0006-arm64-dts-qcom-lumia-octagon-fix-BLSP-DMA.patch
++81921900cf770f66e1f0ee3a3b40857fd066fc7ecc103aa3e5408ef392c64f89515038fc64ee170a72e30f92c1b5186701ac131549e94cc9508665e9fb65ecc3  0007-arm64-dts-qcom-lumia-octagon-keep-DWC3-in-peripheral-mode.patch
++332615b9045468079dc28f8e8119f08b79e95ef96bf21f5b9d067a93f846f5277db47c4b99a650dfd600f51620d6fd4b033aa5051c1a112799f4cef0bce6da03  0008-lumia-octagon-power-USB-HS-PHY-rails-autoload-uc120.patch
++2424b8cd2e91cd2444cce40576e64eebc5bb9c8cb19e99e86970dadc4913af5b04a30049609d5dbe7bcf17eac54e5650a9a2f535f2cb2c6d6cf81e99074a3366  0009-usb-dwc3-qcom-legacy-init-MSM8994-SNPS-HS-PHY.patch
++a53dbf4986f3356da587855d2dfe1fc28de5b2e0716f9c6208b4db4af4513030aa2976c1a4b0dc3f7bf9b1ca0097335335c7a8887ce5084a6975067b047f44ac  0010-lumia-octagon-MSM8994-PCIe-QCA6174A-WiFi.patch
++146233c3d9c27eeb4f2e7ed2af5b744e4504207713a046b5f6af52a4d2ed295a4425daf70579897ca0ec814f5d050d2dee7f3adbfb6372e7bc17284d5794d325  0011-usb-dwc3-qcom-legacy-wake-MSM8994-USB2-PHY-via-CSR.patch
++ce4f521969d7d37c93e9e77a82a02862602dee0a8d4baff38e238f9807dac2641a4fcac49e46939910eed5d597711da895bb4c4d2a72b1b7be3317f56b422d77  0012-usb-dwc3-qcom-legacy-route-primary-USB-port-via-TCSR.patch
++a6cc8afa6aebe7903d3d941ddee0b1eba3981b32a261994a22bd54b7af3ad59437e41a918863542ff11e16ef95d5aa30b0add35cd388fdeca6640eaaafab4176  0013-pci-qcom-msm8994-gate-bringup-and-trace-steps.patch
++d208f5159a16effc591ec59bd1ccc43bce24b9be4528eceaec499e940cc9af107484da1d15966fda3943b3bd868d75b738097a1015d585dafeace6088413c264  0014-pci-qcom-msm8994-keep-root-port-awake-during-reinit.patch
++424dbda5439b297bdb253d588b4eb8c8a1f64d89968132d014ea41f151e812ec9b0cfc457cca1280a81bd0d8491a0b543334b41e5f574421a51ca5f691b123ed  0015-pci-qcom-msm8994-wait-longer-for-the-slow-link.patch
++8ab8661a7ca20fd6aa684bce0782fd2665784413e486df8453506e4b0c209a20b9c7ce0e6667c055ceb4f6a56b436d124753924dfa7cfdff5c7d020d297d64de  0020-arm64-dts-qcom-lumia-octagon-keep-VDD_GFX-on.patch
++d48af936bab0a41cbd143d89381fc3a5e14b63a778498d21a6e98481eaac156073c6dcd1c17ce7d2117796867b325c55bd5923646ced3eddc9c8fe123810cb3a  0021-power-supply-qcom-add-PMI8994-QPNP-fuel-gauge.patch
++7aa87f92d4bcf2e364640edc9b7cd8dc8a7e9c5cbf091bdfc0c9e466f569c67b487340d70f70473ef532f94111e1b1b18e27f934eaac1faa7a0dbd5911842a6c  0022-power-supply-qcom-pmi8994-fg-follow-charger-status.patch
++0f83c26e45a02c88a5e67bf3a9197977642906887d1741c3b40b17845c6be0c1cca09ac95c1488cbe9d529c4c40186ecca377d9ba4d9dd72676bf3da814a9bb2  0023-power-supply-qcom-pmi8994-fg-hold-MEMIF-for-board-SRAM.patch
++ebf7def1904e5730df5faf07ee3a312fc179292a9c181861d59d6e9778a3dc3ffe9a59af9327724dadb89143925668e919b9ac9a7abb2c695722931e23912830  0024-arm64-dts-qcom-lumia-octagon-PMI8994-fuel-gauge.patch
++ddae36038ef3af3fb847d9dcc6613df7e258bbb4df60c4bbc47b9b1e505f43645429754b694473b8a9761384e697e4fda3d82306afa6a1f53208ea487965368c  0025-power-supply-qcom-pmi8994-fg-export-signed-battery-current.patch
++05aa3229fd1135e5860f9cafd01803c608aa81c3cf9ee33b86dda49b9dc148c37f98df8c6906aa18fbc208a3aaf21088381dc4e061797228f750521e75427cdb  0026-power-supply-qcom-pmi8994-fg-report-charging-current-as-positive.patch
++92ac51b918730869722d2bc8562be3a9793e4e164a6bfe19eb4f9c4d8663b377895336cba9f5ced77fe17500ddea9a03f403388ef3a7dbf300d8196afeec1da7  0027-arm64-dts-qcom-lumia-talkman-PSCI-CPU-idle-states.patch
++ae4580b131277fbe4b37ed6ac6d6274cc80c3d17e83c1806fdb3c2bcaec1dade447cfc5f9a00da98e3f429bb07bb46467d02a116efa7f7e312a2108474e40683  0028-arm64-dts-qcom-lumia-talkman-board-thermistors-ramoops.patch
++5b59e330a184a46f01437d61d138016211e5c431cdabb3f323fa72883d28fce0bbcee3924a497a866e81bc575477b3cfc94ef1d8bb52c8b9a8f833cb74e299ff  0029-drm-fb-helper-soft-blank-the-console.patch
++37ddbdc62f2cd223cc64ea2221f3e0557f0c9aab1a85c005e5007c5836f01879a8c759bc700edaa98a59f12784d786472bfc1398828726a3cd18acabc879d2dd  0030-arm64-dts-qcom-lumia-talkman-drop-the-camera-keys.patch
++d8dd092cb7e4884fe30a6d590d965acd58a981b24e41478cb204485530daea08cbceb985d1eeff438c57bbc35f457b2470f20f5a0f8d100c130b6d0c847d2433  0031-iommu-qcom_iommu-MSM8974-style-instances-for-the-Venus-IOMMU.patch
++2c85e9a14b6926f1636ae03afc8076f24fd7a326da09cc1c10759f245073519ed15513e98c0be80634395a12cd1c8797a5b5176038516ec9c599ba0b2465065e  0032-media-venus-MSM8994-MSM8992-support-and-talkman-Venus-node.patch
++19b7d2af96c7d51e259fcc64b7df3d7af8cda8ca2f71d96d9a29a495d885dec54d7ec827eb3b1410f87127cd577f66e9213eefc266a07d128d04668b3f18cecd  0033-PCI-qcom-MSM8994-on-6.18-port-binding-with-the-bridge-PHY.patch
  "
 diff --git a/device/testing/linux-postmarketos-qcom-msm8994/config-postmarketos-qcom-msm8994.aarch64 b/device/testing/linux-postmarketos-qcom-msm8994/config-postmarketos-qcom-msm8994.aarch64
-index dc29dcd822..aad8c57983 100644
+index dc29dcd822..0921789451 100644
 --- a/device/testing/linux-postmarketos-qcom-msm8994/config-postmarketos-qcom-msm8994.aarch64
 +++ b/device/testing/linux-postmarketos-qcom-msm8994/config-postmarketos-qcom-msm8994.aarch64
-@@ -2,25 +2,26 @@
+@@ -1,26 +1,29 @@
+ #
  # Automatically generated file; DO NOT EDIT.
- # Linux/arm64 6.16.0 Kernel Configuration
+-# Linux/arm64 6.16.0 Kernel Configuration
++# Linux/arm64 6.18.66 Kernel Configuration
  #
 -CONFIG_CC_VERSION_TEXT="aarch64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0"
 +CONFIG_CC_VERSION_TEXT="aarch64-alpine-linux-musl-gcc (Alpine 15.2.0) 15.2.0"
@@ -9611,16 +9717,18 @@ index dc29dcd822..aad8c57983 100644
  CONFIG_CC_HAS_ASM_GOTO_TIED_OUTPUT=y
  CONFIG_TOOLS_SUPPORT_RELR=y
  CONFIG_CC_HAS_ASM_INLINE=y
++CONFIG_CC_HAS_ASSUME=y
  CONFIG_CC_HAS_NO_PROFILE_FN_ATTR=y
 +CONFIG_CC_HAS_COUNTED_BY=y
 +CONFIG_CC_HAS_MULTIDIMENSIONAL_NONSTRING=y
++CONFIG_CC_OPT_INLINE_MEMSET="-finline-stringops=memset"
  CONFIG_LD_CAN_USE_KEEP_IN_OVERLAY=y
 -CONFIG_PAHOLE_VERSION=130
 +CONFIG_PAHOLE_VERSION=0
  CONFIG_IRQ_WORK=y
  CONFIG_BUILDTIME_TABLE_SORT=y
  CONFIG_THREAD_INFO_IN_TASK=y
-@@ -34,6 +35,10 @@ CONFIG_INIT_ENV_ARG_LIMIT=32
+@@ -34,6 +37,10 @@ CONFIG_INIT_ENV_ARG_LIMIT=32
  CONFIG_LOCALVERSION=""
  CONFIG_LOCALVERSION_AUTO=y
  CONFIG_BUILD_SALT=""
@@ -9631,7 +9739,187 @@ index dc29dcd822..aad8c57983 100644
  CONFIG_DEFAULT_INIT=""
  CONFIG_DEFAULT_HOSTNAME="(none)"
  CONFIG_SYSVIPC=y
-@@ -818,6 +823,8 @@ CONFIG_ARCH_HAS_GCOV_PROFILE_ALL=y
+@@ -87,6 +94,7 @@ CONFIG_NO_HZ_IDLE=y
+ # CONFIG_NO_HZ_FULL is not set
+ # CONFIG_NO_HZ is not set
+ CONFIG_HIGH_RES_TIMERS=y
++# CONFIG_POSIX_AUX_CLOCKS is not set
+ # end of Timers subsystem
+ 
+ CONFIG_BPF=y
+@@ -230,6 +238,7 @@ CONFIG_BUG=y
+ CONFIG_ELF_CORE=y
+ CONFIG_FUTEX=y
+ CONFIG_FUTEX_PI=y
++CONFIG_FUTEX_PRIVATE_HASH=y
+ CONFIG_FUTEX_MPOL=y
+ CONFIG_EPOLL=y
+ CONFIG_SIGNALFD=y
+@@ -268,9 +277,14 @@ CONFIG_VMCORE_INFO=y
+ CONFIG_KEXEC_CORE=y
+ CONFIG_KEXEC=y
+ # CONFIG_KEXEC_FILE is not set
+-# CONFIG_KEXEC_HANDOVER is not set
+ CONFIG_CRASH_DUMP=y
+ # end of Kexec and crash features
++
++#
++# Live Update and Kexec HandOver
++#
++# CONFIG_KEXEC_HANDOVER is not set
++# end of Live Update and Kexec HandOver
+ # end of General setup
+ 
+ CONFIG_ARM64=y
+@@ -308,18 +322,28 @@ CONFIG_BUILTIN_RETURN_ADDRESS_STRIPS_PAC=y
+ # CONFIG_ARCH_SUNXI is not set
+ # CONFIG_ARCH_ALPINE is not set
+ # CONFIG_ARCH_APPLE is not set
++# CONFIG_ARCH_AXIADO is not set
+ # CONFIG_ARCH_BCM is not set
+ # CONFIG_ARCH_BERLIN is not set
+ # CONFIG_ARCH_BITMAIN is not set
+ # CONFIG_ARCH_BLAIZE is not set
++# CONFIG_ARCH_CIX is not set
+ # CONFIG_ARCH_EXYNOS is not set
+-# CONFIG_ARCH_SPARX5 is not set
+ # CONFIG_ARCH_K3 is not set
+ # CONFIG_ARCH_LG1K is not set
+ # CONFIG_ARCH_HISI is not set
+ # CONFIG_ARCH_KEEMBAY is not set
+ # CONFIG_ARCH_MEDIATEK is not set
+ # CONFIG_ARCH_MESON is not set
++
++#
++# Microchip SoC support
++#
++# CONFIG_ARCH_LAN969X is not set
++# CONFIG_ARCH_SPARX5 is not set
++# end of Microchip SoC support
++
++# CONFIG_ARCH_MMP is not set
+ # CONFIG_ARCH_MVEBU is not set
+ # CONFIG_ARCH_NXP is not set
+ # CONFIG_ARCH_MA35 is not set
+@@ -331,6 +355,7 @@ CONFIG_ARCH_QCOM=y
+ # CONFIG_ARCH_ROCKCHIP is not set
+ # CONFIG_ARCH_SEATTLE is not set
+ # CONFIG_ARCH_INTEL_SOCFPGA is not set
++# CONFIG_ARCH_SOPHGO is not set
+ # CONFIG_ARCH_STM32 is not set
+ # CONFIG_ARCH_SYNQUACER is not set
+ # CONFIG_ARCH_TEGRA is not set
+@@ -381,12 +406,18 @@ CONFIG_ARM64_WORKAROUND_TSB_FLUSH_FAILURE=y
+ CONFIG_ARM64_ERRATUM_2054223=y
+ CONFIG_ARM64_ERRATUM_2067961=y
+ CONFIG_ARM64_ERRATUM_2441009=y
++CONFIG_ARM64_WORKAROUND_BROKEN_AMU_CONSTCNT=y
++CONFIG_ARM64_WORKAROUND_BROKEN_AMU_CORECNT=y
++CONFIG_ARM64_ERRATUM_2738461=y
+ CONFIG_ARM64_ERRATUM_2457168=y
+ CONFIG_ARM64_ERRATUM_2645198=y
++CONFIG_ARM64_ERRATUM_3821522=y
+ CONFIG_ARM64_WORKAROUND_SPECULATIVE_UNPRIV_LOAD=y
+ CONFIG_ARM64_ERRATUM_2966298=y
+ CONFIG_ARM64_ERRATUM_3117295=y
+ CONFIG_ARM64_ERRATUM_3194386=y
++CONFIG_ARM64_ERRATUM_4193714=y
++CONFIG_ARM64_ERRATUM_4118414=y
+ CONFIG_CAVIUM_ERRATUM_22375=y
+ CONFIG_CAVIUM_ERRATUM_23144=y
+ CONFIG_CAVIUM_ERRATUM_23154=y
+@@ -415,11 +446,7 @@ CONFIG_ARM64_VA_BITS_48=y
+ CONFIG_ARM64_VA_BITS=48
+ CONFIG_ARM64_PA_BITS_48=y
+ CONFIG_ARM64_PA_BITS=48
+-# CONFIG_CPU_BIG_ENDIAN is not set
+ CONFIG_CPU_LITTLE_ENDIAN=y
+-CONFIG_SCHED_MC=y
+-# CONFIG_SCHED_CLUSTER is not set
+-CONFIG_SCHED_SMT=y
+ CONFIG_NR_CPUS=256
+ CONFIG_HOTPLUG_CPU=y
+ CONFIG_NUMA=y
+@@ -450,7 +477,6 @@ CONFIG_XEN=y
+ CONFIG_ARCH_FORCE_MAX_ORDER=10
+ CONFIG_UNMAP_KERNEL_AT_EL0=y
+ CONFIG_MITIGATE_SPECTRE_BRANCH_HISTORY=y
+-CONFIG_RODATA_FULL_DEFAULT_ENABLED=y
+ # CONFIG_ARM64_SW_TTBR0_PAN is not set
+ CONFIG_ARM64_TAGGED_ADDR_ABI=y
+ CONFIG_COMPAT=y
+@@ -519,10 +545,10 @@ CONFIG_ARM64_HAFT=y
+ # end of ARMv8.9 architectural features
+ 
+ #
+-# v9.4 architectural features
++# ARMv9.4 architectural features
+ #
+ CONFIG_ARM64_GCS=y
+-# end of v9.4 architectural features
++# end of ARMv9.4 architectural features
+ 
+ CONFIG_ARM64_SVE=y
+ CONFIG_ARM64_SME=y
+@@ -687,6 +713,7 @@ CONFIG_ACPI_PCC=y
+ CONFIG_ACPI_PRMT=y
+ CONFIG_VIRTUALIZATION=y
+ # CONFIG_KVM is not set
++CONFIG_HAVE_LIVEPATCH=y
+ CONFIG_CPU_MITIGATIONS=y
+ CONFIG_ARCH_HAS_DMA_OPS=y
+ 
+@@ -695,8 +722,15 @@ CONFIG_ARCH_HAS_DMA_OPS=y
+ #
+ CONFIG_ARCH_HAS_SUBPAGE_FAULTS=y
+ CONFIG_HOTPLUG_SMT=y
++CONFIG_ARCH_SUPPORTS_SCHED_SMT=y
++CONFIG_ARCH_SUPPORTS_SCHED_CLUSTER=y
++CONFIG_ARCH_SUPPORTS_SCHED_MC=y
++CONFIG_SCHED_SMT=y
++# CONFIG_SCHED_CLUSTER is not set
++CONFIG_SCHED_MC=y
+ CONFIG_HOTPLUG_CORE_SYNC=y
+ CONFIG_HOTPLUG_CORE_SYNC_DEAD=y
++CONFIG_GENERIC_IRQ_ENTRY=y
+ # CONFIG_KPROBES is not set
+ CONFIG_JUMP_LABEL=y
+ # CONFIG_STATIC_KEYS_SELFTEST is not set
+@@ -742,7 +776,7 @@ CONFIG_HAVE_ARCH_SECCOMP_FILTER=y
+ CONFIG_SECCOMP=y
+ CONFIG_SECCOMP_FILTER=y
+ # CONFIG_SECCOMP_CACHE_DEBUG is not set
+-CONFIG_HAVE_ARCH_STACKLEAK=y
++CONFIG_HAVE_ARCH_KSTACK_ERASE=y
+ CONFIG_HAVE_STACKPROTECTOR=y
+ CONFIG_STACKPROTECTOR=y
+ CONFIG_STACKPROTECTOR_STRONG=y
+@@ -751,7 +785,7 @@ CONFIG_ARCH_SUPPORTS_SHADOW_CALL_STACK=y
+ CONFIG_ARCH_SUPPORTS_LTO_CLANG=y
+ CONFIG_ARCH_SUPPORTS_LTO_CLANG_THIN=y
+ CONFIG_LTO_NONE=y
+-CONFIG_ARCH_SUPPORTS_CFI_CLANG=y
++CONFIG_ARCH_SUPPORTS_CFI=y
+ CONFIG_HAVE_CONTEXT_TRACKING_USER=y
+ CONFIG_HAVE_VIRT_CPU_ACCOUNTING_GEN=y
+ CONFIG_HAVE_IRQ_TIME_ACCOUNTING=y
+@@ -769,6 +803,7 @@ CONFIG_HAVE_SOFTIRQ_ON_OWN_STACK=y
+ CONFIG_SOFTIRQ_ON_OWN_STACK=y
+ CONFIG_ARCH_HAS_ELF_RANDOMIZE=y
+ CONFIG_HAVE_ARCH_MMAP_RND_BITS=y
++CONFIG_HAVE_EXIT_THREAD=y
+ CONFIG_ARCH_MMAP_RND_BITS=18
+ CONFIG_HAVE_ARCH_MMAP_RND_COMPAT_BITS=y
+ CONFIG_ARCH_MMAP_RND_COMPAT_BITS=11
+@@ -778,6 +813,7 @@ CONFIG_PAGE_SIZE_LESS_THAN_64KB=y
+ CONFIG_PAGE_SIZE_LESS_THAN_256KB=y
+ CONFIG_PAGE_SHIFT=12
+ CONFIG_ARCH_WANT_DEFAULT_TOPDOWN_MMAP_LAYOUT=y
++CONFIG_HAVE_RELIABLE_STACKTRACE=y
+ CONFIG_CLONE_BACKWARDS=y
+ CONFIG_OLD_SIGSUSPEND3=y
+ CONFIG_COMPAT_OLD_SIGACTION=y
+@@ -818,10 +854,13 @@ CONFIG_ARCH_HAS_GCOV_PROFILE_ALL=y
  # end of GCOV-based kernel profiling
  
  CONFIG_HAVE_GCC_PLUGINS=y
@@ -9640,7 +9928,230 @@ index dc29dcd822..aad8c57983 100644
  CONFIG_FUNCTION_ALIGNMENT_4B=y
  CONFIG_FUNCTION_ALIGNMENT=4
  CONFIG_CC_HAS_MIN_FUNCTION_ALIGNMENT=y
-@@ -1751,7 +1758,7 @@ CONFIG_FW_CACHE=y
+ CONFIG_CC_HAS_SANE_FUNCTION_ALIGNMENT=y
++CONFIG_HAVE_ARCH_GET_SECUREBOOT=y
+ # end of General architecture-dependent options
+ 
+ CONFIG_RT_MUTEXES=y
+@@ -913,8 +952,17 @@ CONFIG_COREDUMP=y
+ CONFIG_SWAP=y
+ # CONFIG_ZSWAP is not set
+ CONFIG_ZSMALLOC=m
++
++#
++# Zsmalloc allocator options
++#
++
++#
++# Zsmalloc is a common backend allocator for zswap & zram
++#
+ # CONFIG_ZSMALLOC_STAT is not set
+ CONFIG_ZSMALLOC_CHAIN_SIZE=8
++# end of Zsmalloc allocator options
+ 
+ #
+ # Slab allocator options
+@@ -965,6 +1013,7 @@ CONFIG_ARCH_SUPPORTS_MEMORY_FAILURE=y
+ CONFIG_MEMORY_FAILURE=y
+ # CONFIG_HWPOISON_INJECT is not set
+ CONFIG_ARCH_WANTS_THP_SWAP=y
++# CONFIG_PERSISTENT_HUGE_ZERO_FOLIO is not set
+ CONFIG_MM_ID=y
+ CONFIG_TRANSPARENT_HUGEPAGE=y
+ CONFIG_TRANSPARENT_HUGEPAGE_ALWAYS=y
+@@ -975,6 +1024,7 @@ CONFIG_THP_SWAP=y
+ # CONFIG_NO_PAGE_MAPCOUNT is not set
+ CONFIG_PAGE_MAPCOUNT=y
+ CONFIG_PGTABLE_HAS_HUGE_LEAVES=y
++CONFIG_HAVE_GIGANTIC_FOLIOS=y
+ CONFIG_ARCH_SUPPORTS_HUGE_PFNMAP=y
+ CONFIG_ARCH_SUPPORTS_PMD_PFNMAP=y
+ CONFIG_NEED_PER_CPU_EMBED_FIRST_CHUNK=y
+@@ -985,16 +1035,14 @@ CONFIG_CMA=y
+ # CONFIG_CMA_DEBUGFS is not set
+ # CONFIG_CMA_SYSFS is not set
+ CONFIG_CMA_AREAS=19
+-CONFIG_PAGE_BLOCK_ORDER=10
++CONFIG_PAGE_BLOCK_MAX_ORDER=10
+ CONFIG_GENERIC_EARLY_IOREMAP=y
+ # CONFIG_DEFERRED_STRUCT_PAGE_INIT is not set
+ # CONFIG_IDLE_PAGE_TRACKING is not set
+ CONFIG_ARCH_HAS_CACHE_LINE_SIZE=y
+ CONFIG_ARCH_HAS_CURRENT_STACK_POINTER=y
+-CONFIG_ARCH_HAS_PTE_DEVMAP=y
+ CONFIG_ZONE_DMA=y
+ CONFIG_ZONE_DMA32=y
+-CONFIG_VMAP_PFN=y
+ CONFIG_ARCH_USES_HIGH_VMA_FLAGS=y
+ CONFIG_ARCH_HAS_PKEYS=y
+ CONFIG_ARCH_USES_PG_ARCH_2=y
+@@ -1016,6 +1064,7 @@ CONFIG_EXECMEM=y
+ CONFIG_NUMA_MEMBLKS=y
+ # CONFIG_NUMA_EMU is not set
+ CONFIG_ARCH_HAS_USER_SHADOW_STACK=y
++CONFIG_FIND_NORMAL_PAGE=y
+ 
+ #
+ # Data Access Monitoring
+@@ -1036,12 +1085,14 @@ CONFIG_NET_CRC32C=y
+ #
+ CONFIG_PACKET=y
+ # CONFIG_PACKET_DIAG is not set
++# CONFIG_INET_PSP is not set
+ CONFIG_UNIX=y
+ CONFIG_AF_UNIX_OOB=y
+ # CONFIG_UNIX_DIAG is not set
+ # CONFIG_TLS is not set
+ # CONFIG_XFRM_USER is not set
+ # CONFIG_NET_KEY is not set
++# CONFIG_DIBS is not set
+ CONFIG_NET_HANDSHAKE=y
+ CONFIG_INET=y
+ CONFIG_IP_MULTICAST=y
+@@ -1121,7 +1172,6 @@ CONFIG_NF_CONNTRACK_EVENTS=y
+ # CONFIG_NF_CONNTRACK_TIMEOUT is not set
+ # CONFIG_NF_CONNTRACK_TIMESTAMP is not set
+ # CONFIG_NF_CONNTRACK_LABELS is not set
+-CONFIG_NF_CT_PROTO_DCCP=y
+ CONFIG_NF_CT_PROTO_SCTP=y
+ CONFIG_NF_CT_PROTO_UDPLITE=y
+ # CONFIG_NF_CONNTRACK_AMANDA is not set
+@@ -1142,6 +1192,7 @@ CONFIG_NF_TABLES_INET=y
+ # CONFIG_NF_TABLES_NETDEV is not set
+ # CONFIG_NFT_NUMGEN is not set
+ CONFIG_NFT_CT=m
++# CONFIG_NFT_EXTHDR_DCCP is not set
+ # CONFIG_NFT_CONNLIMIT is not set
+ CONFIG_NFT_LOG=m
+ CONFIG_NFT_LIMIT=m
+@@ -1161,6 +1212,7 @@ CONFIG_NFT_REJECT_INET=m
+ # CONFIG_NF_FLOW_TABLE is not set
+ CONFIG_NETFILTER_XTABLES=m
+ CONFIG_NETFILTER_XTABLES_COMPAT=y
++CONFIG_NETFILTER_XTABLES_LEGACY=y
+ 
+ #
+ # Xtables combined modules
+@@ -1172,11 +1224,8 @@ CONFIG_NETFILTER_XTABLES_COMPAT=y
+ # Xtables targets
+ #
+ # CONFIG_NETFILTER_XT_TARGET_AUDIT is not set
+-CONFIG_NETFILTER_XT_TARGET_CHECKSUM=m
+ # CONFIG_NETFILTER_XT_TARGET_CLASSIFY is not set
+ # CONFIG_NETFILTER_XT_TARGET_CONNMARK is not set
+-# CONFIG_NETFILTER_XT_TARGET_DSCP is not set
+-# CONFIG_NETFILTER_XT_TARGET_HL is not set
+ # CONFIG_NETFILTER_XT_TARGET_HMARK is not set
+ # CONFIG_NETFILTER_XT_TARGET_IDLETIMER is not set
+ # CONFIG_NETFILTER_XT_TARGET_LED is not set
+@@ -1190,9 +1239,7 @@ CONFIG_NETFILTER_XT_NAT=m
+ # CONFIG_NETFILTER_XT_TARGET_REDIRECT is not set
+ CONFIG_NETFILTER_XT_TARGET_MASQUERADE=m
+ # CONFIG_NETFILTER_XT_TARGET_TEE is not set
+-# CONFIG_NETFILTER_XT_TARGET_TPROXY is not set
+ # CONFIG_NETFILTER_XT_TARGET_TCPMSS is not set
+-# CONFIG_NETFILTER_XT_TARGET_TCPOPTSTRIP is not set
+ 
+ #
+ # Xtables matches
+@@ -1249,7 +1296,6 @@ CONFIG_NETFILTER_XT_MATCH_CONNTRACK=m
+ # IP: Netfilter Configuration
+ #
+ CONFIG_NF_DEFRAG_IPV4=m
+-CONFIG_IP_NF_IPTABLES_LEGACY=m
+ # CONFIG_NF_SOCKET_IPV4 is not set
+ # CONFIG_NF_TPROXY_IPV4 is not set
+ CONFIG_NF_TABLES_IPV4=y
+@@ -1264,28 +1310,13 @@ CONFIG_NF_REJECT_IPV4=m
+ CONFIG_IP_NF_IPTABLES=m
+ # CONFIG_IP_NF_MATCH_AH is not set
+ # CONFIG_IP_NF_MATCH_ECN is not set
+-# CONFIG_IP_NF_MATCH_RPFILTER is not set
+ # CONFIG_IP_NF_MATCH_TTL is not set
+-CONFIG_IP_NF_FILTER=m
+-CONFIG_IP_NF_TARGET_REJECT=m
+ # CONFIG_IP_NF_TARGET_SYNPROXY is not set
+-CONFIG_IP_NF_NAT=m
+-CONFIG_IP_NF_TARGET_MASQUERADE=m
+-# CONFIG_IP_NF_TARGET_NETMAP is not set
+-# CONFIG_IP_NF_TARGET_REDIRECT is not set
+-CONFIG_IP_NF_MANGLE=m
+-# CONFIG_IP_NF_TARGET_ECN is not set
+-# CONFIG_IP_NF_TARGET_TTL is not set
+-# CONFIG_IP_NF_RAW is not set
+-# CONFIG_IP_NF_SECURITY is not set
+-# CONFIG_IP_NF_ARPTABLES is not set
+-# CONFIG_IP_NF_ARPFILTER is not set
+ # end of IP: Netfilter Configuration
+ 
+ #
+ # IPv6: Netfilter Configuration
+ #
+-CONFIG_IP6_NF_IPTABLES_LEGACY=m
+ # CONFIG_NF_SOCKET_IPV6 is not set
+ # CONFIG_NF_TPROXY_IPV6 is not set
+ CONFIG_NF_TABLES_IPV6=y
+@@ -1303,25 +1334,14 @@ CONFIG_IP6_NF_IPTABLES=m
+ # CONFIG_IP6_NF_MATCH_HL is not set
+ # CONFIG_IP6_NF_MATCH_IPV6HEADER is not set
+ # CONFIG_IP6_NF_MATCH_MH is not set
+-# CONFIG_IP6_NF_MATCH_RPFILTER is not set
+ # CONFIG_IP6_NF_MATCH_RT is not set
+ # CONFIG_IP6_NF_MATCH_SRH is not set
+-# CONFIG_IP6_NF_TARGET_HL is not set
+-CONFIG_IP6_NF_FILTER=m
+-CONFIG_IP6_NF_TARGET_REJECT=m
+ # CONFIG_IP6_NF_TARGET_SYNPROXY is not set
+-CONFIG_IP6_NF_MANGLE=m
+-# CONFIG_IP6_NF_RAW is not set
+-# CONFIG_IP6_NF_SECURITY is not set
+-CONFIG_IP6_NF_NAT=m
+-CONFIG_IP6_NF_TARGET_MASQUERADE=m
+-# CONFIG_IP6_NF_TARGET_NPT is not set
+ # end of IPv6: Netfilter Configuration
+ 
+ CONFIG_NF_DEFRAG_IPV6=m
+ # CONFIG_NF_TABLES_BRIDGE is not set
+ # CONFIG_NF_CONNTRACK_BRIDGE is not set
+-# CONFIG_BRIDGE_NF_EBTABLES_LEGACY is not set
+ # CONFIG_BRIDGE_NF_EBTABLES is not set
+ # CONFIG_IP_SCTP is not set
+ # CONFIG_RDS is not set
+@@ -1341,6 +1361,7 @@ CONFIG_NET_DSA=m
+ # CONFIG_NET_DSA_TAG_AR9331 is not set
+ # CONFIG_NET_DSA_TAG_BRCM is not set
+ # CONFIG_NET_DSA_TAG_BRCM_LEGACY is not set
++# CONFIG_NET_DSA_TAG_BRCM_LEGACY_FCS is not set
+ # CONFIG_NET_DSA_TAG_BRCM_PREPEND is not set
+ # CONFIG_NET_DSA_TAG_HELLCREEK is not set
+ # CONFIG_NET_DSA_TAG_GSWIP is not set
+@@ -1404,6 +1425,7 @@ CONFIG_NET_SCH_MQPRIO=m
+ CONFIG_NET_SCH_INGRESS=m
+ # CONFIG_NET_SCH_PLUG is not set
+ # CONFIG_NET_SCH_ETS is not set
++# CONFIG_NET_SCH_DUALPI2 is not set
+ # CONFIG_NET_SCH_DEFAULT is not set
+ 
+ #
+@@ -1704,6 +1726,7 @@ CONFIG_PCIE_QCOM=y
+ #
+ CONFIG_PCI_ENDPOINT=y
+ CONFIG_PCI_ENDPOINT_CONFIGFS=y
++# CONFIG_PCI_ENDPOINT_MSI_DOORBELL is not set
+ CONFIG_PCI_EPF_TEST=m
+ # CONFIG_PCI_EPF_NTB is not set
+ # end of PCI Endpoint
+@@ -1715,7 +1738,8 @@ CONFIG_PCI_EPF_TEST=m
+ # end of PCI switch controller drivers
+ 
+ CONFIG_HAVE_PWRCTRL=y
+-# CONFIG_PCI_PWRCTRL_SLOT is not set
++CONFIG_PCI_PWRCTRL=y
++CONFIG_PCI_PWRCTRL_SLOT=y
+ # CONFIG_CXL_BUS is not set
+ # CONFIG_PCCARD is not set
+ # CONFIG_RAPIDIO is not set
+@@ -1751,7 +1775,7 @@ CONFIG_FW_CACHE=y
  CONFIG_WANT_DEV_COREDUMP=y
  CONFIG_ALLOW_DEV_COREDUMP=y
  CONFIG_DEV_COREDUMP=y
@@ -9649,7 +10160,7 @@ index dc29dcd822..aad8c57983 100644
  # CONFIG_DEBUG_DEVRES is not set
  # CONFIG_DEBUG_TEST_DRIVER_REMOVE is not set
  # CONFIG_TEST_ASYNC_DRIVER_PROBE is not set
-@@ -1834,7 +1841,7 @@ CONFIG_DMIID=y
+@@ -1834,7 +1858,7 @@ CONFIG_DMIID=y
  # CONFIG_ISCSI_IBFT is not set
  # CONFIG_FW_CFG_SYSFS is not set
  CONFIG_SYSFB=y
@@ -9658,7 +10169,7 @@ index dc29dcd822..aad8c57983 100644
  # CONFIG_ARM_FFA_TRANSPORT is not set
  # CONFIG_GOOGLE_FIRMWARE is not set
  
-@@ -1847,7 +1854,7 @@ CONFIG_EFI_VARS_PSTORE=y
+@@ -1847,7 +1871,7 @@ CONFIG_EFI_VARS_PSTORE=y
  CONFIG_EFI_PARAMS_FROM_FDT=y
  CONFIG_EFI_RUNTIME_WRAPPERS=y
  CONFIG_EFI_GENERIC_STUB=y
@@ -9667,15 +10178,130 @@ index dc29dcd822..aad8c57983 100644
  CONFIG_EFI_ARMSTUB_DTB_LOADER=y
  # CONFIG_EFI_BOOTLOADER_CONTROL is not set
  CONFIG_EFI_CAPSULE_LOADER=y
-@@ -1858,6 +1865,7 @@ CONFIG_EFI_EARLYCON=y
+@@ -1858,6 +1882,8 @@ CONFIG_EFI_EARLYCON=y
  CONFIG_EFI_CUSTOM_SSDT_OVERLAYS=y
  # CONFIG_EFI_DISABLE_RUNTIME is not set
  # CONFIG_EFI_COCO_SECRET is not set
++# CONFIG_OVMF_DEBUG_LOG is not set
 +CONFIG_EFI_SBAT_FILE=""
  # end of EFI (Extensible Firmware Interface) Support
  
  CONFIG_UEFI_CPER=y
-@@ -3018,7 +3026,7 @@ CONFIG_INPUT_PM8XXX_VIBRATOR=m
+@@ -2079,7 +2105,6 @@ CONFIG_BLK_DEV_LOOP_MIN_COUNT=8
+ # CONFIG_BLK_DEV_DRBD is not set
+ CONFIG_BLK_DEV_NBD=m
+ # CONFIG_BLK_DEV_RAM is not set
+-# CONFIG_CDROM_PKTCDVD is not set
+ # CONFIG_ATA_OVER_ETH is not set
+ CONFIG_XEN_BLKDEV_FRONTEND=y
+ # CONFIG_XEN_BLKDEV_BACKEND is not set
+@@ -2147,6 +2172,7 @@ CONFIG_EEPROM_93CX6=y
+ # CONFIG_EEPROM_93XX46 is not set
+ # CONFIG_EEPROM_IDT_89HPESX is not set
+ # CONFIG_EEPROM_EE1004 is not set
++# CONFIG_EEPROM_M24LR is not set
+ # end of EEPROM support
+ 
+ # CONFIG_CB710_CORE is not set
+@@ -2163,6 +2189,7 @@ CONFIG_UACCE=m
+ # CONFIG_GP_PCI1XXXX is not set
+ # CONFIG_KEBA_CP500 is not set
+ # CONFIG_AMD_SBRMI_I2C is not set
++# CONFIG_MISC_RP1 is not set
+ # end of Misc devices
+ 
+ #
+@@ -2259,6 +2286,8 @@ CONFIG_SCSI_MPT3SAS_MAX_SGE=128
+ # CONFIG_ATA is not set
+ CONFIG_MD=y
+ CONFIG_BLK_DEV_MD=m
++CONFIG_MD_BITMAP=y
++# CONFIG_MD_LLBITMAP is not set
+ # CONFIG_MD_BITMAP_FILE is not set
+ # CONFIG_MD_LINEAR is not set
+ # CONFIG_MD_RAID0 is not set
+@@ -2354,6 +2383,7 @@ CONFIG_VIRTIO_NET=y
+ # CONFIG_NET_DSA_XRS700X_I2C is not set
+ # CONFIG_NET_DSA_XRS700X_MDIO is not set
+ # CONFIG_NET_DSA_REALTEK is not set
++# CONFIG_NET_DSA_KS8995 is not set
+ # CONFIG_NET_DSA_SMSC_LAN9303_I2C is not set
+ # CONFIG_NET_DSA_SMSC_LAN9303_MDIO is not set
+ # CONFIG_NET_DSA_VITESSE_VSC73XX_SPI is not set
+@@ -2402,6 +2432,7 @@ CONFIG_BNX2X=m
+ CONFIG_BNX2X_SRIOV=y
+ # CONFIG_SYSTEMPORT is not set
+ # CONFIG_BNXT is not set
++# CONFIG_BNGE is not set
+ CONFIG_NET_VENDOR_CADENCE=y
+ CONFIG_MACB=y
+ CONFIG_MACB_USE_HWSTAMP=y
+@@ -2497,6 +2528,7 @@ CONFIG_NET_VENDOR_QUALCOMM=y
+ # CONFIG_QCA7000_SPI is not set
+ # CONFIG_QCA7000_UART is not set
+ CONFIG_QCOM_EMAC=m
++# CONFIG_QCOM_PPE is not set
+ CONFIG_RMNET=m
+ CONFIG_NET_VENDOR_RDC=y
+ # CONFIG_R6040 is not set
+@@ -2564,9 +2596,11 @@ CONFIG_NET_VENDOR_XILINX=y
+ # CONFIG_FDDI is not set
+ # CONFIG_HIPPI is not set
+ CONFIG_QCOM_IPA=m
++CONFIG_MDIO_BUS=y
+ CONFIG_PHYLINK=y
+ CONFIG_PHYLIB=y
+ CONFIG_SWPHY=y
++CONFIG_PHY_PACKAGE=y
+ # CONFIG_LED_TRIGGER_PHY is not set
+ CONFIG_PHYLIB_LEDS=y
+ CONFIG_FIXED_PHY=y
+@@ -2635,9 +2669,7 @@ CONFIG_SMSC_PHY=m
+ # CONFIG_DP83TG720_PHY is not set
+ CONFIG_VITESSE_PHY=y
+ # CONFIG_XILINX_GMII2RGMII is not set
+-# CONFIG_MICREL_KS8995MA is not set
+ # CONFIG_PSE_CONTROLLER is not set
+-CONFIG_MDIO_BUS=y
+ CONFIG_FWNODE_MDIO=y
+ CONFIG_OF_MDIO=y
+ CONFIG_ACPI_MDIO=y
+@@ -2867,7 +2899,6 @@ CONFIG_INPUT_EVDEV=y
+ CONFIG_INPUT_KEYBOARD=y
+ CONFIG_KEYBOARD_ADC=m
+ # CONFIG_KEYBOARD_ADP5588 is not set
+-# CONFIG_KEYBOARD_ADP5589 is not set
+ CONFIG_KEYBOARD_ATKBD=y
+ # CONFIG_KEYBOARD_QT1050 is not set
+ # CONFIG_KEYBOARD_QT1070 is not set
+@@ -2876,7 +2907,6 @@ CONFIG_KEYBOARD_ATKBD=y
+ # CONFIG_KEYBOARD_LKKBD is not set
+ CONFIG_KEYBOARD_GPIO=y
+ # CONFIG_KEYBOARD_GPIO_POLLED is not set
+-# CONFIG_KEYBOARD_TCA6416 is not set
+ # CONFIG_KEYBOARD_TCA8418 is not set
+ # CONFIG_KEYBOARD_MATRIX is not set
+ # CONFIG_KEYBOARD_LM8323 is not set
+@@ -2950,8 +2980,10 @@ CONFIG_TOUCHSCREEN_GOODIX=m
+ # CONFIG_TOUCHSCREEN_GOODIX_BERLIN_I2C is not set
+ # CONFIG_TOUCHSCREEN_GOODIX_BERLIN_SPI is not set
+ # CONFIG_TOUCHSCREEN_HIDEEP is not set
++# CONFIG_TOUCHSCREEN_HIMAX_HX852X is not set
+ # CONFIG_TOUCHSCREEN_HYCON_HY46XX is not set
+ # CONFIG_TOUCHSCREEN_HYNITRON_CSTXXX is not set
++# CONFIG_TOUCHSCREEN_HYNITRON_CST816X is not set
+ # CONFIG_TOUCHSCREEN_ILI210X is not set
+ # CONFIG_TOUCHSCREEN_ILITEK is not set
+ # CONFIG_TOUCHSCREEN_S6SY761 is not set
+@@ -3002,6 +3034,7 @@ CONFIG_TOUCHSCREEN_EDT_FT5X06=m
+ CONFIG_INPUT_MISC=y
+ # CONFIG_INPUT_AD714X is not set
+ # CONFIG_INPUT_ATMEL_CAPTOUCH is not set
++# CONFIG_INPUT_AW86927 is not set
+ # CONFIG_INPUT_BMA150 is not set
+ # CONFIG_INPUT_E3X0_BUTTON is not set
+ CONFIG_INPUT_PM8941_PWRKEY=y
+@@ -3018,7 +3051,7 @@ CONFIG_INPUT_PM8XXX_VIBRATOR=m
  # CONFIG_INPUT_CM109 is not set
  # CONFIG_INPUT_REGULATOR_HAPTIC is not set
  # CONFIG_INPUT_AXP20X_PEK is not set
@@ -9684,7 +10310,7 @@ index dc29dcd822..aad8c57983 100644
  # CONFIG_INPUT_PCF8574 is not set
  # CONFIG_INPUT_PWM_BEEPER is not set
  CONFIG_INPUT_PWM_VIBRA=m
-@@ -3036,7 +3044,18 @@ CONFIG_INPUT_XEN_KBDDEV_FRONTEND=y
+@@ -3036,7 +3069,20 @@ CONFIG_INPUT_XEN_KBDDEV_FRONTEND=y
  # CONFIG_INPUT_DRV260X_HAPTICS is not set
  # CONFIG_INPUT_DRV2665_HAPTICS is not set
  # CONFIG_INPUT_DRV2667_HAPTICS is not set
@@ -9697,6 +10323,8 @@ index dc29dcd822..aad8c57983 100644
 +CONFIG_RMI4_2D_SENSOR=y
 +CONFIG_RMI4_F11=y
 +CONFIG_RMI4_F12=y
++# CONFIG_RMI4_F1A is not set
++# CONFIG_RMI4_F21 is not set
 +# CONFIG_RMI4_F30 is not set
 +# CONFIG_RMI4_F34 is not set
 +# CONFIG_RMI4_F3A is not set
@@ -9704,16 +10332,103 @@ index dc29dcd822..aad8c57983 100644
  
  #
  # Hardware I/O ports
-@@ -3613,6 +3632,8 @@ CONFIG_BATTERY_MAX17042=m
+@@ -3118,6 +3164,7 @@ CONFIG_SERIAL_MSM=y
+ CONFIG_SERIAL_MSM_CONSOLE=y
+ CONFIG_SERIAL_QCOM_GENI=y
+ CONFIG_SERIAL_QCOM_GENI_CONSOLE=y
++CONFIG_SERIAL_QCOM_GENI_UART_PORTS=8
+ # CONFIG_SERIAL_SIFIVE is not set
+ # CONFIG_SERIAL_SCCNXP is not set
+ # CONFIG_SERIAL_SC16IS7XX is not set
+@@ -3310,7 +3357,6 @@ CONFIG_SPI_DW_MMIO=m
+ # CONFIG_SPI_HISI_SFC_V3XX is not set
+ # CONFIG_SPI_GPIO is not set
+ # CONFIG_SPI_FSL_SPI is not set
+-# CONFIG_SPI_MICROCHIP_CORE is not set
+ # CONFIG_SPI_MICROCHIP_CORE_QSPI is not set
+ # CONFIG_SPI_OC_TINY is not set
+ # CONFIG_SPI_PCI1XXXX is not set
+@@ -3324,6 +3370,7 @@ CONFIG_SPI_QCOM_GENI=m
+ # CONFIG_SPI_SN_F_OSPI is not set
+ # CONFIG_SPI_MXIC is not set
+ # CONFIG_SPI_THUNDERX is not set
++# CONFIG_SPI_VIRTIO is not set
+ # CONFIG_SPI_XCOMM is not set
+ # CONFIG_SPI_XILINX is not set
+ # CONFIG_SPI_ZYNQMP_GQSPI is not set
+@@ -3373,8 +3420,16 @@ CONFIG_PTP_1588_CLOCK_OPTIONAL=y
+ # CONFIG_PTP_1588_CLOCK_FC3W is not set
+ # CONFIG_PTP_1588_CLOCK_MOCK is not set
+ # CONFIG_PTP_1588_CLOCK_OCP is not set
++# CONFIG_PTP_NETC_V4_TIMER is not set
+ # end of PTP clock support
+ 
++#
++# DPLL device support
++#
++# CONFIG_ZL3073X_I2C is not set
++# CONFIG_ZL3073X_SPI is not set
++# end of DPLL device support
++
+ CONFIG_PINCTRL=y
+ CONFIG_GENERIC_PINCTRL_GROUPS=y
+ CONFIG_PINMUX=y
+@@ -3396,6 +3451,7 @@ CONFIG_PINCTRL_SINGLE=y
+ # CONFIG_PINCTRL_SX150X is not set
+ # CONFIG_PINCTRL_IMX_SCMI is not set
+ CONFIG_PINCTRL_MSM=y
++# CONFIG_PINCTRL_GLYMUR is not set
+ # CONFIG_PINCTRL_IPQ5018 is not set
+ # CONFIG_PINCTRL_IPQ5332 is not set
+ # CONFIG_PINCTRL_IPQ5424 is not set
+@@ -3432,6 +3488,7 @@ CONFIG_PINCTRL_MSM8994=y
+ # CONFIG_PINCTRL_SM6350 is not set
+ # CONFIG_PINCTRL_SM6375 is not set
+ # CONFIG_PINCTRL_SM7150 is not set
++# CONFIG_PINCTRL_MILOS is not set
+ # CONFIG_PINCTRL_SM8150 is not set
+ # CONFIG_PINCTRL_SM8250 is not set
+ # CONFIG_PINCTRL_SM8350 is not set
+@@ -3444,10 +3501,10 @@ CONFIG_PINCTRL_QCOM_SPMI_PMIC=y
+ # CONFIG_PINCTRL_QCOM_SSBI_PMIC is not set
+ CONFIG_PINCTRL_LPASS_LPI=m
+ # CONFIG_PINCTRL_SC7280_LPASS_LPI is not set
++# CONFIG_PINCTRL_SDM660_LPASS_LPI is not set
+ # CONFIG_PINCTRL_SM4250_LPASS_LPI is not set
+ # CONFIG_PINCTRL_SM6115_LPASS_LPI is not set
+ # CONFIG_PINCTRL_SM8250_LPASS_LPI is not set
+-# CONFIG_PINCTRL_SM8350_LPASS_LPI is not set
+ # CONFIG_PINCTRL_SM8450_LPASS_LPI is not set
+ # CONFIG_PINCTRL_SC8280XP_LPASS_LPI is not set
+ # CONFIG_PINCTRL_SM8550_LPASS_LPI is not set
+@@ -3458,6 +3515,7 @@ CONFIG_PINCTRL_LPASS_LPI=m
+ #
+ # end of Renesas pinctrl drivers
+ 
++CONFIG_GPIOLIB_LEGACY=y
+ CONFIG_GPIOLIB=y
+ CONFIG_GPIOLIB_FASTPATH_LIMIT=512
+ CONFIG_OF_GPIO=y
+@@ -3571,7 +3629,6 @@ CONFIG_POWER_RESET_QCOM_PON=y
+ # CONFIG_POWER_RESET_MT6323 is not set
+ # CONFIG_POWER_RESET_REGULATOR is not set
+ # CONFIG_POWER_RESET_RESTART is not set
+-# CONFIG_POWER_RESET_TORADEX_EC is not set
+ # CONFIG_POWER_RESET_VEXPRESS is not set
+ # CONFIG_POWER_RESET_XGENE is not set
+ CONFIG_POWER_RESET_SYSCON=y
+@@ -3613,8 +3670,10 @@ CONFIG_BATTERY_MAX17042=m
  # CONFIG_CHARGER_DETECTOR_MAX14656 is not set
  # CONFIG_CHARGER_MAX77976 is not set
  # CONFIG_CHARGER_MAX8971 is not set
 +CONFIG_CHARGER_QCOM_SMBCHG=m
-+CONFIG_BATTERY_QCOM_PMI8994_FG=m
  # CONFIG_CHARGER_QCOM_SMBB is not set
  # CONFIG_BATTERY_PM8916_BMS_VM is not set
++CONFIG_BATTERY_QCOM_PMI8994_FG=m
  # CONFIG_CHARGER_PM8916_LBC is not set
-@@ -3848,7 +3869,7 @@ CONFIG_CPU_FREQ_THERMAL=y
+ # CONFIG_CHARGER_BQ2415X is not set
+ # CONFIG_CHARGER_BQ24190 is not set
+@@ -3848,7 +3907,7 @@ CONFIG_CPU_FREQ_THERMAL=y
  CONFIG_THERMAL_EMULATION=y
  # CONFIG_THERMAL_MMIO is not set
  # CONFIG_MAX77620_THERMAL is not set
@@ -9722,7 +10437,130 @@ index dc29dcd822..aad8c57983 100644
  
  #
  # Qualcomm thermal drivers
-@@ -4570,7 +4591,7 @@ CONFIG_APERTURE_HELPERS=y
+@@ -3930,10 +3989,12 @@ CONFIG_MFD_BD9571MWV=y
+ CONFIG_MFD_AXP20X=y
+ CONFIG_MFD_AXP20X_I2C=y
+ CONFIG_MFD_CROS_EC_DEV=y
++# CONFIG_MFD_CS40L50_I2C is not set
++# CONFIG_MFD_CS40L50_SPI is not set
+ # CONFIG_MFD_CS42L43_I2C is not set
+ # CONFIG_MFD_CS42L43_SDW is not set
++# CONFIG_MFD_LOCHNAGAR is not set
+ # CONFIG_MFD_MADERA is not set
+-# CONFIG_MFD_MAX5970 is not set
+ # CONFIG_PMIC_DA903X is not set
+ # CONFIG_MFD_DA9052_SPI is not set
+ # CONFIG_MFD_DA9052_I2C is not set
+@@ -3957,6 +4018,7 @@ CONFIG_MFD_HI6421_PMIC=y
+ # CONFIG_MFD_88PM805 is not set
+ # CONFIG_MFD_88PM860X is not set
+ # CONFIG_MFD_88PM886_PMIC is not set
++# CONFIG_MFD_MAX5970 is not set
+ # CONFIG_MFD_MAX14577 is not set
+ # CONFIG_MFD_MAX77541 is not set
+ CONFIG_MFD_MAX77620=y
+@@ -3975,6 +4037,7 @@ CONFIG_MFD_MAX77620=y
+ # CONFIG_MFD_MT6370 is not set
+ CONFIG_MFD_MT6397=y
+ # CONFIG_MFD_MENF21BMC is not set
++# CONFIG_MFD_NCT6694 is not set
+ # CONFIG_MFD_OCELOT is not set
+ # CONFIG_EZX_PCAP is not set
+ # CONFIG_MFD_CPCAP is not set
+@@ -4001,6 +4064,7 @@ CONFIG_MFD_SYSCON=y
+ # CONFIG_MFD_LP3943 is not set
+ # CONFIG_MFD_LP8788 is not set
+ # CONFIG_MFD_TI_LMU is not set
++# CONFIG_MFD_BQ257XX is not set
+ # CONFIG_MFD_PALMAS is not set
+ # CONFIG_TPS6105X is not set
+ # CONFIG_TPS65010 is not set
+@@ -4025,7 +4089,6 @@ CONFIG_MFD_SYSCON=y
+ # CONFIG_MFD_TC3589X is not set
+ # CONFIG_MFD_TQMX86 is not set
+ # CONFIG_MFD_VX855 is not set
+-# CONFIG_MFD_LOCHNAGAR is not set
+ # CONFIG_MFD_ARIZONA_I2C is not set
+ # CONFIG_MFD_ARIZONA_SPI is not set
+ # CONFIG_MFD_WM8400 is not set
+@@ -4042,14 +4105,14 @@ CONFIG_MFD_ROHM_BD718XX=y
+ CONFIG_MFD_WCD934X=m
+ # CONFIG_MFD_ATC260X_I2C is not set
+ # CONFIG_MFD_QCOM_PM8008 is not set
+-# CONFIG_MFD_CS40L50_I2C is not set
+-# CONFIG_MFD_CS40L50_SPI is not set
+ CONFIG_MFD_VEXPRESS_SYSREG=y
+ # CONFIG_RAVE_SP_CORE is not set
+ # CONFIG_MFD_INTEL_M10_BMC_SPI is not set
++# CONFIG_MFD_LS2K_BMC_CORE is not set
+ # CONFIG_MFD_QNAP_MCU is not set
+ # CONFIG_MFD_RSMU_I2C is not set
+ # CONFIG_MFD_RSMU_SPI is not set
++# CONFIG_MFD_MAX7360 is not set
+ # end of Multifunction device drivers
+ 
+ CONFIG_REGULATOR=y
+@@ -4096,6 +4159,7 @@ CONFIG_REGULATOR_MAX8973=y
+ # CONFIG_REGULATOR_MAX20086 is not set
+ # CONFIG_REGULATOR_MAX20411 is not set
+ # CONFIG_REGULATOR_MAX77826 is not set
++# CONFIG_REGULATOR_MAX77838 is not set
+ # CONFIG_REGULATOR_MCP16502 is not set
+ # CONFIG_REGULATOR_MP5416 is not set
+ CONFIG_REGULATOR_MP8859=y
+@@ -4112,6 +4176,8 @@ CONFIG_REGULATOR_MT6358=y
+ CONFIG_REGULATOR_MT6397=y
+ CONFIG_REGULATOR_PCA9450=y
+ # CONFIG_REGULATOR_PF9453 is not set
++# CONFIG_REGULATOR_PF0900 is not set
++# CONFIG_REGULATOR_PF530X is not set
+ CONFIG_REGULATOR_PF8X00=y
+ CONFIG_REGULATOR_PFUZE100=y
+ # CONFIG_REGULATOR_PV88060 is not set
+@@ -4125,9 +4191,11 @@ CONFIG_REGULATOR_QCOM_SPMI=y
+ # CONFIG_REGULATOR_QCOM_USB_VBUS is not set
+ # CONFIG_REGULATOR_RAA215300 is not set
+ # CONFIG_REGULATOR_RASPBERRYPI_TOUCHSCREEN_ATTINY is not set
++# CONFIG_REGULATOR_RASPBERRYPI_TOUCHSCREEN_V2 is not set
+ CONFIG_REGULATOR_ROHM=y
+ # CONFIG_REGULATOR_RT4801 is not set
+ # CONFIG_REGULATOR_RT4803 is not set
++# CONFIG_REGULATOR_RT5133 is not set
+ # CONFIG_REGULATOR_RT5190A is not set
+ # CONFIG_REGULATOR_RT5739 is not set
+ # CONFIG_REGULATOR_RT5759 is not set
+@@ -4189,10 +4257,12 @@ CONFIG_RC_DEVICES=y
+ # CONFIG_RC_ATI_REMOTE is not set
+ # CONFIG_RC_LOOPBACK is not set
+ # CONFIG_RC_XBOX_DVD is not set
++CONFIG_CEC_CORE=m
+ 
+ #
+ # CEC support
+ #
++# CONFIG_MEDIA_CEC_RC is not set
+ # CONFIG_MEDIA_CEC_SUPPORT is not set
+ # end of CEC support
+ 
+@@ -4450,16 +4520,13 @@ CONFIG_VIDEO_IR_I2C=m
+ # CONFIG_VIDEO_THP7312 is not set
+ # end of Camera ISPs
+ 
+-#
+-# Lens drivers
+-#
++CONFIG_VIDEO_CAMERA_LENS=y
+ # CONFIG_VIDEO_AD5820 is not set
+ # CONFIG_VIDEO_AK7375 is not set
+ # CONFIG_VIDEO_DW9714 is not set
+ # CONFIG_VIDEO_DW9719 is not set
+ # CONFIG_VIDEO_DW9768 is not set
+ # CONFIG_VIDEO_DW9807_VCM is not set
+-# end of Lens drivers
+ 
+ #
+ # Flash devices
+@@ -4570,7 +4637,7 @@ CONFIG_APERTURE_HELPERS=y
  CONFIG_SCREEN_INFO=y
  CONFIG_VIDEO=y
  # CONFIG_AUXDISPLAY is not set
@@ -9731,7 +10569,7 @@ index dc29dcd822..aad8c57983 100644
  
  #
  # DRM debugging options
-@@ -4579,11 +4600,11 @@ CONFIG_DRM=m
+@@ -4579,11 +4646,11 @@ CONFIG_DRM=m
  # end of DRM debugging options
  
  CONFIG_DRM_MIPI_DSI=y
@@ -9746,10 +10584,15 @@ index dc29dcd822..aad8c57983 100644
  CONFIG_DRM_CLIENT_SETUP=y
  
  #
-@@ -4608,13 +4629,14 @@ CONFIG_DRM_DISPLAY_HDMI_AUDIO_HELPER=y
+@@ -4605,16 +4672,19 @@ CONFIG_DRM_BRIDGE_CONNECTOR=y
+ CONFIG_DRM_DISPLAY_DP_HELPER=y
+ CONFIG_DRM_DISPLAY_DSC_HELPER=y
+ CONFIG_DRM_DISPLAY_HDMI_AUDIO_HELPER=y
++CONFIG_DRM_DISPLAY_HDMI_CEC_HELPER=y
  CONFIG_DRM_DISPLAY_HDMI_HELPER=y
  CONFIG_DRM_DISPLAY_HDMI_STATE_HELPER=y
  CONFIG_DRM_EXEC=m
++CONFIG_DRM_GPUVM=m
 +CONFIG_DRM_GEM_SHMEM_HELPER=y
  CONFIG_DRM_SCHED=m
  
@@ -9763,7 +10606,67 @@ index dc29dcd822..aad8c57983 100644
  # end of Drivers for system framebuffers
  
  #
-@@ -4889,7 +4911,6 @@ CONFIG_FB_EFI=y
+@@ -4639,6 +4709,8 @@ CONFIG_DRM_SCHED=m
+ # CONFIG_DRM_VIRTIO_GPU is not set
+ CONFIG_DRM_MSM=m
+ CONFIG_DRM_MSM_GPU_STATE=y
++CONFIG_DRM_MSM_KMS=y
++CONFIG_DRM_MSM_KMS_FBDEV=y
+ CONFIG_DRM_MSM_MDSS=y
+ CONFIG_DRM_MSM_MDP4=y
+ CONFIG_DRM_MSM_MDP5=y
+@@ -4677,7 +4749,9 @@ CONFIG_DRM_PANEL=y
+ # CONFIG_DRM_PANEL_HIMAX_HX8279 is not set
+ # CONFIG_DRM_PANEL_HIMAX_HX83102 is not set
+ # CONFIG_DRM_PANEL_HIMAX_HX83112A is not set
++# CONFIG_DRM_PANEL_HIMAX_HX83112B is not set
+ # CONFIG_DRM_PANEL_HIMAX_HX8394 is not set
++# CONFIG_DRM_PANEL_HYDIS_HV101HD1 is not set
+ # CONFIG_DRM_PANEL_ILITEK_IL9322 is not set
+ # CONFIG_DRM_PANEL_ILITEK_ILI9341 is not set
+ # CONFIG_DRM_PANEL_ILITEK_ILI9805 is not set
+@@ -4722,6 +4796,8 @@ CONFIG_DRM_PANEL=y
+ # CONFIG_DRM_PANEL_RAYDIUM_RM68200 is not set
+ # CONFIG_DRM_PANEL_RAYDIUM_RM692E5 is not set
+ # CONFIG_DRM_PANEL_RAYDIUM_RM69380 is not set
++# CONFIG_DRM_PANEL_RENESAS_R61307 is not set
++# CONFIG_DRM_PANEL_RENESAS_R69328 is not set
+ # CONFIG_DRM_PANEL_RONBO_RB070D30 is not set
+ # CONFIG_DRM_PANEL_SAMSUNG_AMS581VF01 is not set
+ # CONFIG_DRM_PANEL_SAMSUNG_AMS639RQ08 is not set
+@@ -4739,6 +4815,7 @@ CONFIG_DRM_PANEL=y
+ # CONFIG_DRM_PANEL_SAMSUNG_S6E63J0X03 is not set
+ # CONFIG_DRM_PANEL_SAMSUNG_S6E63M0 is not set
+ # CONFIG_DRM_PANEL_SAMSUNG_S6E8AA0 is not set
++# CONFIG_DRM_PANEL_SAMSUNG_S6E8AA5X01_AMS561RA01 is not set
+ # CONFIG_DRM_PANEL_SAMSUNG_SOFEF00 is not set
+ # CONFIG_DRM_PANEL_SEIKO_43WVF1G is not set
+ # CONFIG_DRM_PANEL_SHARP_LQ101R1SX01 is not set
+@@ -4800,6 +4877,7 @@ CONFIG_DRM_AUX_BRIDGE=m
+ # CONFIG_DRM_SII902X is not set
+ # CONFIG_DRM_SII9234 is not set
+ # CONFIG_DRM_SIMPLE_BRIDGE is not set
++# CONFIG_DRM_SOLOMON_SSD2825 is not set
+ # CONFIG_DRM_THINE_THC63LVD1024 is not set
+ # CONFIG_DRM_TOSHIBA_TC358762 is not set
+ # CONFIG_DRM_TOSHIBA_TC358764 is not set
+@@ -4812,6 +4890,7 @@ CONFIG_DRM_AUX_BRIDGE=m
+ # CONFIG_DRM_TI_SN65DSI83 is not set
+ # CONFIG_DRM_TI_SN65DSI86 is not set
+ # CONFIG_DRM_TI_TPD12S015 is not set
++# CONFIG_DRM_WAVESHARE_BRIDGE is not set
+ # CONFIG_DRM_ANALOGIX_ANX6345 is not set
+ # CONFIG_DRM_ANALOGIX_ANX78XX is not set
+ # CONFIG_DRM_ANALOGIX_ANX7625 is not set
+@@ -4829,6 +4908,7 @@ CONFIG_DRM_AUX_BRIDGE=m
+ # CONFIG_DRM_CIRRUS_QEMU is not set
+ # CONFIG_DRM_GM12U320 is not set
+ # CONFIG_DRM_PANEL_MIPI_DBI is not set
++# CONFIG_DRM_PIXPAPER is not set
+ # CONFIG_TINYDRM_HX8357D is not set
+ # CONFIG_TINYDRM_ILI9163 is not set
+ # CONFIG_TINYDRM_ILI9225 is not set
+@@ -4889,12 +4969,10 @@ CONFIG_FB_EFI=y
  CONFIG_XEN_FBDEV_FRONTEND=y
  # CONFIG_FB_METRONOME is not set
  # CONFIG_FB_MB862XX is not set
@@ -9771,7 +10674,281 @@ index dc29dcd822..aad8c57983 100644
  # CONFIG_FB_SSD1307 is not set
  # CONFIG_FB_SM712 is not set
  CONFIG_FB_CORE=y
-@@ -5569,7 +5590,7 @@ CONFIG_USB_STORAGE=y
+ CONFIG_FB_NOTIFY=y
+-# CONFIG_FIRMWARE_EDID is not set
+ CONFIG_FB_DEVICE=y
+ CONFIG_FB_CFB_FILLRECT=y
+ CONFIG_FB_CFB_COPYAREA=y
+@@ -4956,6 +5034,7 @@ CONFIG_LOGO=y
+ # CONFIG_LOGO_LINUX_MONO is not set
+ # CONFIG_LOGO_LINUX_VGA16 is not set
+ CONFIG_LOGO_LINUX_CLUT224=y
++CONFIG_TRACE_GPU_MEM=y
+ # end of Graphics support
+ 
+ # CONFIG_DRM_ACCEL is not set
+@@ -4996,10 +5075,10 @@ CONFIG_SND_DRIVERS=y
+ #
+ # HD-Audio
+ #
++# CONFIG_SND_HDA_INTEL is not set
+ # CONFIG_SND_HDA_ACPI is not set
+ # end of HD-Audio
+ 
+-CONFIG_SND_HDA_PREALLOC_SIZE=64
+ CONFIG_SND_SPI=y
+ CONFIG_SND_USB=y
+ # CONFIG_SND_USB_AUDIO is not set
+@@ -5016,15 +5095,56 @@ CONFIG_SND_SOC=y
+ CONFIG_SND_SOC_GENERIC_DMAENGINE_PCM=y
+ CONFIG_SND_SOC_COMPRESS=y
+ CONFIG_SND_SOC_TOPOLOGY=y
+-# CONFIG_SND_SOC_ADI is not set
++
++#
++# Analog Devices
++#
++# CONFIG_SND_SOC_ADI_AXI_I2S is not set
++# CONFIG_SND_SOC_ADI_AXI_SPDIF is not set
++# end of Analog Devices
++
++#
++# AMD
++#
+ # CONFIG_SND_SOC_AMD_ACP is not set
+ # CONFIG_SND_AMD_ACP_CONFIG is not set
+-# CONFIG_SND_ATMEL_SOC is not set
++# end of AMD
++
++#
++# Apple
++#
++# end of Apple
++
++#
++# Atmel
++#
++# CONFIG_SND_SOC_MIKROE_PROTO is not set
++# end of Atmel
++
++#
++# Au1x
++#
++# end of Au1x
++
++#
++# Broadcom
++#
+ # CONFIG_SND_BCM63XX_I2S_WHISTLER is not set
++# end of Broadcom
++
++#
++# Cirrus Logic
++#
++# end of Cirrus Logic
++
++#
++# DesignWare
++#
+ # CONFIG_SND_DESIGNWARE_I2S is not set
++# end of DesignWare
+ 
+ #
+-# SoC Audio for Freescale CPUs
++# Freescale
+ #
+ 
+ #
+@@ -5043,18 +5163,51 @@ CONFIG_SND_SOC_FSL_EASRC=m
+ CONFIG_SND_SOC_FSL_UTILS=m
+ # CONFIG_SND_SOC_FSL_RPMSG is not set
+ CONFIG_SND_SOC_IMX_AUDMUX=m
+-# end of SoC Audio for Freescale CPUs
++# end of Freescale
+ 
++#
++# Google
++#
+ # CONFIG_SND_SOC_CHV3_I2S is not set
++# end of Google
++
++#
++# Hisilicon
++#
+ # CONFIG_SND_I2S_HI6210_I2S is not set
++# end of Hisilicon
+ 
+ #
+-# SoC Audio for Loongson CPUs
++# JZ4740
+ #
+-# end of SoC Audio for Loongson CPUs
++# end of JZ4740
+ 
+-# CONFIG_SND_SOC_IMG is not set
++#
++# Kirkwood
++#
++# end of Kirkwood
++
++#
++# Loongson
++#
++# end of Loongson
++
++#
++# Intel
++#
++# end of Intel
++
++#
++# Mediatek
++#
+ # CONFIG_SND_SOC_MTK_BTCVSD is not set
++# end of Mediatek
++
++#
++# PXA
++#
++# end of PXA
++
+ CONFIG_SND_SOC_QCOM=m
+ CONFIG_SND_SOC_LPASS_CPU=m
+ CONFIG_SND_SOC_LPASS_PLATFORM=m
+@@ -5085,18 +5238,48 @@ CONFIG_SND_SOC_SM8250=m
+ # CONFIG_SND_SOC_SC7180 is not set
+ # CONFIG_SND_SOC_SC7280 is not set
+ # CONFIG_SND_SOC_X1E80100 is not set
++
++#
++# SoundWire (SDCA)
++#
+ CONFIG_SND_SOC_SDCA_OPTIONAL=y
+-# CONFIG_SND_SOC_SOF_TOPLEVEL is not set
++# end of SoundWire (SDCA)
+ 
+ #
+-# STMicroelectronics STM32 SOC audio support
++# ST SPEAr
+ #
+-# end of STMicroelectronics STM32 SOC audio support
++# end of ST SPEAr
+ 
++#
++# Spreadtrum
++#
++# end of Spreadtrum
++
++#
++# STMicroelectronics STM32
++#
++# end of STMicroelectronics STM32
++
++#
++# Tegra
++#
++# end of Tegra
++
++#
++# Xilinx
++#
+ # CONFIG_SND_SOC_XILINX_I2S is not set
+ # CONFIG_SND_SOC_XILINX_AUDIO_FORMATTER is not set
+ # CONFIG_SND_SOC_XILINX_SPDIF is not set
++# end of Xilinx
++
++#
++# Xtensa
++#
+ # CONFIG_SND_SOC_XTFPGA_I2S is not set
++# end of Xtensa
++
++# CONFIG_SND_SOC_SOF_TOPLEVEL is not set
+ CONFIG_SND_SOC_I2C_AND_SPI=y
+ 
+ #
+@@ -5181,6 +5364,7 @@ CONFIG_SND_SOC_ES7241=m
+ # CONFIG_SND_SOC_ES8328_SPI is not set
+ # CONFIG_SND_SOC_ES8375 is not set
+ # CONFIG_SND_SOC_ES8389 is not set
++# CONFIG_SND_SOC_FS210X is not set
+ CONFIG_SND_SOC_GTM601=m
+ # CONFIG_SND_SOC_HDA is not set
+ # CONFIG_SND_SOC_ICS43432 is not set
+@@ -5202,6 +5386,7 @@ CONFIG_SND_SOC_MAX98927=m
+ CONFIG_SND_SOC_MSM8916_WCD_ANALOG=m
+ CONFIG_SND_SOC_MSM8916_WCD_DIGITAL=m
+ # CONFIG_SND_SOC_PCM1681 is not set
++# CONFIG_SND_SOC_PCM1754 is not set
+ # CONFIG_SND_SOC_PCM1789_I2C is not set
+ # CONFIG_SND_SOC_PCM179X_I2C is not set
+ # CONFIG_SND_SOC_PCM179X_SPI is not set
+@@ -5217,6 +5402,7 @@ CONFIG_SND_SOC_PCM3168A_I2C=m
+ # CONFIG_SND_SOC_PCM512x_SPI is not set
+ # CONFIG_SND_SOC_PCM6240 is not set
+ # CONFIG_SND_SOC_PEB2466 is not set
++# CONFIG_SND_SOC_PM4125_SDW is not set
+ CONFIG_SND_SOC_RL6231=m
+ # CONFIG_SND_SOC_RT1017_SDCA_SDW is not set
+ # CONFIG_SND_SOC_RT1308_SDW is not set
+@@ -5241,6 +5427,7 @@ CONFIG_SND_SOC_RT5663=m
+ # CONFIG_SND_SOC_RT9120 is not set
+ # CONFIG_SND_SOC_RT9123 is not set
+ # CONFIG_SND_SOC_RT9123P is not set
++# CONFIG_SND_SOC_RTQ9124 is not set
+ # CONFIG_SND_SOC_RTQ9128 is not set
+ CONFIG_SND_SOC_SGTL5000=m
+ CONFIG_SND_SOC_SIMPLE_AMPLIFIER=m
+@@ -5264,6 +5451,7 @@ CONFIG_SND_SOC_SPDIF=m
+ # CONFIG_SND_SOC_TAS2770 is not set
+ # CONFIG_SND_SOC_TAS2780 is not set
+ # CONFIG_SND_SOC_TAS2781_I2C is not set
++# CONFIG_SND_SOC_TAS2783_SDW is not set
+ # CONFIG_SND_SOC_TAS5086 is not set
+ CONFIG_SND_SOC_TAS571X=m
+ # CONFIG_SND_SOC_TAS5720 is not set
+@@ -5287,6 +5475,7 @@ CONFIG_SND_SOC_TAS571X=m
+ # CONFIG_SND_SOC_UDA1334 is not set
+ # CONFIG_SND_SOC_UDA1342 is not set
+ CONFIG_SND_SOC_WCD_CLASSH=m
++CONFIG_SND_SOC_WCD_COMMON=m
+ # CONFIG_SND_SOC_WCD9335 is not set
+ CONFIG_SND_SOC_WCD_MBHC=m
+ CONFIG_SND_SOC_WCD934X=m
+@@ -5329,6 +5518,7 @@ CONFIG_SND_SOC_WSA881X=m
+ # CONFIG_SND_SOC_MT6358 is not set
+ # CONFIG_SND_SOC_MT6660 is not set
+ # CONFIG_SND_SOC_NAU8315 is not set
++# CONFIG_SND_SOC_NAU8325 is not set
+ # CONFIG_SND_SOC_NAU8540 is not set
+ # CONFIG_SND_SOC_NAU8810 is not set
+ # CONFIG_SND_SOC_NAU8821 is not set
+@@ -5344,11 +5534,16 @@ CONFIG_SND_SOC_LPASS_VA_MACRO=m
+ # CONFIG_SND_SOC_LPASS_TX_MACRO is not set
+ # end of CODEC drivers
+ 
++#
++# Generic drivers
++#
+ CONFIG_SND_SIMPLE_CARD_UTILS=m
+ CONFIG_SND_SIMPLE_CARD=m
+ CONFIG_SND_AUDIO_GRAPH_CARD=m
+ # CONFIG_SND_AUDIO_GRAPH_CARD2 is not set
+ # CONFIG_SND_TEST_COMPONENT is not set
++# end of Generic drivers
++
+ # CONFIG_SND_XEN_FRONTEND is not set
+ # CONFIG_SND_VIRTIO is not set
+ CONFIG_HID_SUPPORT=y
+@@ -5357,6 +5552,7 @@ CONFIG_HID=y
+ # CONFIG_HIDRAW is not set
+ # CONFIG_UHID is not set
+ CONFIG_HID_GENERIC=y
++# CONFIG_HID_HAPTIC is not set
+ 
+ #
+ # Special HID drivers
+@@ -5569,7 +5765,7 @@ CONFIG_USB_STORAGE=y
  # CONFIG_USB_STORAGE_KARMA is not set
  # CONFIG_USB_STORAGE_CYPRESS_ATACB is not set
  # CONFIG_USB_STORAGE_ENE_UB6250 is not set
@@ -9780,7 +10957,15 @@ index dc29dcd822..aad8c57983 100644
  
  #
  # USB Imaging devices
-@@ -5766,7 +5787,38 @@ CONFIG_USB_CONFIGFS_F_FS=y
+@@ -5608,6 +5804,7 @@ CONFIG_USB_DWC3_PCI=y
+ CONFIG_USB_DWC3_HAPS=y
+ CONFIG_USB_DWC3_OF_SIMPLE=y
+ CONFIG_USB_DWC3_QCOM=y
++CONFIG_USB_DWC3_GENERIC_PLAT=y
+ CONFIG_USB_DWC2=y
+ # CONFIG_USB_DWC2_HOST is not set
+ 
+@@ -5766,7 +5963,38 @@ CONFIG_USB_CONFIGFS_F_FS=y
  # CONFIG_USB_RAW_GADGET is not set
  # end of USB Gadget precomposed configurations
  
@@ -9820,7 +11005,52 @@ index dc29dcd822..aad8c57983 100644
  CONFIG_USB_ROLE_SWITCH=y
  CONFIG_MMC=y
  CONFIG_PWRSEQ_EMMC=y
-@@ -6255,9 +6307,11 @@ CONFIG_CROS_EC_VBC=y
+@@ -5928,6 +6156,7 @@ CONFIG_EDAC_GHES=y
+ # CONFIG_EDAC_THUNDERX is not set
+ # CONFIG_EDAC_XGENE is not set
+ # CONFIG_EDAC_DMC520 is not set
++# CONFIG_EDAC_CORTEX_A72 is not set
+ CONFIG_RTC_LIB=y
+ CONFIG_RTC_CLASS=y
+ CONFIG_RTC_HCTOSYS=y
+@@ -5967,7 +6196,6 @@ CONFIG_RTC_DRV_MAX77686=y
+ # CONFIG_RTC_DRV_ISL12026 is not set
+ # CONFIG_RTC_DRV_X1205 is not set
+ # CONFIG_RTC_DRV_PCF8523 is not set
+-# CONFIG_RTC_DRV_PCF85063 is not set
+ CONFIG_RTC_DRV_PCF85363=m
+ # CONFIG_RTC_DRV_PCF8563 is not set
+ # CONFIG_RTC_DRV_PCF8583 is not set
+@@ -6012,6 +6240,7 @@ CONFIG_RTC_I2C_AND_SPI=y
+ CONFIG_RTC_DRV_DS3232=y
+ CONFIG_RTC_DRV_DS3232_HWMON=y
+ CONFIG_RTC_DRV_PCF2127=m
++# CONFIG_RTC_DRV_PCF85063 is not set
+ # CONFIG_RTC_DRV_RV3029C2 is not set
+ # CONFIG_RTC_DRV_RX6110 is not set
+ 
+@@ -6045,11 +6274,11 @@ CONFIG_RTC_DRV_PL031=y
+ CONFIG_RTC_DRV_PM8XXX=m
+ # CONFIG_RTC_DRV_MT6397 is not set
+ # CONFIG_RTC_DRV_R7301 is not set
++# CONFIG_RTC_DRV_GOLDFISH is not set
+ 
+ #
+ # HID Sensor RTC drivers
+ #
+-# CONFIG_RTC_DRV_GOLDFISH is not set
+ CONFIG_DMADEVICES=y
+ # CONFIG_DMADEVICES_DEBUG is not set
+ 
+@@ -6151,6 +6380,7 @@ CONFIG_VIRTIO_MMIO=y
+ CONFIG_VHOST_MENU=y
+ # CONFIG_VHOST_NET is not set
+ # CONFIG_VHOST_CROSS_ENDIAN_LEGACY is not set
++CONFIG_VHOST_ENABLE_FORK_OWNER_CONTROL=y
+ 
+ #
+ # Microsoft Hyper-V guest support
+@@ -6255,9 +6485,11 @@ CONFIG_CROS_EC_VBC=y
  CONFIG_CROS_EC_DEBUGFS=y
  CONFIG_CROS_EC_SENSORHUB=y
  CONFIG_CROS_EC_SYSFS=y
@@ -9832,15 +11062,89 @@ index dc29dcd822..aad8c57983 100644
  # CONFIG_MELLANOX_PLATFORM is not set
  CONFIG_SURFACE_PLATFORMS=y
  # CONFIG_SURFACE_3_POWER_OPREGION is not set
-@@ -6317,6 +6371,7 @@ CONFIG_QCOM_A53PLL=y
- # CONFIG_QCOM_A7PLL is not set
- CONFIG_QCOM_CLK_APCS_MSM8916=y
- # CONFIG_QCOM_CLK_APCC_MSM8996 is not set
-+
+@@ -6269,6 +6501,7 @@ CONFIG_ARM64_PLATFORM_DEVICES=y
+ # CONFIG_EC_ACER_ASPIRE1 is not set
+ # CONFIG_EC_HUAWEI_GAOKUN is not set
+ # CONFIG_EC_LENOVO_YOGA_C630 is not set
++# CONFIG_EC_LENOVO_THINKPAD_T14S is not set
+ CONFIG_HAVE_CLK=y
+ CONFIG_HAVE_CLK_PREPARE=y
+ CONFIG_COMMON_CLK=y
+@@ -6306,6 +6539,9 @@ CONFIG_COMMON_CLK_BD718XX=m
+ # CONFIG_COMMON_CLK_FIXED_MMIO is not set
+ CONFIG_QCOM_GDSC=y
+ CONFIG_COMMON_CLK_QCOM=y
++# CONFIG_CLK_GLYMUR_DISPCC is not set
++# CONFIG_CLK_GLYMUR_GCC is not set
++# CONFIG_CLK_GLYMUR_TCSRCC is not set
+ # CONFIG_CLK_X1E80100_CAMCC is not set
+ # CONFIG_CLK_X1E80100_DISPCC is not set
+ # CONFIG_CLK_X1E80100_GCC is not set
+@@ -6320,6 +6556,7 @@ CONFIG_QCOM_CLK_APCS_MSM8916=y
  CONFIG_QCOM_CLK_SMD_RPM=y
  CONFIG_QCOM_CLK_RPMH=y
  # CONFIG_IPQ_APSS_PLL is not set
-@@ -6591,6 +6646,7 @@ CONFIG_QCOM_MDT_LOADER=m
++# CONFIG_IPQ_APSS_5424 is not set
+ # CONFIG_IPQ_APSS_6018 is not set
+ # CONFIG_IPQ_CMN_PLL is not set
+ # CONFIG_IPQ_GCC_4019 is not set
+@@ -6344,12 +6581,17 @@ CONFIG_MSM_GCC_8994=y
+ # CONFIG_MSM_MMCC_8998 is not set
+ # CONFIG_QCM_GCC_2290 is not set
+ # CONFIG_QCM_DISPCC_2290 is not set
++# CONFIG_QCS_DISPCC_615 is not set
++# CONFIG_QCS_CAMCC_615 is not set
+ # CONFIG_QCS_GCC_404 is not set
+ # CONFIG_SA_CAMCC_8775P is not set
+ # CONFIG_QCS_GCC_8300 is not set
+ # CONFIG_QCS_GCC_615 is not set
++# CONFIG_QCS_GPUCC_615 is not set
++# CONFIG_QCS_VIDEOCC_615 is not set
+ # CONFIG_SC_CAMCC_7180 is not set
+ # CONFIG_SC_CAMCC_7280 is not set
++# CONFIG_SC_CAMCC_8180X is not set
+ # CONFIG_SC_CAMCC_8280XP is not set
+ # CONFIG_SA_DISPCC_8775P is not set
+ # CONFIG_SC_DISPCC_7180 is not set
+@@ -6389,6 +6631,7 @@ CONFIG_MSM_GCC_8994=y
+ # CONFIG_SM_CAMCC_4450 is not set
+ # CONFIG_SM_CAMCC_6350 is not set
+ # CONFIG_SM_CAMCC_7150 is not set
++# CONFIG_SM_CAMCC_MILOS is not set
+ # CONFIG_SM_CAMCC_8150 is not set
+ # CONFIG_SM_CAMCC_8250 is not set
+ # CONFIG_SM_CAMCC_8450 is not set
+@@ -6400,6 +6643,7 @@ CONFIG_MSM_GCC_8994=y
+ # CONFIG_SM_GCC_6350 is not set
+ # CONFIG_SM_GCC_6375 is not set
+ # CONFIG_SM_GCC_7150 is not set
++# CONFIG_SM_GCC_MILOS is not set
+ # CONFIG_SM_GCC_8150 is not set
+ # CONFIG_SM_GCC_8250 is not set
+ # CONFIG_SM_GCC_8350 is not set
+@@ -6412,6 +6656,7 @@ CONFIG_MSM_GCC_8994=y
+ # CONFIG_SM_GPUCC_6125 is not set
+ # CONFIG_SM_GPUCC_6375 is not set
+ # CONFIG_SM_GPUCC_6350 is not set
++# CONFIG_SM_GPUCC_MILOS is not set
+ # CONFIG_SM_GPUCC_8150 is not set
+ # CONFIG_SM_GPUCC_8250 is not set
+ # CONFIG_SM_GPUCC_8350 is not set
+@@ -6423,10 +6668,13 @@ CONFIG_MSM_GCC_8994=y
+ # CONFIG_SM_TCSRCC_8650 is not set
+ # CONFIG_SM_TCSRCC_8750 is not set
+ # CONFIG_SA_VIDEOCC_8775P is not set
++# CONFIG_SM_VIDEOCC_6350 is not set
+ # CONFIG_SM_VIDEOCC_7150 is not set
++# CONFIG_SM_VIDEOCC_MILOS is not set
+ # CONFIG_SM_VIDEOCC_8150 is not set
+ # CONFIG_SM_VIDEOCC_8250 is not set
+ # CONFIG_SM_VIDEOCC_8350 is not set
++# CONFIG_SM_VIDEOCC_8550 is not set
+ # CONFIG_SPMI_PMIC_CLKDIV is not set
+ # CONFIG_QCOM_HFPLL is not set
+ # CONFIG_KPSS_XCC is not set
+@@ -6591,6 +6839,7 @@ CONFIG_QCOM_MDT_LOADER=m
  CONFIG_QCOM_PD_MAPPER=m
  CONFIG_QCOM_PDR_HELPERS=m
  CONFIG_QCOM_PDR_MSG=m
@@ -9848,7 +11152,30 @@ index dc29dcd822..aad8c57983 100644
  CONFIG_QCOM_QMI_HELPERS=m
  # CONFIG_QCOM_RAMP_CTRL is not set
  CONFIG_QCOM_RMTFS_MEM=m
-@@ -6681,6 +6737,7 @@ CONFIG_EXTCON_PTN5150=m
+@@ -6610,6 +6859,7 @@ CONFIG_QCOM_ICC_BWMON=y
+ # CONFIG_QCOM_PBS is not set
+ # end of Qualcomm SoC drivers
+ 
++CONFIG_QCOM_UBWC_CONFIG=m
+ # CONFIG_SOC_TI is not set
+ 
+ #
+@@ -6664,6 +6914,7 @@ CONFIG_DEVFREQ_GOV_USERSPACE=m
+ #
+ # DEVFREQ Drivers
+ #
++# CONFIG_ARM_HISI_UNCORE_DEVFREQ is not set
+ # CONFIG_PM_DEVFREQ_EVENT is not set
+ CONFIG_EXTCON=y
+ 
+@@ -6675,12 +6926,14 @@ CONFIG_EXTCON=y
+ # CONFIG_EXTCON_GPIO is not set
+ # CONFIG_EXTCON_LC824206XA is not set
+ # CONFIG_EXTCON_MAX3355 is not set
++# CONFIG_EXTCON_MAX14526 is not set
+ CONFIG_EXTCON_PTN5150=m
+ # CONFIG_EXTCON_QCOM_SPMI_MISC is not set
+ # CONFIG_EXTCON_RT8973A is not set
  # CONFIG_EXTCON_SM5502 is not set
  CONFIG_EXTCON_USB_GPIO=y
  CONFIG_EXTCON_USBC_CROS_EC=y
@@ -9856,7 +11183,84 @@ index dc29dcd822..aad8c57983 100644
  CONFIG_MEMORY=y
  # CONFIG_ARM_PL172_MPMC is not set
  CONFIG_IIO=y
-@@ -7372,9 +7429,10 @@ CONFIG_GENERIC_PHY=y
+@@ -6754,7 +7007,9 @@ CONFIG_IIO_CONSUMERS_PER_TRIGGER=2
+ #
+ # CONFIG_AD4000 is not set
+ # CONFIG_AD4030 is not set
++# CONFIG_AD4080 is not set
+ # CONFIG_AD4130 is not set
++# CONFIG_AD4170_4 is not set
+ # CONFIG_AD4695 is not set
+ # CONFIG_AD4851 is not set
+ # CONFIG_AD7091R5 is not set
+@@ -6785,6 +7040,7 @@ CONFIG_IIO_CONSUMERS_PER_TRIGGER=2
+ # CONFIG_AD7949 is not set
+ # CONFIG_AD799X is not set
+ # CONFIG_AD9467 is not set
++# CONFIG_ADE9000 is not set
+ # CONFIG_AXP20X_ADC is not set
+ # CONFIG_AXP288_ADC is not set
+ # CONFIG_CC10001_ADC is not set
+@@ -6821,6 +7077,7 @@ CONFIG_QCOM_SPMI_RRADC=m
+ CONFIG_QCOM_SPMI_IADC=m
+ CONFIG_QCOM_SPMI_VADC=m
+ CONFIG_QCOM_SPMI_ADC5=m
++# CONFIG_ROHM_BD79112 is not set
+ # CONFIG_ROHM_BD79124 is not set
+ # CONFIG_RICHTEK_RTQ6056 is not set
+ # CONFIG_SD_ADC_MODULATOR is not set
+@@ -6903,6 +7160,7 @@ CONFIG_QCOM_SPMI_ADC5=m
+ CONFIG_IIO_CROS_EC_SENSORS_CORE=m
+ CONFIG_IIO_CROS_EC_SENSORS=m
+ # CONFIG_IIO_CROS_EC_SENSORS_LID_ANGLE is not set
++# CONFIG_IIO_CROS_EC_ACTIVITY is not set
+ 
+ #
+ # Hid Sensor IIO Common
+@@ -7147,6 +7405,7 @@ CONFIG_VCNL4000=m
+ # CONFIG_VEML3235 is not set
+ # CONFIG_VEML6030 is not set
+ # CONFIG_VEML6040 is not set
++# CONFIG_VEML6046X00 is not set
+ # CONFIG_VEML6070 is not set
+ # CONFIG_VEML6075 is not set
+ # CONFIG_VL6180 is not set
+@@ -7168,6 +7427,7 @@ CONFIG_VCNL4000=m
+ CONFIG_IIO_ST_MAGN_3AXIS=m
+ CONFIG_IIO_ST_MAGN_I2C_3AXIS=m
+ CONFIG_IIO_ST_MAGN_SPI_3AXIS=m
++# CONFIG_INFINEON_TLV493D is not set
+ # CONFIG_SENSORS_HMC5843_I2C is not set
+ # CONFIG_SENSORS_HMC5843_SPI is not set
+ # CONFIG_SENSORS_RM3100_I2C is not set
+@@ -7258,6 +7518,7 @@ CONFIG_MPL3115=m
+ # Proximity and distance sensors
+ #
+ # CONFIG_CROS_EC_MKBP_PROXIMITY is not set
++# CONFIG_D3323AA is not set
+ # CONFIG_HX9023S is not set
+ # CONFIG_IRSD200 is not set
+ # CONFIG_ISL29501 is not set
+@@ -7306,6 +7567,8 @@ CONFIG_MPL3115=m
+ # CONFIG_NTB is not set
+ CONFIG_PWM=y
+ # CONFIG_PWM_DEBUG is not set
++# CONFIG_PWM_PROVIDE_GPIO is not set
++# CONFIG_PWM_ARGON_FAN_HAT is not set
+ # CONFIG_PWM_ATMEL_TCB is not set
+ # CONFIG_PWM_CLK is not set
+ CONFIG_PWM_CROS_EC=m
+@@ -7324,7 +7587,9 @@ CONFIG_ARM_GIC=y
+ CONFIG_ARM_GIC_MAX_NR=1
+ CONFIG_ARM_GIC_V2M=y
+ CONFIG_ARM_GIC_V3=y
++CONFIG_ARM_GIC_ITS_PARENT=y
+ CONFIG_ARM_GIC_V3_ITS=y
++CONFIG_ARM_GIC_V5=y
+ CONFIG_IRQ_MSI_LIB=y
+ # CONFIG_AL_FIC is not set
+ # CONFIG_XILINX_INTC is not set
+@@ -7372,9 +7637,10 @@ CONFIG_GENERIC_PHY=y
  # CONFIG_PHY_QCOM_IPQ4019_USB is not set
  # CONFIG_PHY_QCOM_IPQ806X_SATA is not set
  # CONFIG_PHY_QCOM_PCIE2 is not set
@@ -9868,7 +11272,84 @@ index dc29dcd822..aad8c57983 100644
  CONFIG_PHY_QCOM_QMP_PCIE_8996=m
  CONFIG_PHY_QCOM_QMP_UFS=m
  CONFIG_PHY_QCOM_QMP_USB=m
-@@ -7634,8 +7692,12 @@ CONFIG_VFAT_FS=y
+@@ -7383,6 +7649,7 @@ CONFIG_PHY_QCOM_QUSB2=m
+ # CONFIG_PHY_QCOM_EUSB2_REPEATER is not set
+ # CONFIG_PHY_QCOM_M31_USB is not set
+ # CONFIG_PHY_QCOM_UNIPHY_PCIE_28LP is not set
++# CONFIG_PHY_QCOM_M31_EUSB is not set
+ CONFIG_PHY_QCOM_USB_HS=y
+ CONFIG_PHY_QCOM_USB_SNPS_FEMTO_V2=y
+ # CONFIG_PHY_QCOM_USB_HSIC is not set
+@@ -7409,9 +7676,11 @@ CONFIG_ARM_PMU_ACPI=y
+ CONFIG_ARM_SMMU_V3_PMU=m
+ CONFIG_ARM_PMUV3=y
+ # CONFIG_ARM_DSU_PMU is not set
++# CONFIG_FUJITSU_UNCORE_PMU is not set
+ CONFIG_QCOM_L2_PMU=y
+ CONFIG_QCOM_L3_PMU=y
+ # CONFIG_ARM_SPE_PMU is not set
++CONFIG_ARM64_BRBE=y
+ # CONFIG_ARM_DMC620_PMU is not set
+ # CONFIG_ALIBABA_UNCORE_DRW_PMU is not set
+ CONFIG_HISI_PMU=y
+@@ -7430,7 +7699,6 @@ CONFIG_RAS=y
+ # CONFIG_ANDROID_BINDER_IPC is not set
+ # end of Android
+ 
+-CONFIG_TRACE_GPU_MEM=y
+ # CONFIG_LIBNVDIMM is not set
+ # CONFIG_DAX is not set
+ CONFIG_NVMEM=y
+@@ -7479,6 +7747,7 @@ CONFIG_OF_FPGA_REGION=m
+ CONFIG_TEE=y
+ CONFIG_OPTEE=y
+ # CONFIG_OPTEE_INSECURE_LOAD_IMAGE is not set
++# CONFIG_QCOMTEE is not set
+ CONFIG_MULTIPLEXER=y
+ 
+ #
+@@ -7493,10 +7762,10 @@ CONFIG_MUX_MMIO=y
+ CONFIG_PM_OPP=y
+ # CONFIG_SIOX is not set
+ CONFIG_SLIMBUS=m
+-CONFIG_SLIM_QCOM_CTRL=m
+ CONFIG_SLIM_QCOM_NGD_CTRL=m
+ CONFIG_INTERCONNECT=y
+ CONFIG_INTERCONNECT_QCOM=y
++# CONFIG_INTERCONNECT_QCOM_GLYMUR is not set
+ # CONFIG_INTERCONNECT_QCOM_MSM8909 is not set
+ # CONFIG_INTERCONNECT_QCOM_MSM8916 is not set
+ # CONFIG_INTERCONNECT_QCOM_MSM8937 is not set
+@@ -7527,6 +7796,7 @@ CONFIG_INTERCONNECT_QCOM_RPMH_POSSIBLE=y
+ # CONFIG_INTERCONNECT_QCOM_SM6115 is not set
+ # CONFIG_INTERCONNECT_QCOM_SM6350 is not set
+ # CONFIG_INTERCONNECT_QCOM_SM7150 is not set
++# CONFIG_INTERCONNECT_QCOM_MILOS is not set
+ # CONFIG_INTERCONNECT_QCOM_SM8150 is not set
+ # CONFIG_INTERCONNECT_QCOM_SM8250 is not set
+ # CONFIG_INTERCONNECT_QCOM_SM8350 is not set
+@@ -7554,9 +7824,6 @@ CONFIG_BUFFER_HEAD=y
+ CONFIG_LEGACY_DIRECT_IO=y
+ CONFIG_EXT2_FS=y
+ # CONFIG_EXT2_FS_XATTR is not set
+-CONFIG_EXT3_FS=y
+-# CONFIG_EXT3_FS_POSIX_ACL is not set
+-# CONFIG_EXT3_FS_SECURITY is not set
+ CONFIG_EXT4_FS=y
+ CONFIG_EXT4_FS_POSIX_ACL=y
+ # CONFIG_EXT4_FS_SECURITY is not set
+@@ -7574,10 +7841,8 @@ CONFIG_BTRFS_FS_POSIX_ACL=y
+ # CONFIG_BTRFS_DEBUG is not set
+ # CONFIG_BTRFS_ASSERT is not set
+ # CONFIG_BTRFS_EXPERIMENTAL is not set
+-# CONFIG_BTRFS_FS_REF_VERIFY is not set
+ # CONFIG_NILFS2_FS is not set
+ # CONFIG_F2FS_FS is not set
+-# CONFIG_BCACHEFS_FS is not set
+ CONFIG_FS_POSIX_ACL=y
+ CONFIG_EXPORTFS=y
+ # CONFIG_EXPORTFS_BLOCK_OPS is not set
+@@ -7634,8 +7899,12 @@ CONFIG_VFAT_FS=y
  CONFIG_FAT_DEFAULT_CODEPAGE=437
  CONFIG_FAT_DEFAULT_IOCHARSET="iso8859-1"
  # CONFIG_FAT_DEFAULT_UTF8 is not set
@@ -9883,7 +11364,7 @@ index dc29dcd822..aad8c57983 100644
  # CONFIG_NTFS_FS is not set
  # end of DOS/FAT/EXFAT/NT Filesystems
  
-@@ -7705,9 +7767,9 @@ CONFIG_SQUASHFS_FRAGMENT_CACHE_SIZE=3
+@@ -7705,9 +7974,9 @@ CONFIG_SQUASHFS_FRAGMENT_CACHE_SIZE=3
  CONFIG_PSTORE=y
  CONFIG_PSTORE_DEFAULT_KMSG_BYTES=10240
  CONFIG_PSTORE_COMPRESS=y
@@ -9895,7 +11376,17 @@ index dc29dcd822..aad8c57983 100644
  # CONFIG_PSTORE_BLK is not set
  # CONFIG_UFS_FS is not set
  # CONFIG_EROFS_FS is not set
-@@ -7776,7 +7838,7 @@ CONFIG_NLS_CODEPAGE_437=y
+@@ -7742,6 +8011,9 @@ CONFIG_SUNRPC=y
+ CONFIG_SUNRPC_GSS=y
+ CONFIG_SUNRPC_BACKCHANNEL=y
+ CONFIG_RPCSEC_GSS_KRB5=y
++CONFIG_RPCSEC_GSS_KRB5_ENCTYPES_AES_SHA1=y
++# CONFIG_RPCSEC_GSS_KRB5_ENCTYPES_CAMELLIA is not set
++# CONFIG_RPCSEC_GSS_KRB5_ENCTYPES_AES_SHA2 is not set
+ # CONFIG_SUNRPC_DEBUG is not set
+ # CONFIG_CEPH_FS is not set
+ # CONFIG_CIFS is not set
+@@ -7776,7 +8048,7 @@ CONFIG_NLS_CODEPAGE_437=y
  # CONFIG_NLS_ISO8859_8 is not set
  # CONFIG_NLS_CODEPAGE_1250 is not set
  # CONFIG_NLS_CODEPAGE_1251 is not set
@@ -9904,7 +11395,7 @@ index dc29dcd822..aad8c57983 100644
  CONFIG_NLS_ISO8859_1=y
  # CONFIG_NLS_ISO8859_2 is not set
  # CONFIG_NLS_ISO8859_3 is not set
-@@ -7801,7 +7863,7 @@ CONFIG_NLS_ISO8859_1=y
+@@ -7801,7 +8073,7 @@ CONFIG_NLS_ISO8859_1=y
  # CONFIG_NLS_MAC_INUIT is not set
  # CONFIG_NLS_MAC_ROMANIAN is not set
  # CONFIG_NLS_MAC_TURKISH is not set
@@ -9913,15 +11404,15 @@ index dc29dcd822..aad8c57983 100644
  # CONFIG_DLM is not set
  # CONFIG_UNICODE is not set
  CONFIG_IO_WQ=y
-@@ -7859,6 +7921,7 @@ CONFIG_CC_HAS_AUTO_VAR_INIT_ZERO=y
+@@ -7859,6 +8131,7 @@ CONFIG_CC_HAS_AUTO_VAR_INIT_ZERO=y
  CONFIG_INIT_STACK_NONE=y
  # CONFIG_INIT_STACK_ALL_PATTERN is not set
  # CONFIG_INIT_STACK_ALL_ZERO is not set
-+# CONFIG_GCC_PLUGIN_STACKLEAK is not set
++# CONFIG_KSTACK_ERASE is not set
  # CONFIG_INIT_ON_ALLOC_DEFAULT_ON is not set
  # CONFIG_INIT_ON_FREE_DEFAULT_ON is not set
  CONFIG_CC_HAS_ZERO_CALL_USED_REGS=y
-@@ -7880,6 +7943,8 @@ CONFIG_CC_HAS_ZERO_CALL_USED_REGS=y
+@@ -7880,6 +8153,8 @@ CONFIG_CC_HAS_ZERO_CALL_USED_REGS=y
  # end of Hardening of kernel data structures
  
  CONFIG_RANDSTRUCT_NONE=y
@@ -9930,7 +11421,149 @@ index dc29dcd822..aad8c57983 100644
  # end of Kernel hardening options
  # end of Security options
  
-@@ -8319,8 +8384,6 @@ CONFIG_DEBUG_INFO_COMPRESSED_NONE=y
+@@ -7914,7 +8189,7 @@ CONFIG_CRYPTO_NULL=y
+ # CONFIG_CRYPTO_PCRYPT is not set
+ CONFIG_CRYPTO_CRYPTD=y
+ CONFIG_CRYPTO_AUTHENC=y
+-# CONFIG_CRYPTO_KRB5ENC is not set
++CONFIG_CRYPTO_KRB5ENC=y
+ # CONFIG_CRYPTO_BENCHMARK is not set
+ CONFIG_CRYPTO_ENGINE=m
+ # end of Crypto core or helper
+@@ -7929,7 +8204,6 @@ CONFIG_CRYPTO_ECC=m
+ CONFIG_CRYPTO_ECDH=m
+ # CONFIG_CRYPTO_ECDSA is not set
+ # CONFIG_CRYPTO_ECRDSA is not set
+-CONFIG_CRYPTO_CURVE25519=m
+ # end of Public-key cryptography
+ 
+ #
+@@ -7940,7 +8214,7 @@ CONFIG_CRYPTO_AES=y
+ # CONFIG_CRYPTO_ANUBIS is not set
+ # CONFIG_CRYPTO_ARIA is not set
+ # CONFIG_CRYPTO_BLOWFISH is not set
+-# CONFIG_CRYPTO_CAMELLIA is not set
++CONFIG_CRYPTO_CAMELLIA=y
+ # CONFIG_CRYPTO_CAST5 is not set
+ # CONFIG_CRYPTO_CAST6 is not set
+ # CONFIG_CRYPTO_DES is not set
+@@ -7962,7 +8236,7 @@ CONFIG_CRYPTO_SM4_GENERIC=m
+ # CONFIG_CRYPTO_CHACHA20 is not set
+ CONFIG_CRYPTO_CBC=y
+ CONFIG_CRYPTO_CTR=m
+-# CONFIG_CRYPTO_CTS is not set
++CONFIG_CRYPTO_CTS=y
+ CONFIG_CRYPTO_ECB=y
+ # CONFIG_CRYPTO_HCTR2 is not set
+ # CONFIG_CRYPTO_LRW is not set
+@@ -7987,7 +8261,7 @@ CONFIG_CRYPTO_ESSIV=y
+ # Hashes, digests, and MACs
+ #
+ CONFIG_CRYPTO_BLAKE2B=m
+-CONFIG_CRYPTO_CMAC=m
++CONFIG_CRYPTO_CMAC=y
+ CONFIG_CRYPTO_GHASH=m
+ CONFIG_CRYPTO_HMAC=y
+ # CONFIG_CRYPTO_MD4 is not set
+@@ -8050,16 +8324,12 @@ CONFIG_CRYPTO_USER_API_RNG=m
+ CONFIG_CRYPTO_USER_API_ENABLE_OBSOLETE=y
+ # end of Userspace interface
+ 
+-CONFIG_CRYPTO_HASH_INFO=y
+ # CONFIG_CRYPTO_NHPOLY1305_NEON is not set
+ 
+ #
+ # Accelerated Cryptographic Algorithms for CPU (arm64)
+ #
+ CONFIG_CRYPTO_GHASH_ARM64_CE=y
+-CONFIG_CRYPTO_SHA1_ARM64_CE=y
+-CONFIG_CRYPTO_SHA512_ARM64=y
+-CONFIG_CRYPTO_SHA512_ARM64_CE=y
+ CONFIG_CRYPTO_SHA3_ARM64=y
+ # CONFIG_CRYPTO_SM3_NEON is not set
+ CONFIG_CRYPTO_SM3_ARM64_CE=y
+@@ -8121,7 +8391,8 @@ CONFIG_SYSTEM_TRUSTED_KEYS=""
+ # CONFIG_SYSTEM_BLACKLIST_KEYRING is not set
+ # end of Certificates for signature checking
+ 
+-# CONFIG_CRYPTO_KRB5 is not set
++CONFIG_CRYPTO_KRB5=y
++# CONFIG_CRYPTO_KRB5_SELFTESTS is not set
+ 
+ #
+ # Library routines
+@@ -8142,37 +8413,34 @@ CONFIG_ARCH_USE_CMPXCHG_LOCKREF=y
+ CONFIG_ARCH_HAS_FAST_MULTIPLIER=y
+ CONFIG_ARCH_USE_SYM_ANNOTATIONS=y
+ CONFIG_INDIRECT_PIO=y
++CONFIG_CRC7=y
++CONFIG_CRC8=y
++CONFIG_CRC16=y
++CONFIG_CRC_ITU_T=y
++CONFIG_CRC32=y
++CONFIG_CRC32_ARCH=y
++CONFIG_CRC_OPTIMIZATIONS=y
+ 
+ #
+ # Crypto library routines
+ #
++CONFIG_CRYPTO_HASH_INFO=y
+ CONFIG_CRYPTO_LIB_UTILS=y
+ CONFIG_CRYPTO_LIB_AES=y
+ CONFIG_CRYPTO_LIB_ARC4=m
+ CONFIG_CRYPTO_LIB_GF128MUL=y
+-CONFIG_CRYPTO_LIB_BLAKE2S_GENERIC=y
+-CONFIG_CRYPTO_LIB_CURVE25519_GENERIC=m
+-CONFIG_CRYPTO_LIB_CURVE25519_INTERNAL=m
+ CONFIG_CRYPTO_LIB_DES=m
++CONFIG_CRYPTO_LIB_MD5=m
+ CONFIG_CRYPTO_LIB_POLY1305_RSIZE=9
+ CONFIG_CRYPTO_LIB_SHA1=y
++CONFIG_CRYPTO_LIB_SHA1_ARCH=y
+ CONFIG_CRYPTO_LIB_SHA256=y
+-CONFIG_CRYPTO_ARCH_HAVE_LIB_SHA256=y
+-CONFIG_CRYPTO_ARCH_HAVE_LIB_SHA256_SIMD=y
+-CONFIG_CRYPTO_LIB_SHA256_GENERIC=y
++CONFIG_CRYPTO_LIB_SHA256_ARCH=y
++CONFIG_CRYPTO_LIB_SHA512=y
++CONFIG_CRYPTO_LIB_SHA512_ARCH=y
+ CONFIG_CRYPTO_LIB_SM3=y
+-CONFIG_CRYPTO_SHA256_ARM64=y
+ # end of Crypto library routines
+ 
+-CONFIG_CRC16=y
+-CONFIG_ARCH_HAS_CRC_T10DIF=y
+-CONFIG_CRC_ITU_T=y
+-CONFIG_CRC32=y
+-CONFIG_ARCH_HAS_CRC32=y
+-CONFIG_CRC32_ARCH=y
+-CONFIG_CRC7=y
+-CONFIG_CRC8=y
+-CONFIG_CRC_OPTIMIZATIONS=y
+ CONFIG_XXHASH=y
+ CONFIG_AUDIT_GENERIC=y
+ CONFIG_AUDIT_ARCH_COMPAT_GENERIC=y
+@@ -8207,6 +8475,9 @@ CONFIG_DECOMPRESS_LZO=y
+ CONFIG_DECOMPRESS_LZ4=y
+ CONFIG_DECOMPRESS_ZSTD=y
+ CONFIG_GENERIC_ALLOCATOR=y
++CONFIG_REED_SOLOMON=y
++CONFIG_REED_SOLOMON_ENC8=y
++CONFIG_REED_SOLOMON_DEC8=y
+ CONFIG_INTERVAL_TREE=y
+ CONFIG_XARRAY_MULTI=y
+ CONFIG_ASSOCIATIVE_ARRAY=y
+@@ -8262,9 +8533,7 @@ CONFIG_OID_REGISTRY=y
+ CONFIG_UCS2_STRING=y
+ CONFIG_HAVE_GENERIC_VDSO=y
+ CONFIG_GENERIC_GETTIMEOFDAY=y
+-CONFIG_GENERIC_VDSO_TIME_NS=y
+ CONFIG_VDSO_GETRANDOM=y
+-CONFIG_GENERIC_VDSO_DATA_STORE=y
+ CONFIG_FONT_SUPPORT=y
+ # CONFIG_FONTS is not set
+ CONFIG_FONT_8x8=y
+@@ -8319,8 +8588,6 @@ CONFIG_DEBUG_INFO_COMPRESSED_NONE=y
  # CONFIG_DEBUG_INFO_COMPRESSED_ZLIB is not set
  # CONFIG_DEBUG_INFO_COMPRESSED_ZSTD is not set
  # CONFIG_DEBUG_INFO_SPLIT is not set
@@ -9939,3 +11572,47 @@ index dc29dcd822..aad8c57983 100644
  # CONFIG_GDB_SCRIPTS is not set
  CONFIG_FRAME_WARN=2048
  # CONFIG_STRIP_ASM_SYMS is not set
+@@ -8409,7 +8676,6 @@ CONFIG_HAVE_ARCH_KFENCE=y
+ # Debug Oops, Lockups and Hangs
+ #
+ # CONFIG_PANIC_ON_OOPS is not set
+-CONFIG_PANIC_ON_OOPS_VALUE=0
+ CONFIG_PANIC_TIMEOUT=0
+ # CONFIG_SOFTLOCKUP_DETECTOR is not set
+ CONFIG_HAVE_HARDLOCKUP_DETECTOR_BUDDY=y
+@@ -8450,7 +8716,6 @@ CONFIG_LOCK_DEBUGGING_SUPPORT=y
+ 
+ # CONFIG_DEBUG_IRQFLAGS is not set
+ CONFIG_STACKTRACE=y
+-# CONFIG_WARN_ALL_UNSEEDED_RANDOM is not set
+ # CONFIG_DEBUG_KOBJECT is not set
+ 
+ #
+@@ -8485,8 +8750,8 @@ CONFIG_HAVE_FUNCTION_GRAPH_TRACER=y
+ CONFIG_HAVE_FUNCTION_GRAPH_FREGS=y
+ CONFIG_HAVE_FTRACE_GRAPH_FUNC=y
+ CONFIG_HAVE_DYNAMIC_FTRACE=y
++CONFIG_HAVE_EXTRA_IPI_TRACEPOINTS=y
+ CONFIG_HAVE_DYNAMIC_FTRACE_WITH_ARGS=y
+-CONFIG_HAVE_FTRACE_MCOUNT_RECORD=y
+ CONFIG_HAVE_SYSCALL_TRACEPOINTS=y
+ CONFIG_HAVE_C_RECORDMCOUNT=y
+ CONFIG_HAVE_BUILDTIME_MCOUNT_SORT=y
+@@ -8564,3 +8829,16 @@ CONFIG_MEMTEST=y
+ # end of Kernel hacking
+ 
+ CONFIG_IO_URING_ZCRX=y
++
++CONFIG_IP6_NF_FILTER=m
++CONFIG_IP6_NF_IPTABLES_LEGACY=m
++CONFIG_IP6_NF_MANGLE=m
++CONFIG_IP6_NF_NAT=m
++CONFIG_IP6_NF_TARGET_MASQUERADE=m
++CONFIG_IP6_NF_TARGET_REJECT=m
++CONFIG_IP_NF_FILTER=m
++CONFIG_IP_NF_IPTABLES_LEGACY=m
++CONFIG_IP_NF_MANGLE=m
++CONFIG_IP_NF_NAT=m
++CONFIG_IP_NF_TARGET_MASQUERADE=m
++CONFIG_IP_NF_TARGET_REJECT=m
+\ No newline at end of file

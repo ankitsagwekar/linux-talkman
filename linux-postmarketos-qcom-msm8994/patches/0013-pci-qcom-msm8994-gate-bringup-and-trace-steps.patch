@@ -10,10 +10,10 @@ console after a freeze names the step that hung. DT nodes enabled on
 Talkman again.
 ---
 diff --git a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
-index 8d33a4e0a..895429b65 100644
+index 8d33a4e..895429b 100644
 --- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
 +++ b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
-@@ -43,14 +43,15 @@ &uc120 {
+@@ -43,14 +43,15 @@
   */
  /*
   * Wi-Fi bring-up on RC0 is still being debugged: the link does not train and
@@ -33,10 +33,10 @@ index 8d33a4e0a..895429b65 100644
  	pinctrl-0 = <&pcie1_default &wlan_bootstrap_default>;
  	vdda-supply = <&vreg_l28a_1p0>;
 diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
-index 82944a78a..2e13e97d6 100644
+index 04eee96..4bfb5ef 100644
 --- a/drivers/pci/controller/dwc/pcie-qcom.c
 +++ b/drivers/pci/controller/dwc/pcie-qcom.c
-@@ -40,6 +40,20 @@
+@@ -43,6 +43,20 @@
  #include "pcie-designware.h"
  #include "pcie-qcom-common.h"
  
@@ -57,7 +57,7 @@ index 82944a78a..2e13e97d6 100644
  /* PARF registers */
  #define PARF_SYS_CTRL				0x00
  #define PARF_PM_CTRL				0x20
-@@ -834,7 +848,9 @@ static int qcom_pcie_init_msm8994(struct qcom_pcie *pcie)
+@@ -850,7 +864,9 @@ static int qcom_pcie_init_msm8994(struct qcom_pcie *pcie)
  		 */
  		usleep_range(2000, 2500);	/* VDDIO (1.8V) settled */
  
@@ -67,7 +67,7 @@ index 82944a78a..2e13e97d6 100644
  		if (ret) {
  			dev_err(dev, "cannot enable the endpoint rail\n");
  			return ret;
-@@ -848,6 +864,7 @@ static int qcom_pcie_init_msm8994(struct qcom_pcie *pcie)
+@@ -864,6 +880,7 @@ static int qcom_pcie_init_msm8994(struct qcom_pcie *pcie)
  		usleep_range(2000, 2500);
  	}
  
@@ -75,7 +75,7 @@ index 82944a78a..2e13e97d6 100644
  	for (i = 0; i < res->num_clks; i++) {
  		if (res->clks[i].id && !strcmp(res->clks[i].id, "aux")) {
  			ret = clk_set_rate(res->clks[i].clk, 1011000);
-@@ -859,7 +876,9 @@ static int qcom_pcie_init_msm8994(struct qcom_pcie *pcie)
+@@ -875,7 +892,9 @@ static int qcom_pcie_init_msm8994(struct qcom_pcie *pcie)
  		}
  	}
  
@@ -85,7 +85,7 @@ index 82944a78a..2e13e97d6 100644
  	if (ret) {
  		dev_err(dev, "cannot prepare/enable clocks\n");
  		goto err_disable_regulators;
-@@ -877,6 +896,7 @@ static int qcom_pcie_init_msm8994(struct qcom_pcie *pcie)
+@@ -893,6 +912,7 @@ static int qcom_pcie_init_msm8994(struct qcom_pcie *pcie)
  		}
  	}
  
@@ -93,7 +93,7 @@ index 82944a78a..2e13e97d6 100644
  	/* 3.10 PARF: PHY_CTRL bit0 clear, DBI base 0, SYS_CTRL 0x365E. */
  	val = readl(pcie->parf + PARF_PHY_CTRL);
  	val &= ~PHY_TEST_PWR_DOWN;
-@@ -898,12 +918,14 @@ static int qcom_pcie_init_msm8994(struct qcom_pcie *pcie)
+@@ -914,12 +934,14 @@ static int qcom_pcie_init_msm8994(struct qcom_pcie *pcie)
  
  		of_property_read_u32(dev->of_node, "linux,pci-domain", &domain);
  		bcr = domain ? 0x1b40 : 0x1ac0;
@@ -108,7 +108,7 @@ index 82944a78a..2e13e97d6 100644
  	}
  
  	return 0;
-@@ -984,38 +1006,50 @@ static void qcom_pcie_host_post_msm8994(struct qcom_pcie *pcie)
+@@ -1000,38 +1022,50 @@ static void qcom_pcie_host_post_msm8994(struct qcom_pcie *pcie)
  	if (!dw_pcie_link_up(pci)) {
  		dev_info(pci->dev, "first pass trained no link, redoing it powered\n");
  
@@ -159,7 +159,7 @@ index 82944a78a..2e13e97d6 100644
  	}
  
  	/*
-@@ -1582,9 +1616,12 @@ static int qcom_pcie_host_init(struct dw_pcie_rp *pp)
+@@ -1665,13 +1699,18 @@ static int qcom_pcie_host_init(struct dw_pcie_rp *pp)
  			return ret;
  	}
  
@@ -172,19 +172,15 @@ index 82944a78a..2e13e97d6 100644
  	if (ret)
  		return ret;
  
-@@ -1592,7 +1629,9 @@ static int qcom_pcie_host_init(struct dw_pcie_rp *pp)
- 	if (ret)
- 		goto err_deinit;
- 
 +	QTRACE(pci->dev, "H4 phy_power_on");
- 	ret = phy_power_on(pcie->phy);
+ 	ret = qcom_pcie_phy_power_on(pcie);
 +	QTRACE(pci->dev, "H5 phy_power_on done ret=%d", ret);
  	if (ret)
  		goto err_deinit;
  
-@@ -1602,7 +1641,9 @@ static int qcom_pcie_host_init(struct dw_pcie_rp *pp)
- 			goto err_disable_phy;
- 	}
+@@ -1683,7 +1722,9 @@ static int qcom_pcie_host_init(struct dw_pcie_rp *pp)
+ 
+ 	qcom_pcie_clear_aspm_l0s(pcie->pci);
  
 +	QTRACE(pci->dev, "H6 reset deassert");
  	qcom_ep_reset_deassert(pcie);
@@ -192,22 +188,22 @@ index 82944a78a..2e13e97d6 100644
  
  	if (pcie->cfg->ops->config_sid) {
  		ret = pcie->cfg->ops->config_sid(pcie);
-@@ -1630,9 +1671,13 @@ static void qcom_pcie_host_deinit(struct dw_pcie_rp *pp)
+@@ -1711,9 +1752,13 @@ static void qcom_pcie_host_deinit(struct dw_pcie_rp *pp)
  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
  	struct qcom_pcie *pcie = to_qcom_pcie(pci);
  
 +	QTRACE(pci->dev, "D1 reset assert");
  	qcom_ep_reset_assert(pcie);
 +	QTRACE(pci->dev, "D2 phy_power_off");
- 	phy_power_off(pcie->phy);
+ 	qcom_pcie_phy_power_off(pcie);
 +	QTRACE(pci->dev, "D3 ops->deinit");
  	pcie->cfg->ops->deinit(pcie);
 +	QTRACE(pci->dev, "D4 deinit done");
  }
  
  static void qcom_pcie_host_post_init(struct dw_pcie_rp *pp)
-@@ -1963,6 +2008,12 @@ static int qcom_pcie_probe(struct platform_device *pdev)
- 		return -EINVAL;
+@@ -2203,6 +2248,12 @@ static int qcom_pcie_probe(struct platform_device *pdev)
+ 		return 0;
  	}
  
 +	if (pcie_cfg->ops == &ops_msm8994 && !msm8994_enable) {
@@ -217,9 +213,9 @@ index 82944a78a..2e13e97d6 100644
 +	}
 +
  	pcie = devm_kzalloc(dev, sizeof(*pcie), GFP_KERNEL);
- 	if (!pcie)
- 		return -ENOMEM;
-@@ -2263,7 +2314,7 @@ static struct platform_driver qcom_pcie_driver = {
+ 	if (!pcie) {
+ 		ret = -ENOMEM;
+@@ -2485,7 +2536,7 @@ static struct platform_driver qcom_pcie_driver = {
  	.probe = qcom_pcie_probe,
  	.driver = {
  		.name = "qcom-pcie",
@@ -229,7 +225,7 @@ index 82944a78a..2e13e97d6 100644
  		.pm = &qcom_pcie_pm_ops,
  		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
 diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-pcie-msm8994.c b/drivers/phy/qualcomm/phy-qcom-qmp-pcie-msm8994.c
-index 6b1bba77b..4f64e0226 100644
+index 6b1bba7..4f64e02 100644
 --- a/drivers/phy/qualcomm/phy-qcom-qmp-pcie-msm8994.c
 +++ b/drivers/phy/qualcomm/phy-qcom-qmp-pcie-msm8994.c
 @@ -94,6 +94,7 @@ static int qmp_pcie_msm8994_power_on(struct phy *phy)

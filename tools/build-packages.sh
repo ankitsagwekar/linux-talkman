@@ -12,8 +12,9 @@ pmbootstrap checksum linux-postmarketos-qcom-msm8994 device-microsoft-talkman
 cp "$PM/device/testing/device-microsoft-talkman/APKBUILD" "$T/device-microsoft-talkman/APKBUILD"
 echo "== Building (log: $log)"
 pmbootstrap build --arch aarch64 linux-postmarketos-qcom-msm8994 device-microsoft-talkman > "$log" 2>&1 || { tail -30 "$log"; exit 1; }
+ver=$(sed -n 's/^pkgver=//p' "$PM/device/testing/linux-postmarketos-qcom-msm8994/APKBUILD")
 rel=$(sed -n 's/^pkgrel=//p' "$PM/device/testing/linux-postmarketos-qcom-msm8994/APKBUILD")
-cp "$HOME/.local/var/pmbootstrap/packages/v26.06/aarch64/linux-postmarketos-qcom-msm8994-6.16-r$rel.apk" "$T/ota/"
+cp "$HOME/.local/var/pmbootstrap/packages/v26.06/aarch64/linux-postmarketos-qcom-msm8994-$ver-r$rel.apk" "$T/ota/"
 git -C "$PM" add -N device/testing/device-microsoft-talkman device/testing/linux-postmarketos-qcom-msm8994
 git -C "$PM" diff -- device/testing/device-microsoft-talkman device/testing/linux-postmarketos-qcom-msm8994 > "$T/linux-postmarketos-qcom-msm8994/v26.06-talkman.patch"
-echo "== Done: ota/linux-postmarketos-qcom-msm8994-6.16-r$rel.apk"
+echo "== Done: ota/linux-postmarketos-qcom-msm8994-$ver-r$rel.apk"

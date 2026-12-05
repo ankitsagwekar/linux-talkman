@@ -51,9 +51,10 @@ sudo resize2fs "$(readlink -f "$R")"
 
 echo "== 2/3 kernel files -> pmOS_boot"
 sudo mount "$(readlink -f "$B")" "$m"
-sudo rm -f "$m/vmlinuz" "$m/vmlinuz.prev" "$m/initramfs" "$m/$dtb" "$m/$dtb.prev"
+sudo rm -f "$m/vmlinuz" "$m/vmlinuz.prev" "$m/initramfs" "$m/initramfs.prev" "$m/$dtb" "$m/$dtb.prev"
 for f in vmlinuz initramfs "$dtb"; do sudo cp "$img/$f" "$m/$f"; done
 sudo cp "$img/vmlinuz" "$m/vmlinuz.prev"
+sudo cp "$img/initramfs" "$m/initramfs.prev"
 sudo cp "$img/$dtb" "$m/$dtb.prev"
 sudo cp "$img/grub.cfg" "$m/grub.cfg"
 sync; ls -la "$m"; sudo umount "$m"

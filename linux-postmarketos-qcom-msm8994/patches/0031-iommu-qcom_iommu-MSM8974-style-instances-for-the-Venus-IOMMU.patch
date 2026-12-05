@@ -22,7 +22,7 @@ index ef42bbe..16b6b15 100644
  	help
  	  Support for IOMMU on certain Qualcomm SoCs.
 diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.h b/drivers/iommu/arm/arm-smmu/arm-smmu.h
-index 2dbf324..b77bf1d 100644
+index 26d2e33..baaa6d6 100644
 --- a/drivers/iommu/arm/arm-smmu/arm-smmu.h
 +++ b/drivers/iommu/arm/arm-smmu/arm-smmu.h
 @@ -26,11 +26,13 @@
@@ -67,7 +67,7 @@ index 2dbf324..b77bf1d 100644
  	S2CR_PRIVCFG_DEFAULT,
  	S2CR_PRIVCFG_DIPAN,
 diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
-index 3907924..5af4a3b 100644
+index 1a04612..28460d8 100644
 --- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
 +++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
 @@ -34,6 +34,20 @@
@@ -361,7 +361,7 @@ index 3907924..5af4a3b 100644
 +	fmt = qcom_iommu_pgtbl_fmt(qcom_iommu);
 +
  	pgtbl_cfg = (struct io_pgtable_cfg) {
- 		.pgsize_bitmap	= qcom_iommu_ops.pgsize_bitmap,
+ 		.pgsize_bitmap	= domain->pgsize_bitmap,
  		.ias		= 32,
 -		.oas		= 40,
 +		.oas		= fmt == ARM_V7S ? 32 : 40,
@@ -377,7 +377,7 @@ index 3907924..5af4a3b 100644
  	if (!pgtbl_ops) {
  		dev_err(qcom_iommu->dev, "failed to allocate pagetable ops\n");
  		ret = -ENOMEM;
-@@ -254,7 +487,7 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
+@@ -252,7 +485,7 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
  	for (i = 0; i < fwspec->num_ids; i++) {
  		struct qcom_iommu_ctx *ctx = to_ctx(qcom_domain, fwspec->ids[i]);
  
@@ -386,7 +386,7 @@ index 3907924..5af4a3b 100644
  			ret = qcom_scm_restore_sec_cfg(qcom_iommu->sec_id, ctx->asid);
  			if (ret) {
  				dev_err(qcom_iommu->dev, "secure init failed: %d\n", ret);
-@@ -269,32 +502,23 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
+@@ -267,32 +500,23 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
  			continue;
  		}
  
@@ -435,7 +435,7 @@ index 3907924..5af4a3b 100644
  		reg = ARM_SMMU_SCTLR_CFIE | ARM_SMMU_SCTLR_CFRE |
  		      ARM_SMMU_SCTLR_AFE | ARM_SMMU_SCTLR_TRE |
  		      ARM_SMMU_SCTLR_M | ARM_SMMU_SCTLR_S1_ASIDPNE |
-@@ -303,7 +527,15 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
+@@ -301,7 +525,15 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
  		if (IS_ENABLED(CONFIG_CPU_BIG_ENDIAN))
  			reg |= ARM_SMMU_SCTLR_E;
  
@@ -452,20 +452,21 @@ index 3907924..5af4a3b 100644
  
  		ctx->domain = domain;
  	}
-@@ -705,9 +937,10 @@ static int qcom_iommu_ctx_probe(struct platform_device *pdev)
+@@ -701,9 +933,11 @@ static int qcom_iommu_ctx_probe(struct platform_device *pdev)
  		ctx->secured_ctx = true;
  
  	/* clear IRQs before registering fault handler, just in case the
 -	 * boot-loader left us a surprise:
 +	 * boot-loader left us a surprise.  Instances with a power domain
-+	 * may not be accessible yet; they are reset at first resume.
++	 * (MSM8974-style, qcom_iommu->cfg) may not be accessible yet; they
++	 * are reset at first resume.
  	 */
--	if (!ctx->secured_ctx)
-+	if (!ctx->secured_ctx && !qcom_iommu->cfg)
- 		iommu_writel(ctx, ARM_SMMU_CB_FSR, iommu_readl(ctx, ARM_SMMU_CB_FSR));
- 
- 	ret = devm_request_irq(dev, irq,
-@@ -798,12 +1031,22 @@ static int qcom_iommu_device_probe(struct platform_device *pdev)
+-	if (!ctx->secured_ctx) {
++	if (!ctx->secured_ctx && !qcom_iommu->cfg) {
+ 		ret = pm_runtime_resume_and_get(dev->parent);
+ 		if (ret)
+ 			return ret;
+@@ -799,12 +1033,22 @@ static int qcom_iommu_device_probe(struct platform_device *pdev)
  		return -ENOMEM;
  	qcom_iommu->max_asid = max_asid;
  	qcom_iommu->dev = dev;
@@ -491,7 +492,7 @@ index 3907924..5af4a3b 100644
  	}
  
  	clk = devm_clk_get(dev, "iface");
-@@ -829,8 +1072,12 @@ static int qcom_iommu_device_probe(struct platform_device *pdev)
+@@ -830,8 +1074,12 @@ static int qcom_iommu_device_probe(struct platform_device *pdev)
  
  	if (of_property_read_u32(dev->of_node, "qcom,iommu-secure-id",
  				 &qcom_iommu->sec_id)) {
@@ -506,7 +507,7 @@ index 3907924..5af4a3b 100644
  	}
  
  	if (qcom_iommu_has_secure_context(qcom_iommu)) {
-@@ -891,14 +1138,34 @@ static void qcom_iommu_device_remove(struct platform_device *pdev)
+@@ -898,14 +1146,34 @@ static void qcom_iommu_device_remove(struct platform_device *pdev)
  static int __maybe_unused qcom_iommu_resume(struct device *dev)
  {
  	struct qcom_iommu_dev *qcom_iommu = dev_get_drvdata(dev);
@@ -543,7 +544,7 @@ index 3907924..5af4a3b 100644
  
  	return ret;
  }
-@@ -918,9 +1185,111 @@ static const struct dev_pm_ops qcom_iommu_pm_ops = {
+@@ -925,9 +1193,111 @@ static const struct dev_pm_ops qcom_iommu_pm_ops = {
  				pm_runtime_force_resume)
  };
  

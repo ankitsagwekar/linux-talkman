@@ -10,12 +10,11 @@ abort: the kworker dies with irqs disabled and the phone freezes.
 Forbid runtime PM on the root port before the teardown.
 
 ---
- drivers/pci/controller/dwc/pcie-qcom.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
+diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
+index 4bfb5ef..ff6d561 100644
 --- a/drivers/pci/controller/dwc/pcie-qcom.c
 +++ b/drivers/pci/controller/dwc/pcie-qcom.c
-@@ -1006,6 +1006,17 @@ static void qcom_pcie_host_post_msm8994(struct qcom_pcie *pcie)
+@@ -1022,6 +1022,17 @@ static void qcom_pcie_host_post_msm8994(struct qcom_pcie *pcie)
  	if (!dw_pcie_link_up(pci)) {
  		dev_info(pci->dev, "first pass trained no link, redoing it powered\n");
  

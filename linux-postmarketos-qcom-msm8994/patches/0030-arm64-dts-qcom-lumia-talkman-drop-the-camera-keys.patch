@@ -6,9 +6,11 @@ boot; gpio-keys then auto-repeats it forever, which keeps resetting the
 console blank timer. Remove both camera keys; volume up stays.
 
 ---
---- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts	2026-11-15 10:15:42.014431396 +0530
-+++ b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts	2026-11-15 10:15:42.040624199 +0530
-@@ -487,3 +487,13 @@
+diff --git a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
+index acfae54..2477ced 100644
+--- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
++++ b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
+@@ -324,3 +324,13 @@
  		max-reason = <3>;
  	};
  };

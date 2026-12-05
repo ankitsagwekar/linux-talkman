@@ -6,12 +6,11 @@ platform trains a bit later than that (a manual rescan seconds afterwards
 finds it). Keep polling before declaring the endpoint missing.
 
 ---
- drivers/pci/controller/dwc/pcie-qcom.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
+diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
+index ff6d561..e711932 100644
 --- a/drivers/pci/controller/dwc/pcie-qcom.c
 +++ b/drivers/pci/controller/dwc/pcie-qcom.c
-@@ -1052,6 +1052,16 @@ static void qcom_pcie_host_post_msm8994(struct qcom_pcie *pcie)
+@@ -1068,6 +1068,16 @@ static void qcom_pcie_host_post_msm8994(struct qcom_pcie *pcie)
  
  		QTRACE(pci->dev, "P9 wait_for_link");
  		ret = dw_pcie_wait_for_link(pci);

@@ -9,18 +9,9 @@ matches; otherwise leave SRAM alone and still report hardware SoC.
 
 Co-authored-by: Cursor <cursoragent@cursor.com>
 ---
- .../power/supply/qcom,pmi8994-fg.yaml         |  96 ++
- arch/arm64/configs/mmo_defconfig              |   1 +
- drivers/power/supply/Kconfig                  |  11 +
- drivers/power/supply/Makefile                 |   1 +
- drivers/power/supply/qcom-pmi8994-fg.c        | 861 ++++++++++++++++++
- 5 files changed, 970 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/power/supply/qcom,pmi8994-fg.yaml
- create mode 100644 drivers/power/supply/qcom-pmi8994-fg.c
-
 diff --git a/Documentation/devicetree/bindings/power/supply/qcom,pmi8994-fg.yaml b/Documentation/devicetree/bindings/power/supply/qcom,pmi8994-fg.yaml
 new file mode 100644
-index 00000000000000..48ff8ac99609e9
+index 0000000..48ff8ac
 --- /dev/null
 +++ b/Documentation/devicetree/bindings/power/supply/qcom,pmi8994-fg.yaml
 @@ -0,0 +1,96 @@
@@ -121,10 +112,10 @@ index 00000000000000..48ff8ac99609e9
 +      };
 +    };
 diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
-index b89ef40df7f82a..796a7f30fc3087 100644
+index 15e43f0..0e17731 100644
 --- a/drivers/power/supply/Kconfig
 +++ b/drivers/power/supply/Kconfig
-@@ -756,6 +756,17 @@ config BATTERY_PM8916_BMS_VM
+@@ -737,6 +737,17 @@ config BATTERY_PM8916_BMS_VM
  	  To compile this driver as module, choose M here: the
  	  module will be called pm8916_bms_vm.
  
@@ -143,12 +134,12 @@ index b89ef40df7f82a..796a7f30fc3087 100644
  	tristate "Qualcomm PM8916 Linear Battery Charger support"
  	depends on MFD_SPMI_PMIC || COMPILE_TEST
 diff --git a/drivers/power/supply/Makefile b/drivers/power/supply/Makefile
-index f3c0d1006c1a2a..3c1f991522ab42 100644
+index e783ec5..e6e7d47 100644
 --- a/drivers/power/supply/Makefile
 +++ b/drivers/power/supply/Makefile
-@@ -96,6 +96,7 @@ obj-$(CONFIG_CHARGER_MT6360)	+= mt6360_charger.o
- obj-$(CONFIG_CHARGER_MT6370)	+= mt6370-charger.o
+@@ -94,6 +94,7 @@ obj-$(CONFIG_CHARGER_MT6370)	+= mt6370-charger.o
  obj-$(CONFIG_CHARGER_QCOM_SMBB)	+= qcom_smbb.o
+ obj-$(CONFIG_CHARGER_QCOM_SMBCHG)	+= qcom-smbchg.o
  obj-$(CONFIG_BATTERY_PM8916_BMS_VM)	+= pm8916_bms_vm.o
 +obj-$(CONFIG_BATTERY_QCOM_PMI8994_FG)	+= qcom-pmi8994-fg.o
  obj-$(CONFIG_CHARGER_PM8916_LBC)	+= pm8916_lbc.o
@@ -156,7 +147,7 @@ index f3c0d1006c1a2a..3c1f991522ab42 100644
  obj-$(CONFIG_CHARGER_BQ24190)	+= bq24190_charger.o
 diff --git a/drivers/power/supply/qcom-pmi8994-fg.c b/drivers/power/supply/qcom-pmi8994-fg.c
 new file mode 100644
-index 00000000000000..6b1a50afe0c343
+index 0000000..6b1a50a
 --- /dev/null
 +++ b/drivers/power/supply/qcom-pmi8994-fg.c
 @@ -0,0 +1,861 @@

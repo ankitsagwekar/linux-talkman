@@ -10,11 +10,8 @@ work after probe.
 
 Co-authored-by: Cursor <cursoragent@cursor.com>
 ---
- drivers/power/supply/qcom-pmi8994-fg.c | 78 +++++++++++++++++++++-----
- 1 file changed, 65 insertions(+), 13 deletions(-)
-
 diff --git a/drivers/power/supply/qcom-pmi8994-fg.c b/drivers/power/supply/qcom-pmi8994-fg.c
-index 42e43beef35113..4e2b6d2383aa5f 100644
+index 42e43be..4e2b6d2 100644
 --- a/drivers/power/supply/qcom-pmi8994-fg.c
 +++ b/drivers/power/supply/qcom-pmi8994-fg.c
 @@ -19,6 +19,7 @@

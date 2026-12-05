@@ -9,9 +9,6 @@ Board thermistors on the PM8994 VADC (EpicLPer 59975118), each with a
 freeze. No passive trips: the Lumia port has no CPU frequency scaling,
 so there is no cooling device to throttle.
 ---
- .../msm8992-msft-lumia-octagon-talkman.dts    | 168 ++++++++++++++++++
- 1 file changed, 168 insertions(+)
-
 diff --git a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
 index 5ab762d..acfae54 100644
 --- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
@@ -188,6 +185,3 @@ index 5ab762d..acfae54 100644
 +		max-reason = <3>;
 +	};
 +};
--- 
-2.53.0
-

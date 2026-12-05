@@ -8,10 +8,10 @@ sequence before the QSCRATCH init; log the CSR state before/after.
 Also keep Talkman PCIe0 (Wi-Fi) disabled by default until it is fixed.
 ---
 diff --git a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
-index a6370aa3b..8d33a4e0a 100644
+index a6370aa..8d33a4e 100644
 --- a/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
 +++ b/arch/arm64/boot/dts/qcom/msm8992-msft-lumia-octagon-talkman.dts
-@@ -41,12 +41,16 @@ &uc120 {
+@@ -41,12 +41,16 @@
   * CLKREQ# as pci_e1 mux, WAKE#), i.e. the pins named pcie1_default here
   * (downstream msm8992-pinctrl.dtsi pcie0_*). Supplies as on Cityman RC1.
   */
@@ -31,10 +31,10 @@ index a6370aa3b..8d33a4e0a 100644
  	pinctrl-0 = <&pcie1_default &wlan_bootstrap_default>;
  	vdda-supply = <&vreg_l28a_1p0>;
 diff --git a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-index a5ca16aa8..11b519df8 100644
+index 48c60d4..70b4f69 100644
 --- a/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
 +++ b/arch/arm64/boot/dts/qcom/msm8994-msft-lumia-octagon.dtsi
-@@ -997,6 +997,9 @@ &sdhc2 {
+@@ -997,6 +997,9 @@
   * the USB gadget is known to work. Host mode via the UC120 comes later.
   */
  &usb3 {
@@ -45,7 +45,7 @@ index a5ca16aa8..11b519df8 100644
  	 * Lumia device-mode USB2 PHY tuning (downstream msm8992-chi.dtsi
  	 * &hsphy0 qcom,hsphy-init). Also makes the glue initialise the PHY
 diff --git a/drivers/usb/dwc3/dwc3-qcom-legacy.c b/drivers/usb/dwc3/dwc3-qcom-legacy.c
-index 0afd7879b..676d183b5 100644
+index 0afd787..676d183 100644
 --- a/drivers/usb/dwc3/dwc3-qcom-legacy.c
 +++ b/drivers/usb/dwc3/dwc3-qcom-legacy.c
 @@ -53,6 +53,20 @@
