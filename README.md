@@ -50,8 +50,8 @@ Install guide for the postmarketOS **v26.06** (stable) port in this folder.
 - A **Windows PC** (Part 1 only)
 - A **Linux PC** (Parts 2 and 3), about 35 GB free for the backup
 - A good USB-C **data** cable
-- Prebuilt kernel files (kernel package, `vmlinuz`, device tree, BootShim,
-  GRUB config) are on the GitHub release page
+- Prebuilt boot files (BootShim, GRUB `bootaa64.efi` and its config, kernel
+  package, `vmlinuz`, device tree) are on the GitHub release page
   (<https://github.com/ankitsagwekar/linux-talkman/releases>). The release
   has no root image, because the image carries the builder's account. Build
   your own with Part 2.
@@ -75,9 +75,13 @@ Install guide for the postmarketOS **v26.06** (stable) port in this folder.
      <https://github.com/WOA-Project/Lumia950XLPkg/releases/tag/2.24b>
      (use the **MSM8992 / Lumia 950** file, not the 950 XL one).
      You only need `MSM8992 UEFI (Lumia 950)\ELF\UEFI.elf`.
-   - `BootShim.efi` from
-     <https://github.com/imbushuo/boot-shim/releases/tag/elf-aa64-loader-pre1>
-     (the **aa64** release, not `elf-loader-pre*`).
+   - From this port's release page
+     (<https://github.com/ankitsagwekar/linux-talkman/releases>):
+     - `BootShim.efi`: the msm8994-pcie BootShim build that works on this
+       phone. (The 2018 `elf-aa64-loader-pre1` release from imbushuo/boot-shim
+       makes the phone reboot.)
+     - `bootaa64.efi`: GRUB 2 for ARM64, the boot menu that starts Linux.
+     - `grub-efiesp.cfg`: its configuration.
 
 3. In WPinternals choose **Switch mode -> Mass Storage**.
    The phone's partitions appear as drives. Find **EFIESP** (this guide uses `E:`).
@@ -85,9 +89,13 @@ Install guide for the postmarketOS **v26.06** (stable) port in this folder.
 
 4. **Back up** `E:\EFI\Microsoft\Boot\BCD` somewhere safe.
 
-5. Copy the files:
+5. Copy the files (create `E:\EFI\Boot` if it does not exist):
    - `UEFI.elf` -> `E:\UEFI.elf`
    - `BootShim.efi` -> `E:\EFI\Boot\BootShim.efi`
+   - `bootaa64.efi` -> `E:\EFI\Boot\bootaa64.efi` (the Lumia UEFI starts
+     this file: it is GRUB)
+   - `grub-efiesp.cfg` -> `E:\EFI\Boot\grub.cfg` (renamed; GRUB reads its
+     menu from here, not from the pmOS_boot partition)
 
 6. Open **Command Prompt as Administrator** and create the boot entry:
 
@@ -203,11 +211,25 @@ working** (restore it from the backup if needed).
    sudo partprobe /dev/sdX
    ```
 
-5. **Write the images and grow the root filesystem:**
+5. **Write postmarketOS.** On the build PC, collect the images with
+   `sh ~/talkman/tools/make-image.sh` (into `~/talkman/image`), then:
 
    ```bash
-   sudo dd if=microsoft-talkman-boot.img of=/dev/sdXN bs=4M status=progress conv=fsync
+   sh ~/talkman/tools/flash-clean.sh
    ```
+
+   It finds the phone by its partition names (and stops unless EFIESP,
+   MainOS and DPP are on the same disk), asks you to type `FLASH`, then writes
+   the root image to `pmOS_root` and grows it, copies `vmlinuz`, `initramfs` and
+   the device tree to `pmOS_boot`, and installs the GRUB config on EFIESP.
+   Everything on `pmOS_root` is replaced. By hand, the same is:
+
+   ```bash
+   sudo mkfs.vfat -n pmOS_boot /dev/sdXN
+   ```
+
+   (first install only; then copy `vmlinuz`, `initramfs` and
+   `msm8992-msft-lumia-octagon-talkman.dtb` from `~/talkman/image` onto it)
 
    ```bash
    sudo dd if=microsoft-talkman-root.img of=/dev/sdXM bs=4M status=progress conv=fsync
@@ -216,6 +238,9 @@ working** (restore it from the backup if needed).
    ```bash
    sudo e2fsck -f /dev/sdXM && sudo resize2fs /dev/sdXM
    ```
+
+   Do not write `microsoft-talkman-boot.img`: it holds pmbootstrap's
+   systemd-boot, which does not start on this UEFI.
 
 6. Hold the **power** button until the phone vibrates to restart it.
 
@@ -226,10 +251,10 @@ To update later, repeat only step 5 with new images (the partitions stay).
 ## Part 4 - First boot
 
 1. In the Windows boot menu pick **UEFI** (volume keys to move, power to select).
-   The UEFI starts GRUB from EFIESP (`EFI/boot/bootaa64.efi`), which starts
-   postmarketOS. The pmbootstrap image's systemd-boot does not start on this
-   UEFI: install GRUB on EFIESP and copy `update/grub-efiesp.cfg` to
-   `EFIESP:/EFI/boot/grub.cfg`.
+   The UEFI starts GRUB from EFIESP (`EFI/Boot/bootaa64.efi`, copied in
+   Part 1), which reads `EFI/Boot/grub.cfg` and starts postmarketOS from the
+   `pmOS_boot` partition (`vmlinuz`, `initramfs`, device tree). The
+   pmbootstrap image's own systemd-boot does not start on this UEFI.
 2. Log in on the console as `ankit`.
 3. **SSH over USB**: plug the phone into the Linux PC:
 
@@ -516,7 +541,7 @@ sudo dd if=~/lumia950-emmc-backup.img of=/dev/sdX bs=4M status=progress conv=fsy
 | `linux-postmarketos-qcom-msm8994/patches-dropped/` | Superseded patches, kept for reference: `cpu-scaling/` (the removed CPU clock driver), `usb-host/` (USB host mode and UC120 work, with its test scripts in `usb-host/tools/`) |
 | `update/grub-efiesp.cfg` | The GRUB config installed on EFIESP (two entries, `consoleblank=180`) |
 | `next/patches/` | Carry-over patch for EpicLPer's 7.2-based octagon tree (built, not tested) |
-| `tools/` | Install and update: `ota-update.sh`, `recover-kernel.sh`, `install-grub-cfg.sh`, `install-modules.sh`, `install-wifi-service.sh`, `install-venus.sh`, `get-venus-fw.sh`, `make-image.sh`, `build-packages.sh`, `usb-internet.sh`, `add-wifi.sh`. Settings: `screen-blank.sh`, `bluetooth-off.sh`. Diagnostics: `crash-log.sh`, `blank-diag.sh`, `cpu-bench.sh`, `display-regs.sh`, `display-off-test.sh`, `panel-off.sh`, `clk-on.sh`, `venus-test.sh`, `rpm-watch`, and the older `pcie-*`, `wifi-*`, `talkman-usb-exp*`, `regpoke.c` |
+| `tools/` | Install and update: `ota-update.sh`, `recover-kernel.sh`, `install-grub-cfg.sh`, `install-modules.sh`, `install-wifi-service.sh`, `install-venus.sh`, `get-venus-fw.sh`, `make-image.sh`, `flash-clean.sh`, `build-packages.sh`, `usb-internet.sh`, `add-wifi.sh`. Settings: `screen-blank.sh`, `bluetooth-off.sh`. Diagnostics: `crash-log.sh`, `blank-diag.sh`, `cpu-bench.sh`, `display-regs.sh`, `display-off-test.sh`, `panel-off.sh`, `clk-on.sh`, `venus-test.sh`, `rpm-watch`, and the older `pcie-*`, `wifi-*`, `talkman-usb-exp*`, `regpoke.c` |
 
 Not in git (see `.gitignore`): built packages and images (`ota/`, `update/`
 binaries, `image/`, `*.apk`), the 7.2 source tarball, logs, and

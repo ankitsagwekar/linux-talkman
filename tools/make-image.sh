@@ -33,6 +33,17 @@ for u in talkman-wifi talkman-usb-debug; do
 		echo "   $u: $($DBG -R "stat /etc/systemd/system/multi-user.target.wants/$u.service" "$img" 2>/dev/null | grep -c 'Type: symlink') symlink"
 	fi
 done
+for u in talkman-panel-off.timer; do
+	if $DBG -R "stat /usr/lib/systemd/system/$u" "$img" 2>/dev/null | grep -q "Inode:"; then
+		$DBG -R "stat /etc/systemd/system/timers.target.wants" "$img" 2>/dev/null | grep -q "Inode:" || \
+			$DBG -w -R "mkdir /etc/systemd/system/timers.target.wants" "$img" 2>/dev/null
+		$DBG -R "stat /etc/systemd/system/timers.target.wants/$u" "$img" 2>/dev/null | grep -q "Inode:" || \
+			$DBG -w -R "symlink /etc/systemd/system/timers.target.wants/$u /usr/lib/systemd/system/$u" "$img" 2>/dev/null
+		echo "   $u: $($DBG -R "stat /etc/systemd/system/timers.target.wants/$u" "$img" 2>/dev/null | grep -c 'Type: symlink') symlink"
+	else
+		echo "   $u: NOT in the image (device package too old?)"
+	fi
+done
 /usr/sbin/e2fsck -fn "$img" 2>&1 | tail -1
 
 echo "== loose boot files (for the existing GRUB on pmOS_boot)"
