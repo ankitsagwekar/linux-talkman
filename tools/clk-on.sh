@@ -2,9 +2,9 @@
 # Read-only: list the clocks that are running (from the kernel's clock
 # summary), marking the ones no driver uses (left on by the bootloader and
 # kept by clk_ignore_unused), plus power domains and regulators that are on.
-#   PHONE=ankit@192.168.1.186 sh ~/talkman/tools/clk-on.sh
+#   PHONE=USER@PHONE-IP sh ~/talkman/tools/clk-on.sh
 # Asks for the phone's sudo password once.
-phone="${PHONE:-ankit@172.16.42.1}"
+. "$(dirname "$0")/phone.sh"
 log="$HOME/talkman/logs/clk-on-$(date +%H%M%S).txt"; mkdir -p "$HOME/talkman/logs"
 tmp=$(mktemp); trap 'rm -f "$tmp"' EXIT
 cat > "$tmp" <<'PHONE'

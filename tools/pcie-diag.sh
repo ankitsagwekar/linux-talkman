@@ -5,7 +5,7 @@
 # Asks for the phone's sudo password once.
 set -u
 
-phone=ankit@172.16.42.1
+. "$(dirname "$0")/phone.sh"
 logdir="$HOME/talkman/logs"
 mkdir -p "$logdir"
 out="$logdir/pcie-diag-$(date +%Y%m%d-%H%M%S).txt"
@@ -40,6 +40,6 @@ EOF
 echo "== Copying diagnostics script to the phone ..."
 scp /tmp/pcie-diag-phone.sh "$phone:/tmp/pcie-diag-phone.sh" || exit 1
 
-echo "== Running it as root (sudo password for ankit on the phone) ..."
+echo "== Running it as root (sudo password for ${phone%@*} on the phone) ..."
 timeout --foreground 90 ssh -t "$phone" 'sudo sh /tmp/pcie-diag-phone.sh > /tmp/pcie-diag.txt 2>&1; sudo chmod a+r /tmp/pcie-diag.txt; echo "diag written: $(wc -l < /tmp/pcie-diag.txt) lines"'
 scp "$phone:/tmp/pcie-diag.txt" "$out" && echo "== Saved: $out"

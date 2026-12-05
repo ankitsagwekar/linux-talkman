@@ -3,11 +3,11 @@
 # active low) low, and measure the battery current before and after.
 # The 6.16 kernel has no display driver, so the panel can NOT be turned back
 # on: the screen stays off until the next reboot. Uses /usr/local/bin/regpoke.
-#   PHONE=ankit@192.168.1.186 sh ~/talkman/tools/panel-off.sh          measure + off
-#   PHONE=ankit@192.168.1.186 sh ~/talkman/tools/panel-off.sh show     pin state only
+#   PHONE=USER@PHONE-IP sh ~/talkman/tools/panel-off.sh          measure + off
+#   PHONE=USER@PHONE-IP sh ~/talkman/tools/panel-off.sh show     pin state only
 # TLMM GPIO 78: CFG 0xfd5114e0 (func bits 5:2, OE bit 9), IN_OUT 0xfd5114e4
 # (in bit 0, out bit 1). Asks for the phone's sudo password once.
-phone="${PHONE:-ankit@172.16.42.1}"
+. "$(dirname "$0")/phone.sh"
 act="${1:-off}"
 ssh -t -o ConnectTimeout=8 "$phone" "sudo sh -c '
 CFG=0xfd5114e0; IO=0xfd5114e4

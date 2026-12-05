@@ -4,7 +4,7 @@
 # /sys/fs/pstore to /var/lib/systemd/pstore at boot, so look in both.
 # Asks for the phone's sudo password.
 #   sh ~/talkman/tools/crash-log.sh
-phone="${PHONE:-ankit@172.16.42.1}"   # PHONE=ankit@lumia950.lan for Wi-Fi
+. "$(dirname "$0")/phone.sh"
 out="$HOME/talkman/logs/crash-$(date +%m%d-%H%M%S).txt"
 cat > /tmp/crash-log-phone.sh <<'PHONE'
 #!/bin/sh

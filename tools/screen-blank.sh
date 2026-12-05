@@ -6,7 +6,7 @@
 #   sh ~/talkman/tools/screen-blank.sh [minutes]      0 = never blank
 # A volume or camera key press wakes the screen. Asks for the sudo password twice.
 min="${1:-3}"
-phone=ankit@172.16.42.1
+. "$(dirname "$0")/phone.sh"
 cfg="$HOME/talkman/update/grub-efiesp.cfg"
 sed -i "s/ consoleblank=[0-9]*//g; s/ console=tty0/ console=tty0 consoleblank=$((min * 60))/" "$cfg"
 sh "$HOME/talkman/tools/install-grub-cfg.sh" "$cfg" || exit 1

@@ -5,7 +5,7 @@
 # Asks for the phone's sudo password.
 #   sh ~/talkman/tools/install-venus.sh
 set -eu
-phone=ankit@172.16.42.1
+. "$(dirname "$0")/phone.sh"
 pkg=$(ls -t "$HOME"/talkman/ota/linux-postmarketos-qcom-msm8994-*.apk | head -1)
 fw="$HOME/talkman/firmware/qcvss8994.mbn"
 [ -f "$fw" ] || { echo "missing $fw (run tools/get-venus-fw.sh)" >&2; exit 1; }

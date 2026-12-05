@@ -4,7 +4,8 @@
 # Needs no password.
 #   sh ~/talkman/tools/cpu-bench.sh [loops]     (default 400000)
 n="${1:-400000}"
-ssh -o ConnectTimeout=5 ankit@172.16.42.1 "
+. "$(dirname "$0")/phone.sh"
+ssh -o ConnectTimeout=5 "$phone" "
 L='i=0; while [ \$i -lt $n ]; do i=\$((i+1)); done'
 up() { cut -d' ' -f1 /proc/uptime | tr -d .; }
 echo \"online CPUs: \$(cat /sys/devices/system/cpu/online)\"

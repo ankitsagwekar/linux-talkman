@@ -9,10 +9,10 @@
 #      Ethernet file and the UC120 firmware files in /lib/firmware/lattice
 #   4. GRUB config back to two entries (normal + fallback)
 # Asks for the phone's sudo password a few times. Over Wi-Fi:
-#   PHONE=ankit@192.168.1.186 sh ~/talkman/tools/install-r55.sh
+#   PHONE=USER@PHONE-IP sh ~/talkman/tools/install-r55.sh
 set -eu
 t="$HOME/talkman/tools"
-phone="${PHONE:-ankit@172.16.42.1}"
+. "$(dirname "$0")/phone.sh"
 pkg="$HOME/talkman/ota/linux-postmarketos-qcom-msm8994-6.16-r55.apk"
 [ -f "$pkg" ] || { echo "missing $pkg" >&2; exit 1; }
 echo "### 1/4 kernel $(basename "$pkg")"

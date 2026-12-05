@@ -6,7 +6,7 @@
 #   sh ~/talkman/tools/wifi-lab.sh
 set -u
 
-phone=ankit@172.16.42.1
+. "$(dirname "$0")/phone.sh"
 logdir="$HOME/talkman/logs"
 mkdir -p "$logdir"
 out="$logdir/wifi-lab-$(date +%Y%m%d-%H%M%S).txt"
@@ -53,6 +53,6 @@ EOF
 
 echo "== Copying the experiment script to the phone ..."
 scp /tmp/wifi-lab-phone.sh "$phone:/tmp/wifi-lab-phone.sh" || exit 1
-echo "== Running it as root (sudo password for ankit on the phone); takes about a minute ..."
+echo "== Running it as root (sudo password for ${phone%@*} on the phone); takes about a minute ..."
 timeout --foreground 180 ssh -t "$phone" 'sudo sh /tmp/wifi-lab-phone.sh > /tmp/wifi-lab.txt 2>&1; sudo chmod a+r /tmp/wifi-lab.txt; echo "written: $(wc -l < /tmp/wifi-lab.txt) lines"'
 scp "$phone:/tmp/wifi-lab.txt" "$out" && echo "== Saved: $out"

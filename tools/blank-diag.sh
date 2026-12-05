@@ -3,7 +3,7 @@
 # count as keyboards, the console mode, and any input events for 30 s.
 # Do not touch the phone while it runs. Asks for the phone's sudo password.
 #   sh ~/talkman/tools/blank-diag.sh
-phone=ankit@172.16.42.1
+. "$(dirname "$0")/phone.sh"
 cat > /tmp/blank-diag-phone.py <<'PY'
 import fcntl, struct, os, select, time, glob
 f = os.open("/dev/tty1", os.O_RDWR)

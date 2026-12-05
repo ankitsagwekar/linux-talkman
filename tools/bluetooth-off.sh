@@ -6,7 +6,7 @@
 #   sh ~/talkman/tools/bluetooth-off.sh on     back on
 # Asks for the phone's sudo password.
 mode="${1:-off}"
-phone=ankit@172.16.42.1
+. "$(dirname "$0")/phone.sh"
 cat > /tmp/bluetooth-phone.sh <<PHONE
 #!/bin/sh
 if [ "$mode" = on ]; then v=0; else v=1; fi

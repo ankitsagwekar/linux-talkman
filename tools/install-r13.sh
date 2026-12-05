@@ -2,10 +2,10 @@
 # Install the display-off pieces of device package r13 on a running phone
 # (talkman-display-off, talkman-panel-off.service/.timer; timer enabled), then
 # reboot. 3 minutes after boot the display powers down until the next reboot.
-#   PHONE=ankit@192.168.1.186 sh ~/talkman/tools/install-r13.sh
+#   PHONE=USER@PHONE-IP sh ~/talkman/tools/install-r13.sh
 # Asks for the phone's sudo password once.
 set -eu
-phone="${PHONE:-ankit@172.16.42.1}"
+. "$(dirname "$0")/phone.sh"
 d="$HOME/talkman/device-microsoft-talkman"
 apk="$HOME/.local/var/pmbootstrap/packages/v26.06/aarch64/device-microsoft-talkman-1-r13.apk"
 [ -f "$apk" ] || { echo "missing $apk (build r13 first)" >&2; exit 1; }

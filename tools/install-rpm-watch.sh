@@ -4,7 +4,7 @@
 #   sh ~/talkman/tools/install-rpm-watch.sh          install
 #   sh ~/talkman/tools/install-rpm-watch.sh remove   uninstall
 set -e
-phone=ankit@172.16.42.1
+. "$(dirname "$0")/phone.sh"
 if [ "${1:-}" = remove ]; then
 	ssh -t "$phone" 'sudo systemctl disable rpm-watch.service; sudo rm -f /etc/systemd/system/rpm-watch.service /usr/local/lib/talkman-cpufreq/rpm-watch.ko; sudo rmmod clk_cpu_8994 2>/dev/null; echo removed'
 	exit 0

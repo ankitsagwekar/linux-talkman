@@ -1,7 +1,7 @@
 #!/bin/sh
 # Look (read-only) at the small EFI partitions for the GRUB the phone really
 # boots, and print its config. Changes nothing. Asks for the sudo password.
-phone=ankit@172.16.42.1
+. "$(dirname "$0")/phone.sh"
 cat > /tmp/find-grub2-phone.sh <<'PHONE'
 #!/bin/sh
 m=/tmp/espro; mkdir -p $m

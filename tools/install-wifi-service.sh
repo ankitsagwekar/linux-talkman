@@ -2,7 +2,7 @@
 # Install the boot-time Wi-Fi service on the phone (no rebuild needed).
 #   sh ~/talkman/tools/install-wifi-service.sh
 set -e
-phone=ankit@172.16.42.1
+. "$(dirname "$0")/phone.sh"
 d="$HOME/talkman/device-microsoft-talkman"
 scp "$d/talkman-wifi.sh" "$d/talkman-wifi.service" "$phone:/tmp/"
 ssh -t "$phone" 'sudo install -Dm755 /tmp/talkman-wifi.sh /usr/libexec/talkman-wifi.sh &&

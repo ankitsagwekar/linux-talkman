@@ -2,7 +2,7 @@
 # Find what ath10k_pci waits on during probe: rebind it and sample kernel stacks.
 #   sh ~/talkman/tools/wifi-delay.sh      (needs the chip enumerated: 0000:01:00.0)
 set -u
-phone=ankit@172.16.42.1
+. "$(dirname "$0")/phone.sh"
 out="$HOME/talkman/logs/wifi-delay-$(date +%Y%m%d-%H%M%S).txt"
 cat > /tmp/wifi-delay-phone.sh <<'PHONE'
 #!/bin/sh

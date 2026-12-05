@@ -1,7 +1,7 @@
 #!/bin/sh
 # Find which GRUB config the phone really boots from, and switch the 3-minute
 # screen blank on for the current boot. Asks for the phone's sudo password.
-phone=ankit@172.16.42.1
+. "$(dirname "$0")/phone.sh"
 cat > /tmp/find-grub-phone.sh <<'PHONE'
 #!/bin/sh
 printf '\033[9;3]' > /dev/tty1

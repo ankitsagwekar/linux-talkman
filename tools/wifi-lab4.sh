@@ -9,7 +9,7 @@
 #   4. wait, rescan the PCI bus, let ath10k_pci probe
 set -u
 
-phone=ankit@172.16.42.1
+. "$(dirname "$0")/phone.sh"
 logdir="$HOME/talkman/logs"
 mkdir -p "$logdir"
 out="$logdir/wifi-lab4-$(date +%Y%m%d-%H%M%S).txt"
@@ -54,6 +54,6 @@ EOF
 
 echo "== Copying the script to the phone ..."
 scp /tmp/wifi-lab4-phone.sh "$phone:/tmp/wifi-lab4-phone.sh" || exit 1
-echo "== Running it as root (sudo password for ankit on the phone); takes about 40 s ..."
+echo "== Running it as root (sudo password for ${phone%@*} on the phone); takes about 40 s ..."
 timeout --foreground 150 ssh -t "$phone" 'sudo sh /tmp/wifi-lab4-phone.sh > /tmp/wifi-lab4.txt 2>&1; sudo chmod a+r /tmp/wifi-lab4.txt; echo "written: $(wc -l < /tmp/wifi-lab4.txt) lines"'
 scp "$phone:/tmp/wifi-lab4.txt" "$out" && echo "== Saved: $out"

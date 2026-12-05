@@ -3,7 +3,7 @@
 # firmware the Lumia's secure world accepts. Changes nothing.
 # Asks for the phone's sudo password.
 #   sh ~/talkman/tools/find-venus-fw.sh
-phone=ankit@172.16.42.1
+. "$(dirname "$0")/phone.sh"
 cat > /tmp/find-venus-phone.sh <<'PHONE'
 #!/bin/sh
 m=/tmp/fwro; mkdir -p $m

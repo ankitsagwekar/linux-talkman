@@ -5,7 +5,7 @@
 # copy in /boot. Asks for the phone's sudo password.
 #   sh ~/talkman/tools/install-grub-cfg.sh [config-file]
 cfg="${1:-$HOME/talkman/update/grub-efiesp.cfg}"
-phone="${PHONE:-ankit@172.16.42.1}"   # PHONE=ankit@lumia950.lan for Wi-Fi
+. "$(dirname "$0")/phone.sh"
 [ -f "$cfg" ] || { echo "missing $cfg" >&2; exit 1; }
 cat > /tmp/install-grub-phone.sh <<'PHONE'
 #!/bin/sh

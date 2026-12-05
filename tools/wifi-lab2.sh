@@ -5,7 +5,7 @@
 # reads the error status and the logged header of the offending TLP.
 set -u
 
-phone=ankit@172.16.42.1
+. "$(dirname "$0")/phone.sh"
 logdir="$HOME/talkman/logs"
 mkdir -p "$logdir"
 out="$logdir/wifi-lab2-$(date +%Y%m%d-%H%M%S).txt"
@@ -52,6 +52,6 @@ EOF
 
 echo "== Copying the script to the phone ..."
 scp /tmp/wifi-lab2-phone.sh "$phone:/tmp/wifi-lab2-phone.sh" || exit 1
-echo "== Running it as root (sudo password for ankit on the phone) ..."
+echo "== Running it as root (sudo password for ${phone%@*} on the phone) ..."
 timeout --foreground 90 ssh -t "$phone" 'sudo sh /tmp/wifi-lab2-phone.sh > /tmp/wifi-lab2.txt 2>&1; sudo chmod a+r /tmp/wifi-lab2.txt; echo "written: $(wc -l < /tmp/wifi-lab2.txt) lines"'
 scp "$phone:/tmp/wifi-lab2.txt" "$out" && echo "== Saved: $out"

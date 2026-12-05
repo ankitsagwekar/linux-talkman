@@ -4,9 +4,9 @@
 #   C. also stop the display pipeline: ping-pong 0 auto-refresh (frame push to
 #      the command-mode panel) and the INTF1/INTF2 timing engines (dual DSI).
 # The screen can only come back with a reboot afterwards. Uses regpoke.
-#   PHONE=ankit@192.168.1.186 sh ~/talkman/tools/display-off-test.sh
+#   PHONE=USER@PHONE-IP sh ~/talkman/tools/display-off-test.sh
 # Asks for the phone's sudo password once.
-phone="${PHONE:-ankit@172.16.42.1}"
+. "$(dirname "$0")/phone.sh"
 ssh -t -o ConnectTimeout=8 "$phone" 'sudo sh -c "
 rp=/usr/local/bin/regpoke
 B=/sys/class/power_supply/battery

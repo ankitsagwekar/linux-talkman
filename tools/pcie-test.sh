@@ -7,7 +7,7 @@
 # is off by default after every boot.
 set -u
 
-phone=ankit@172.16.42.1
+. "$(dirname "$0")/phone.sh"
 logdir="$HOME/talkman/logs"
 mkdir -p "$logdir"
 log="$logdir/pcie-$(date +%Y%m%d-%H%M%S).log"
@@ -22,7 +22,7 @@ streamer=$!
 sleep 2
 echo "(log stream started, pid $streamer)"
 echo
-echo "== Starting the PCIe bring-up (sudo password for ankit on the phone)"
+echo "== Starting the PCIe bring-up (sudo password for ${phone%@*} on the phone)"
 echo "   If the phone freezes, photograph its screen, then hold power + volume down ~10 s."
 timeout --foreground 120 ssh -t -o ServerAliveInterval=2 -o ServerAliveCountMax=3 "$phone" '
 	p=$(ls /sys/module/*/parameters/msm8994_enable | head -1)

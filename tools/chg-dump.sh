@@ -2,7 +2,7 @@
 # Dump the PMI8994 charger (SMBCHG) registers and battery state from the phone
 # into ~/talkman/logs. Asks for the phone's sudo password.
 #   sh ~/talkman/tools/chg-dump.sh
-phone=ankit@172.16.42.1
+. "$(dirname "$0")/phone.sh"
 out="$HOME/talkman/logs/chg-dump-$(date +%H%M%S).txt"
 cat > /tmp/chg-dump-phone.sh <<'PHONE'
 #!/bin/sh
@@ -20,6 +20,6 @@ done
 dmesg | grep -iE "smbchg|pmi8994-fg" | tail -15
 PHONE
 scp /tmp/chg-dump-phone.sh "$phone:/tmp/" || exit 1
-echo "== Reading charger state (sudo password for ankit on the phone) ..."
+echo "== Reading charger state (sudo password for ${phone%@*} on the phone) ..."
 timeout --foreground 90 ssh -t "$phone" 'sudo sh /tmp/chg-dump-phone.sh > /tmp/chg-dump.txt 2>&1; sudo chmod a+r /tmp/chg-dump.txt; echo "lines: $(wc -l < /tmp/chg-dump.txt)"'
 scp "$phone:/tmp/chg-dump.txt" "$out" && echo "== Saved: $out"

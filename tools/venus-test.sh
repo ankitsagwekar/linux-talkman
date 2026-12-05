@@ -3,7 +3,7 @@
 # then list the video devices it created. If the phone freezes, force a
 # reboot and run tools/crash-log.sh. Asks for the phone's sudo password.
 #   sh ~/talkman/tools/venus-test.sh
-phone=ankit@172.16.42.1
+. "$(dirname "$0")/phone.sh"
 log="$HOME/talkman/logs/venus-$(date +%m%d-%H%M%S).log"
 ssh -o ServerAliveInterval=2 -o ServerAliveCountMax=3 "$phone" 'dmesg -w' > "$log" 2>&1 &
 streamer=$!

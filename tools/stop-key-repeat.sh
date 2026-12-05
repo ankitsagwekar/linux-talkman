@@ -4,7 +4,7 @@
 # Then sets the blank timer to 1 minute for a quick check.
 # Asks for the phone's sudo password.
 #   sh ~/talkman/tools/stop-key-repeat.sh
-phone=ankit@172.16.42.1
+. "$(dirname "$0")/phone.sh"
 cat > /tmp/stop-key-repeat.py <<'PY'
 import fcntl, struct, os, glob
 EVIOCSREP = 0x40084503  # _IOW('E', 0x03, unsigned int[2])

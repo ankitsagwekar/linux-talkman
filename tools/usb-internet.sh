@@ -7,7 +7,7 @@
 set -eu
 
 action="${1:-up}"
-phone=ankit@172.16.42.1
+. "$(dirname "$0")/phone.sh"
 phone_ip=172.16.42.1
 pc_ip=172.16.42.2
 subnet=172.16.42.0/24
@@ -31,7 +31,7 @@ up)
 			iptables -I FORWARD 1 -i $wan -o $usb -m state --state RELATED,ESTABLISHED -j ACCEPT
 	"
 	now=$(date +%s)
-	echo "== Phone: default route, DNS and clock (sudo password for ankit on the phone)"
+	echo "== Phone: default route, DNS and clock (sudo password for ${phone%@*} on the phone)"
 	ssh -t "$phone" "
 		set -e
 		sudo ip route replace default via $pc_ip dev usb0

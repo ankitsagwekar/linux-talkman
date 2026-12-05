@@ -10,7 +10,8 @@ Install guide for the postmarketOS **v26.06** (stable) port in this folder.
 - CPU frequency scaling was **removed** in r48 (see "CPU clocks"). USB host
   mode was tried in r49-r54 and **removed** in r55 (see "USB host mode").
   Everything below "Works" is tested on the phone.
-- User: `ankit`, hostname: `lumia950`, UI: console
+- User: the one you choose at `pmbootstrap init` (written `USER` below),
+  hostname: `lumia950`, UI: console
 - Boot chain: Windows Boot Manager -> BootShim -> Lumia UEFI -> GRUB -> Linux
   (the image's systemd-boot does not start on this 2020 UEFI; GRUB lives on
   EFIESP, config in `update/grub-efiesp.cfg`, see "Boot menu (GRUB)")
@@ -144,7 +145,7 @@ cp -r device-microsoft-talkman ~/.local/var/pmbootstrap/cache_git/pmaports/devic
 ```
 
 Configure (choose channel **v26.06**, vendor **microsoft**, device **talkman**,
-user **ankit**, UI **console**):
+a **username of your choice**, UI **console**):
 
 ```bash
 pmbootstrap init
@@ -154,7 +155,8 @@ pmbootstrap init
 pmbootstrap config sudo_timer True
 ```
 
-Build (stay at the terminal: it asks for sudo and the `ankit` password):
+Build (stay at the terminal: it asks for your PC sudo password and sets the
+phone user's password):
 
 ```bash
 pmbootstrap checksum linux-postmarketos-qcom-msm8994 device-microsoft-talkman && pmbootstrap install --split
@@ -255,11 +257,11 @@ To update later, repeat only step 5 with new images (the partitions stay).
    Part 1), which reads `EFI/Boot/grub.cfg` and starts postmarketOS from the
    `pmOS_boot` partition (`vmlinuz`, `initramfs`, device tree). The
    pmbootstrap image's own systemd-boot does not start on this UEFI.
-2. Log in on the console as `ankit`.
+2. Log in on the console with the username you chose.
 3. **SSH over USB**: plug the phone into the Linux PC:
 
    ```bash
-   ssh ankit@172.16.42.1
+   ssh USER@172.16.42.1
    ```
 
 ### Internet over the USB cable (works without Wi-Fi)
@@ -295,6 +297,19 @@ command line, edit `update/grub-efiesp.cfg` and run
 `sh ~/talkman/tools/install-grub-cfg.sh` (it keeps `grub.cfg.orig`).
 `sh ~/talkman/tools/screen-blank.sh N` sets the blank time to N minutes.
 
+### How the tools reach the phone
+
+The scripts in `tools/` connect to `USER@172.16.42.1` (USB networking), where
+`USER` is the user pmbootstrap created: they read `user` from pmbootstrap's
+config (`~/.config/pmbootstrap_v3.cfg`). Override it for one command:
+
+```bash
+PHONE=USER@PHONE-IP sh ~/talkman/tools/ota-update.sh
+```
+
+`PHONE_USER=...` or `PHONE_HOST=...` change only one part, for example
+`PHONE_HOST=lumia950.lan` to go over Wi-Fi with the same user.
+
 ### Updating the kernel over SSH (no mass-storage mode)
 
 Build the kernel package on the PC and copy it to `ota/`, then:
@@ -305,7 +320,7 @@ sh ~/talkman/tools/ota-update.sh
 
 It replaces `vmlinuz` and the device tree and keeps the working kernel as
 `vmlinuz.prev` (GRUB entry "previous kernel (fallback)" when the GRUB config
-has one). Reboot with `ssh -t ankit@172.16.42.1 'sudo reboot'`. If the phone no
+has one). Reboot with `ssh -t USER@172.16.42.1 'sudo reboot'`. If the phone no
 longer boots, put it in mass-storage mode and run
 `sh ~/talkman/tools/recover-kernel.sh` on the Linux PC.
 
@@ -316,7 +331,7 @@ longer boots, put it in mass-storage mode and run
 you join and reconnects to it by itself after a reboot.
 
 Run these on the phone: on its console, or over SSH from the PC
-(`ssh ankit@172.16.42.1`, USB cable).
+(`ssh USER@172.16.42.1`, USB cable).
 
 1. Check that the Wi-Fi interface is up:
 
@@ -347,7 +362,7 @@ Run these on the phone: on its console, or over SSH from the PC
    ```
 
 4. Check that it is connected and note the phone's Wi-Fi address (use it for
-   SSH over Wi-Fi: `ssh ankit@ADDRESS`):
+   SSH over Wi-Fi: `ssh USER@ADDRESS`):
 
    ```bash
    nmcli -t -f DEVICE,STATE,CONNECTION dev
@@ -361,7 +376,7 @@ From the PC in one go (type the phone's sudo password, then the Wi-Fi
 password):
 
 ```bash
-ssh -t ankit@172.16.42.1 'sudo nmcli dev wifi connect YOUR-SSID --ask'
+ssh -t USER@172.16.42.1 'sudo nmcli dev wifi connect YOUR-SSID --ask'
 ```
 
 Manage saved networks:
@@ -415,7 +430,7 @@ sends). SSH over Wi-Fi or USB keeps working. To keep the screen on:
 - until you change it back:
 
   ```bash
-  ssh -t ankit@172.16.42.1 'sudo systemctl disable talkman-panel-off.timer'
+  ssh -t USER@172.16.42.1 'sudo systemctl disable talkman-panel-off.timer'
   ```
 
   (`enable` switches it on again.)
